@@ -28,6 +28,7 @@ canvas#orb{width:180px;height:180px;display:block}
 .label .role{font-size:13px;color:var(--cream-60);margin-top:3px}
 .badge{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--teal)}
 .state{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--cream-60);min-height:20px}
+.prep{height:3px;border-radius:3px;background:rgba(244,239,230,.08);overflow:hidden}.prep i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5BF0E1,#2D7CFF);transition:width .3s}.prep.done{display:none}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--cream-30)}
 .state.live .dot{background:var(--teal);box-shadow:0 0 0 4px rgba(91,240,225,.15)}
 .state.speak .dot{background:var(--gold);box-shadow:0 0 0 4px rgba(255,208,138,.18)}
@@ -84,9 +85,10 @@ button.call:disabled{opacity:.5;cursor:default}
       </div>
     </div>
 
-    <div class="state" id="state"><span class="dot"></span><span id="stateTxt">Ready when you are</span> <span class="timer" id="timer"></span></div>
+    <div class="state" id="state"><span class="dot"></span><span id="stateTxt">Preparing your website…</span> <span class="timer" id="timer"></span></div>
 
-    <button class="call" id="btn" type="button">Start call</button>
+    <div class="prep" id="prep"><i id="prepBar"></i></div>
+    <button class="call" id="btn" type="button" disabled>Preparing…</button>
     <div class="hint" id="hint">Your browser will ask for your microphone. Jess will walk you through the website on the right.</div>
 
     <div class="boxes" style="display:flex;flex-direction:column;gap:12px;min-height:0">
@@ -117,39 +119,66 @@ button.call:disabled{opacity:.5;cursor:default}
   /* ---------- website control (same origin iframe) ---------- */
   const win = () => iframe.contentWindow;
   const ready = () => new Promise(res => {
-    const ok = () => { try { return win().document.readyState === "complete"; } catch (e) { return false; } };
+    const ok = () => { try { return win().location.pathname.indexOf("/p/") === 0 && win().document.readyState === "complete"; } catch (e) { return false; } };
     if (ok()) return res();
     iframe.addEventListener("load", () => res(), {once: true});
     setTimeout(res, 4000);
   });
   let anim = 0;
-  function animateTo(y) {
+  const easeCubic = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  const easeSine = t => -(Math.cos(Math.PI * t) - 1) / 2;
+  function animateTo(y, durMs, ease) {
     const w = win(), from = w.scrollY || w.pageYOffset || 0;
     const max = Math.max(0, w.document.documentElement.scrollHeight - w.innerHeight);
     const to = Math.max(0, Math.min(max, y)), dist = to - from;
-    const dur = Math.min(1800, Math.max(600, Math.abs(dist) * 0.35));
+    const dur = durMs || Math.min(1800, Math.max(600, Math.abs(dist) * 0.35));
     const id = ++anim, start = performance.now();
-    const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
-    const step = now => {
-      if (id !== anim) return;
-      const t = Math.min(1, (now - start) / dur);
-      w.scrollTo(0, from + dist * ease(t));
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    ease = ease || easeCubic;
+    return new Promise(res => {
+      const step = now => {
+        if (id !== anim) return res(false);
+        const t = Math.min(1, (now - start) / dur);
+        w.scrollTo(0, from + dist * ease(t));
+        if (t < 1) requestAnimationFrame(step); else res(true);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  // top + bottom of a section in page coordinates (pinned GSAP sections: use the pin-spacer, it holds the whole pinned run)
+  function bounds(id) {
+    const w = win(), d = w.document;
+    let el = d.getElementById(id);
+    if (!el) return null;
+    if (el.parentElement && el.parentElement.classList.contains("pin-spacer")) el = el.parentElement;
+    const r = el.getBoundingClientRect(), y0 = w.scrollY || 0;
+    // short sections (≤ 1.25 screens): end = their top, so the heading stays in view
+    const end = r.height <= w.innerHeight * 1.25 ? r.top + y0 : r.top + y0 + r.height - w.innerHeight;
+    return {top: r.top + y0, end, height: r.height};
   }
   async function showSection(name) {
     await ready();
     const id = String(name || "").trim();
     if (!SECTION_IDS.includes(id)) return "Unknown section " + id + ". Valid ids: " + SECTION_IDS.join(", ");
-    const w = win(), d = w.document;
-    let el = d.getElementById(id);
-    if (!el) return "Section not found on page";
-    // pinned (GSAP) sections sit inside a pin-spacer — measure the spacer, not the pinned element
-    if (el.parentElement && el.parentElement.classList.contains("pin-spacer")) el = el.parentElement;
-    const y = id === SECTION_IDS[0] ? 0 : el.getBoundingClientRect().top + (w.scrollY || 0);
-    animateTo(y);
-    return "Now showing: " + name;
+    const b = bounds(id);
+    if (!b) return "Section not found on page";
+    animateTo(id === SECTION_IDS[0] ? 0 : b.top);
+    return "Now showing: " + id;
+  }
+  // slow guided scroll THROUGH a section (5–9 s) so pinned / horizontal / scroll-scrubbed parts play fully
+  async function tourSection(name) {
+    await ready();
+    const id = String(name || "").trim();
+    if (!SECTION_IDS.includes(id)) return "Unknown section " + id + ". Valid ids: " + SECTION_IDS.join(", ");
+    const w = win(), b = bounds(id);
+    if (!b) return "Section not found on page";
+    const end = Math.max(b.top, b.end), now = w.scrollY || 0;
+    let from = now;
+    // coming from far away (or from below): glide to the section start first
+    if (now < b.top - w.innerHeight * 0.6 || now > end - 4) { await animateTo(id === SECTION_IDS[0] ? 0 : b.top); from = b.top; }
+    const dist = Math.abs(end - from);
+    const dur = Math.round(Math.min(9000, Math.max(5000, dist * 2.6)));
+    animateTo(end, dur, easeSine);
+    return "Touring " + id + " now (about " + Math.round(dur / 1000) + " seconds of scrolling)";
   }
   async function scrollPage(direction) {
     await ready();
@@ -259,6 +288,7 @@ button.call:disabled{opacity:.5;cursor:default}
       dynamicVariables: DYN,
       clientTools: {
         show_section: ({section}) => showSection(section),
+        tour_section: ({section}) => tourSection(section),
         scroll_page: ({direction}) => scrollPage(direction),
         note_change: ({text}) => noteChange(text),
       },
@@ -299,7 +329,43 @@ button.call:disabled{opacity:.5;cursor:default}
   window.addEventListener("beforeunload", () => { try { conv && conv.endSession(); } catch (e) {} });
 
   // for testing from the console
-  window.__demo = {showSection, scrollPage, noteChange};
+  window.__demo = {showSection, tourSection, scrollPage, noteChange, bounds};
+
+  /* ---------- preload the whole website before the call can start ---------- */
+  (async () => {
+    const t0p = performance.now();
+    await new Promise(res => {
+      const ok = () => { try { return win().location.pathname.indexOf("/p/") === 0 && win().document.readyState === "complete"; } catch (e) { return false; } };
+      if (ok()) return res();
+      iframe.addEventListener("load", res, {once: true});
+    });
+    const w = win(), d = w.document;
+    const imgs = [...d.images].filter(i => !i.closest(".float"));
+    imgs.forEach(i => { i.loading = "eager"; });
+    const vids = [...d.querySelectorAll("video")];
+    vids.forEach(v => { v.preload = "auto"; if (v.readyState < 2) { try { v.load(); } catch (e) {} } });
+    let walk = !w.__walkReady;
+    if (w.__walkReady) w.__walkReady.then(() => { walk = true; });
+    const total = imgs.length + vids.length + 1;
+    const deadline = performance.now() + 30000;
+    await new Promise(res => {
+      const check = () => {
+        const done = imgs.filter(i => i.complete && i.naturalWidth > 0).length
+                   + vids.filter(v => v.readyState >= 3 || v.error).length + (walk ? 1 : 0);
+        const pct = Math.round(done / total * 100);
+        $("prepBar").style.width = pct + "%";
+        if (!conv) stateTxt.textContent = "Preparing your website… " + pct + "%";
+        if (done >= total || performance.now() > deadline) return res();
+        setTimeout(check, 200);
+      };
+      check();
+    });
+    window.__prep = {ms: Math.round(performance.now() - t0p), imgs: imgs.length, vids: vids.length,
+                     missing: imgs.filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.currentSrc || i.src)
+                       .concat(vids.filter(v => v.readyState < 3 && !v.error).map(v => v.currentSrc || v.src))};
+    $("prep").classList.add("done");
+    if (!conv) { setState("", "Ready when you are"); btn.textContent = "Start call"; btn.disabled = false; }
+  })();
 })();
 </script>
 </body>

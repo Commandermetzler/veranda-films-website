@@ -10,7 +10,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0A08'/%3E%3Ccircle cx='32' cy='32' r='15' stroke='%23E8A33D' stroke-width='6' fill='none' stroke-dasharray='5 3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="media/hero.jpg">
+<link rel="preload" as="image" href="media/hero.jpg" fetchpriority="high">
+<link rel="preload" as="video" href="media/hero.mp4" type="video/mp4">
 <script>if(location.search.indexOf('noanim')>-1)document.documentElement.classList.add('noanim');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"Merlin Motors","address":{"@type":"PostalAddress","streetAddress":"42 Stanley St","addressLocality":"Orbost","addressRegion":"VIC","postalCode":"3888","addressCountry":"AU"},"telephone":"+61 3 5154 1909","openingHours":["Mo-Fr 08:00-17:00"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.4","reviewCount":"33"}}</script>
 <style>
@@ -105,7 +106,7 @@ nav.solid{background:rgba(11,10,8,.74);backdrop-filter:blur(16px);padding:12px v
 
 /* CINE — walk-in */
 .cine{position:relative;height:100svh;overflow:hidden;background:#000}
-.cine canvas{position:absolute;inset:0;width:100%;height:100%}
+.cine #cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:block} picture{display:contents}
 .cine .v{position:absolute;inset:0;background:radial-gradient(110% 90% at 50% 50%,transparent 45%,rgba(0,0,0,.72)),linear-gradient(0deg,rgba(0,0,0,.7),transparent 42%)}
 .cap{position:absolute;left:var(--pad);bottom:14vh;max-width:780px;opacity:0}
 .cap h3{font-family:var(--serif);font-weight:300;font-size:clamp(46px, 6.4vw, 120px);line-height:.92}
@@ -212,7 +213,7 @@ footer{padding:clamp(90px, 14vh, 160px) var(--pad) 40px;overflow:hidden}
  .craft{grid-template-columns:1fr;height:auto}.craft .vid{height:60svh}.craft .vid:after{background:linear-gradient(0deg,var(--coal),transparent 50%)}
  .craft .steps{display:block;padding:40px var(--pad) 80px}.step{position:relative;left:auto;right:auto;opacity:1;transform:none;margin-bottom:46px}.prog{display:none}
  .cine .v{z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.78) 45%,rgba(0,0,0,.25) 75%,transparent)}.cine .cap{z-index:2}
- .cine{height:auto}.cine canvas{display:none}.cine{background:url(media/img-innen.jpg) center/cover;min-height:90svh}.cap{position:relative;left:auto;bottom:auto;opacity:1;padding:50vh var(--pad) 60px}.cap+.cap{display:none}.hud,.door{display:none}
+ .cine{height:auto}.cine{background:url(media/img-innen.jpg) center/cover;min-height:90svh}.cap{position:relative;left:auto;bottom:auto;opacity:1;padding:50vh var(--pad) 60px}.cap+.cap{display:none}.hud,.door{display:none}
  .hz .track{flex-direction:column;width:auto;height:auto;padding:100px var(--pad);align-items:stretch}.item,.item.wide{width:100%;height:110vw}.item.wide{height:70vw}
  .row{grid-template-columns:40px 1fr}.row span.q{display:none}
  .visit .in{grid-template-columns:1fr}
@@ -265,7 +266,7 @@ h1 em,h2 em,h3 em,h4 em,.mega em,.cap h3 em,.manifest em,.step h3 em,.big h2 em,
 </nav>
 
 <header class="hero" id="top">
-  <img class="ph" src="media/hero.jpg" alt="A classic sedan with its bonnet open under a workshop lamp">
+  <img class="ph" src="media/hero.jpg" fetchpriority="high" decoding="async" alt="A classic sedan with its bonnet open under a workshop lamp">
   <video src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="auto"></video>
   <canvas id="motes"></canvas>
   <div class="shade"></div>
@@ -297,7 +298,7 @@ h1 em,h2 em,h3 em,h4 em,.mega em,.cap h3 em,.manifest em,.step h3 em,.big h2 em,
 </section>
 
 <section class="craft" id="craft">
-  <div class="vid"><video src="media/haende.mp4" poster="media/haende.jpg" autoplay muted loop playsinline preload="none"></video></div>
+  <div class="vid"><video src="media/haende.mp4" poster="media/haende.jpg" autoplay muted loop playsinline preload="auto"></video></div>
   <div class="steps">
     <div class="step"><div class="mono">01 · Squeezed in</div><h3>Fully booked, <em>still helped.</em></h3><p>“Although fully booked, they squeezed me in for an appointment to have a look at my radiator.”</p></div>
     <div class="step"><div class="mono">02 · Found it</div><h3>Pressure tested. <em>Leak found.</em></h3><p>“Merlin Motors pressure tested my radiator, found the leak and then sourced and installed a new radiator that same day!”</p></div>
@@ -307,7 +308,7 @@ h1 em,h2 em,h3 em,h4 em,.mega em,.cap h3 em,.manifest em,.step h3 em,.big h2 em,
 </section>
 
 <section class="cine" id="walk">
-  <canvas id="cv"></canvas><div class="v"></div>
+  <video id="cv" src="media/walk.mp4" poster="media/walk.jpg" muted playsinline preload="auto" aria-hidden="true"></video><div class="v"></div>
   <div class="door mono"><i></i>Scroll to roll inside</div>
   <div class="cap"><div class="mono brass">42 Stanley Street</div><h3>Pull in <em>on Stanley St.</em></h3><p>“Broke down in Orbost. Limped into Merlin Motors. Best service and lovely staff.” — Google review</p></div>
   <div class="cap"><div class="mono brass">The roller door</div><h3>Talk to them. <em>They listen.</em></h3><p>“You just talk to him, and he actually listens and is happy to help.” — Google review</p></div>
@@ -318,12 +319,12 @@ h1 em,h2 em,h3 em,h4 em,.mega em,.cap h3 em,.manifest em,.step h3 em,.big h2 em,
 <section class="hz" id="bays">
   <div class="track" id="track">
     <div class="intro"><div class="mono brass">On the window</div><h2>Servicing. Brakes. <em>Roadworthies.</em></h2><p>Everything listed on the workshop window, under one roof on Stanley Street.</p></div>
-    <div class="item wide" data-cursor="View"><img src="media/img-fuelle.jpg" alt="Car parts and tools on a workbench" loading="lazy"><div class="lb"><div class="mono">01</div><h4>Log book servicing</h4><p>“Servicing our 4wds … always found them to be great to deal with.”</p></div></div>
-    <div class="item" data-cursor="View"><span class="tag">Licensed tester</span><img src="media/hero.jpg" alt="A classic sedan in the workshop" loading="lazy"><div class="lb"><div class="mono">02</div><h4>Roadworthy testing</h4><p>Licensed roadworthy testing, right here in Orbost.</p></div></div>
-    <div class="item" data-cursor="View"><img src="media/img-brakes.jpg" alt="A brake rotor and caliper being fitted" loading="lazy"><div class="lb"><div class="mono">03</div><h4>Brake repairs</h4><p>“Needed the brakes on our caravan urgently checked, was no trouble.”</p></div></div>
-    <div class="item" data-cursor="View"><img src="media/img-align.jpg" alt="A wheel with an alignment clamp on the hoist" loading="lazy"><div class="lb"><div class="mono">04</div><h4>Wheel alignments &amp; suspension</h4><p>Wheel alignments and suspension upgrades.</p></div></div>
-    <div class="item" data-cursor="View"><span class="tag">Now available</span><img src="media/img-diesel.jpg" alt="A diesel engine bay with a diagnostic laptop" loading="lazy"><div class="lb"><div class="mono">05</div><h4>Custom diesel remapping</h4><p>Now available at the workshop.</p></div></div>
-    <div class="item wide" data-cursor="View"><img src="media/img-strasse.jpg" alt="A 4WD towing a caravan through the forest" loading="lazy"><div class="lb"><div class="mono">06</div><h4>Travellers &amp; road trips</h4><p>“On our way to NSW &amp; Tim saved the day fixing our mechanical woes.”</p></div></div>
+    <div class="item wide" data-cursor="View"><picture><source srcset="media/img-fuelle.avif" type="image/avif"><source srcset="media/img-fuelle.webp" type="image/webp"><img loading="eager" decoding="async" src="media/img-fuelle.jpg" alt="Car parts and tools on a workbench"></picture><div class="lb"><div class="mono">01</div><h4>Log book servicing</h4><p>“Servicing our 4wds … always found them to be great to deal with.”</p></div></div>
+    <div class="item" data-cursor="View"><span class="tag">Licensed tester</span><picture><source srcset="media/hero.avif" type="image/avif"><source srcset="media/hero.webp" type="image/webp"><img loading="eager" decoding="async" src="media/hero.jpg" alt="A classic sedan in the workshop"></picture><div class="lb"><div class="mono">02</div><h4>Roadworthy testing</h4><p>Licensed roadworthy testing, right here in Orbost.</p></div></div>
+    <div class="item" data-cursor="View"><picture><source srcset="media/img-brakes.avif" type="image/avif"><source srcset="media/img-brakes.webp" type="image/webp"><img loading="eager" decoding="async" src="media/img-brakes.jpg" alt="A brake rotor and caliper being fitted"></picture><div class="lb"><div class="mono">03</div><h4>Brake repairs</h4><p>“Needed the brakes on our caravan urgently checked, was no trouble.”</p></div></div>
+    <div class="item" data-cursor="View"><picture><source srcset="media/img-align.avif" type="image/avif"><source srcset="media/img-align.webp" type="image/webp"><img loading="eager" decoding="async" src="media/img-align.jpg" alt="A wheel with an alignment clamp on the hoist"></picture><div class="lb"><div class="mono">04</div><h4>Wheel alignments &amp; suspension</h4><p>Wheel alignments and suspension upgrades.</p></div></div>
+    <div class="item" data-cursor="View"><span class="tag">Now available</span><picture><source srcset="media/img-diesel.avif" type="image/avif"><source srcset="media/img-diesel.webp" type="image/webp"><img loading="eager" decoding="async" src="media/img-diesel.jpg" alt="A diesel engine bay with a diagnostic laptop"></picture><div class="lb"><div class="mono">05</div><h4>Custom diesel remapping</h4><p>Now available at the workshop.</p></div></div>
+    <div class="item wide" data-cursor="View"><picture><source srcset="media/img-strasse.avif" type="image/avif"><source srcset="media/img-strasse.webp" type="image/webp"><img loading="eager" decoding="async" src="media/img-strasse.jpg" alt="A 4WD towing a caravan through the forest"></picture><div class="lb"><div class="mono">06</div><h4>Travellers &amp; road trips</h4><p>“On our way to NSW &amp; Tim saved the day fixing our mechanical woes.”</p></div></div>
   </div>
 </section>
 
@@ -338,7 +339,7 @@ h1 em,h2 em,h3 em,h4 em,.mega em,.cap h3 em,.manifest em,.step h3 em,.big h2 em,
 </section>
 
 <section class="big" id="big">
-  <video src="media/makro.mp4" poster="media/makro.jpg" autoplay muted loop playsinline preload="none"></video>
+  <video src="media/makro.mp4" poster="media/makro.jpg" autoplay muted loop playsinline preload="auto"></video>
   <div class="t"><div><h2>30 <em>min</em></h2><small class="mono">“Busted ABS wire … fixed it on the spot. Done and dusted in 30 mins.”</small></div></div>
 </section>
 
@@ -374,7 +375,7 @@ h1 em,h2 em,h3 em,h4 em,.mega em,.cap h3 em,.manifest em,.step h3 em,.big h2 em,
 </section>
 
 <section class="visit" id="visit">
-  <video src="media/laden.mp4" poster="media/laden.jpg" autoplay muted loop playsinline preload="none"></video>
+  <video src="media/laden.mp4" poster="media/laden.jpg" autoplay muted loop playsinline preload="auto"></video>
   <div class="in">
     <div>
       <div class="mono brass">Visit</div>
@@ -388,7 +389,7 @@ h1 em,h2 em,h3 em,h4 em,.mega em,.cap h3 em,.manifest em,.step h3 em,.big h2 em,
       <div class="amen"><span>Appointments recommended</span><span>Cards &amp; tap to pay</span><span>Wheelchair-accessible entrance</span><span>Accessible parking</span></div>
     </div>
     <a class="mapcard" data-cursor="Map" href="https://www.google.com/maps/search/?api=1&query=Merlin%20Motors&query_place_id=ChIJeV6AuSjKOmsRxo-IfbOfm7E" target="_blank" rel="noopener">
-      <img src="media/laden.jpg" alt="The black brick workshop on Stanley Street at golden hour" loading="lazy">
+      <picture><source srcset="media/laden.avif" type="image/avif"><source srcset="media/laden.webp" type="image/webp"><img loading="eager" decoding="async" src="media/laden.jpg" alt="The black brick workshop on Stanley Street at golden hour"></picture>
       <div class="mapinfo"><div class="mono brass">Find us</div><b>42 Stanley Street</b><span>Orbost VIC 3888 · East Gippsland</span><span class="go">Open in Google Maps →</span></div>
     </a>
   </div>
@@ -469,22 +470,25 @@ mm.add('(min-width: 901px)',()=>{
  const tl=gsap.timeline({scrollTrigger:{trigger:'#craft',start:'top top',end:'+=220%',pin:true,scrub:true}});
  steps.forEach((s,i)=>{tl.to(s,{opacity:1,y:0,duration:.5},i*1.2).to(bars[i],{scaleX:1,duration:1.2,ease:'none'},i*1.2);if(i<steps.length-1)tl.to(s,{opacity:0,y:-40,duration:.4},i*1.2+1)});
  /* walk-in scrub */
- const cv=$('#cv'),cx=cv.getContext('2d'),N=81,fr=[];
- const order=[];for(let s=8;s>=1;s>>=1)for(let i=0;i<N;i+=s)if(!order.includes(i))order.push(i);
- order.forEach(i=>{const im=new Image();im.onload=()=>{fr[i]=im;if(i===0)draw(o.f)};im.src=`frames/c_${String(i+1).padStart(3,'0')}.jpg`});
- const o={f:0};
- function draw(i){let k=Math.round(i);while(k>0&&!fr[k])k--;const im=fr[k];if(!im)return;const W=cv.clientWidth*devicePixelRatio,H=cv.clientHeight*devicePixelRatio;if(cv.width!==W){cv.width=W;cv.height=H}const r=Math.max(W/im.width,H/im.height);cx.drawImage(im,(W-im.width*r)/2,(H-im.height*r)/2,im.width*r,im.height*r)}
+ const cv=$('#cv'),N=81,o={f:0};let frac=0,busy=false;
+ cv.autoplay=false;cv.pause();
+ const seek=()=>{const d=cv.duration;if(!d||!isFinite(d))return;if(cv.seeking){busy=true;return}const t=Math.min(d-.001,Math.max(0,frac*d));if(Math.abs(cv.currentTime-t)>.002)cv.currentTime=t};
+ cv.addEventListener('seeked',()=>{if(busy){busy=false;seek()}});cv.addEventListener('loadedmetadata',seek);
+ /* whole clip into memory: every seek is instant (all-intra encode) */
+ window.__walkReady=fetch(cv.getAttribute('src')).then(r=>r.blob()).then(b=>new Promise(res=>{cv.addEventListener('loadeddata',()=>{seek();res(true)},{once:true});cv.src=URL.createObjectURL(b);cv.load()})).catch(()=>true);
+ function draw(i){frac=i/(N-1);seek()}
  const caps=$$('.cap');
  const ct=gsap.timeline({scrollTrigger:{trigger:'#walk',start:'top top',end:'+=300%',pin:true,scrub:.6,onUpdate:s=>{$('#hudN').textContent='0'+Math.min(3,Math.floor(s.progress*3)+1)}}});
  ct.to(o,{f:N-1,ease:'none',duration:3,onUpdate:()=>draw(o.f)},0);
  ct.to('.door',{opacity:0,duration:.3},.4);
  caps.forEach((c,i)=>{ct.fromTo(c,{opacity:0,y:50},{opacity:1,y:0,duration:.35},i);if(i<2)ct.to(c,{opacity:0,y:-40,duration:.3},i+.7)});
- addEventListener('resize',()=>draw(o.f));
  /* horizontal floor */
  const tr=$('#track');
  gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#bays',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:.8,invalidateOnRefresh:true}});
  $$('.item img').forEach(im=>gsap.fromTo(im,{xPercent:-6},{xPercent:6,ease:'none',scrollTrigger:{trigger:'#bays',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),scrub:true}}));
 });
+
+mm.add('(max-width: 900px)',()=>{const cv=$('#cv');if(!cv)return;cv.loop=true;const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?cv.play().catch(()=>{}):cv.pause()),{threshold:.2});io.observe(cv);window.__walkReady=Promise.resolve(true);return()=>io.disconnect()});
 
 /* menu rows reveal + floating image */
 gsap.from('.row',{y:40,opacity:0,stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.menu',start:'top 70%'}});
