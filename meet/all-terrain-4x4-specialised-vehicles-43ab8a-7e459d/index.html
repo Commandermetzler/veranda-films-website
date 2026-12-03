@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All Terrain 4x4 Specialised Vehicles · Veranda Films</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230A0F1E'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%235BF0E1'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#060912;--navy:#0A0F1E;--navy-2:#10172B;--cream:#F4EFE6;
+  --cream-60:rgba(244,239,230,.62);--cream-30:rgba(244,239,230,.30);--line:rgba(244,239,230,.10);
+  --teal:#5BF0E1;--blue:#2D7CFF;--gold:#FFD08A;--coral:#FF6A4A;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--cream);font-family:var(--font)}
+.app{display:flex;height:100vh;height:100dvh}
+.panel{width:360px;flex:0 0 360px;display:flex;flex-direction:column;gap:18px;padding:22px 22px 18px;background:var(--navy);border-right:1px solid var(--line);overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream-60)}
+.brand b{color:var(--cream);font-weight:600;letter-spacing:.04em}
+.who{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 0 6px}
+.orbwrap{position:relative;width:180px;height:180px}
+canvas#orb{width:180px;height:180px;display:block}
+.label{text-align:center}
+.label .name{font-size:20px;font-weight:600}
+.label .role{font-size:13px;color:var(--cream-60);margin-top:3px}
+.badge{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--teal)}
+.state{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--cream-60);min-height:20px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cream-30)}
+.state.live .dot{background:var(--teal);box-shadow:0 0 0 4px rgba(91,240,225,.15)}
+.state.speak .dot{background:var(--gold);box-shadow:0 0 0 4px rgba(255,208,138,.18)}
+.state.err .dot{background:var(--coral)}
+.timer{font-variant-numeric:tabular-nums;color:var(--cream-30);font-size:13px}
+button.call{appearance:none;border:0;border-radius:14px;padding:15px 18px;font-size:16px;font-weight:600;cursor:pointer;width:100%;transition:transform .15s,opacity .2s;color:#06121a;background:linear-gradient(135deg,#5BF0E1 0%,#2D7CFF 100%)}
+button.call:active{transform:scale(.98)}
+button.call.end{background:var(--coral);color:#fff}
+button.call:disabled{opacity:.5;cursor:default}
+.hint{font-size:12px;color:var(--cream-30);text-align:center;line-height:1.5}
+.box{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(244,239,230,.03)}
+.box h3{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream-60);font-weight:600}
+#changes{margin:0;padding-left:18px;font-size:14px;line-height:1.5}
+#changes li{margin:2px 0}
+#changes:empty::before{content:"Nothing yet — just say what you'd like changed.";color:var(--cream-30);margin-left:-18px;display:block;font-size:13px}
+#captions{font-size:13px;line-height:1.45;max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+#captions p{margin:0}
+#captions .a{color:var(--cream)}
+#captions .u{color:var(--cream-60)}
+#captions:empty::before{content:"Captions appear here during the call.";color:var(--cream-30)}
+.site{flex:1;min-width:0;position:relative;background:#111}
+.site iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0e0a09}
+.foot{margin-top:auto;font-size:11px;color:var(--cream-30);line-height:1.5}
+@media (max-width:800px){
+  .app{flex-direction:column}
+  .panel{width:auto;flex:none;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px;gap:8px;overflow:visible}
+  .brand{display:none}
+  .who{flex-direction:row;padding:0;gap:12px;justify-content:flex-start}
+  .orbwrap,canvas#orb{width:60px;height:60px}
+  .label{text-align:left}
+  .label .name{font-size:16px}
+  .badge{margin-top:4px}
+  .state{justify-content:flex-start;font-size:13px}
+  button.call{padding:11px 14px;font-size:15px}
+  .hint,.foot,.capbox{display:none}
+  .box{padding:8px 12px}
+  #changes{max-height:64px;overflow-y:auto;font-size:13px}
+  .site{flex:1;min-height:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <div class="brand"><b>Veranda Films</b> · Your website</div>
+
+    <div class="who">
+      <div class="orbwrap"><canvas id="orb" width="360" height="360" aria-hidden="true"></canvas></div>
+      <div class="label">
+        <div class="name">Jess</div>
+        <div class="role">Veranda Films</div>
+        <span class="badge">Voice call</span>
+      </div>
+    </div>
+
+    <div class="state" id="state"><span class="dot"></span><span id="stateTxt">Ready when you are</span> <span class="timer" id="timer"></span></div>
+
+    <button class="call" id="btn" type="button">Start call</button>
+    <div class="hint" id="hint">Your browser will ask for your microphone. Jess will walk you through the website on the right.</div>
+
+    <div class="boxes" style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <div class="box"><h3>Changes noted</h3><ol id="changes"></ol></div>
+      <div class="box capbox"><h3>Live captions</h3><div id="captions"></div></div>
+    </div>
+
+    <div class="foot">You are talking to an AI assistant. The call is processed by our voice provider to run the conversation.</div>
+  </aside>
+
+  <main class="site">
+    <iframe id="site" src="/p/all-terrain-4x4-specialised-vehicles-43ab8a/" title="Your website preview"></iframe>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.36.1/dist/lib.iife.js"></script>
+<script>
+(() => {
+  const AGENT_ID = "agent_4101m8x7pa17e8hsjazyc8jzcv8s";
+  // Section ids on the demo website (the agent calls show_section with one of these) — generated by ki-anrufer/gespraechsseite.py
+  const SECTION_IDS = ["top", "manifest", "craft", "walk", "bays", "menu", "big", "sos", "reviews", "visit"];
+  const DYN = {"business_name": "All Terrain 4x4 Specialised Vehicles", "category": "auto repair", "suburb": "Willow Tree", "state": "NSW", "business_facts": "4x4 mechanic, auto machine shop and parts store on the New England Hwy, Willow Tree NSW. Mon–Thu 8 AM – 5 PM, Fri 8 AM – 3 PM. 4.8 on Google. Address: 14-15 New England Hwy, Willow Tree NSW 2339. Phone: +61 2 6747 1414. Google rating 4.8 from 17 reviews. Opening hours: Mo-Th 08:00-17:00, Fr 08:00-15:00.", "sections": "- top = top of the page: headline, Google rating, opening hours — \"Honest. Reliable. Top notch.\"\n- manifest = short intro: address, what they offer, rating — \"14–15 New England Hwy · Willow Tree NSW\"\n- craft = highlights, each with a real Google review quote — \"Guys that know their work.\"\n- walk = scroll story: arriving and walking in — \"Pull in off the highway.\"\n- bays = sideways gallery — \"Mechanic. Machine shop. Parts.\"\n- menu = list of services / products — \"In the bays\"\n- big = big banner — \"8 AM\"\n- sos = call-to-action band with the phone number — \"Call the workshop. Talk to a mechanic.\"\n- reviews = their Google reviews — \"Locals and travellers have had their say.\"\n- visit = address, call and directions buttons, map — \"On the New England Hwy.\"", "customer_first_name": "", "zoom_local_time": "Fri 4 Dec, 12 PM"};
+
+  const $ = id => document.getElementById(id);
+  const iframe = $("site"), btn = $("btn"), stateEl = $("state"), stateTxt = $("stateTxt"), timerEl = $("timer");
+  let conv = null, mode = "idle", t0 = 0, tick = null;
+
+  /* ---------- website control (same origin iframe) ---------- */
+  const win = () => iframe.contentWindow;
+  const ready = () => new Promise(res => {
+    const ok = () => { try { return win().document.readyState === "complete"; } catch (e) { return false; } };
+    if (ok()) return res();
+    iframe.addEventListener("load", () => res(), {once: true});
+    setTimeout(res, 4000);
+  });
+  let anim = 0;
+  function animateTo(y) {
+    const w = win(), from = w.scrollY || w.pageYOffset || 0;
+    const max = Math.max(0, w.document.documentElement.scrollHeight - w.innerHeight);
+    const to = Math.max(0, Math.min(max, y)), dist = to - from;
+    const dur = Math.min(1800, Math.max(600, Math.abs(dist) * 0.35));
+    const id = ++anim, start = performance.now();
+    const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+    const step = now => {
+      if (id !== anim) return;
+      const t = Math.min(1, (now - start) / dur);
+      w.scrollTo(0, from + dist * ease(t));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  async function showSection(name) {
+    await ready();
+    const id = String(name || "").trim();
+    if (!SECTION_IDS.includes(id)) return "Unknown section " + id + ". Valid ids: " + SECTION_IDS.join(", ");
+    const w = win(), d = w.document;
+    let el = d.getElementById(id);
+    if (!el) return "Section not found on page";
+    // pinned (GSAP) sections sit inside a pin-spacer — measure the spacer, not the pinned element
+    if (el.parentElement && el.parentElement.classList.contains("pin-spacer")) el = el.parentElement;
+    const y = id === SECTION_IDS[0] ? 0 : el.getBoundingClientRect().top + (w.scrollY || 0);
+    animateTo(y);
+    return "Now showing: " + name;
+  }
+  async function scrollPage(direction) {
+    await ready();
+    const w = win();
+    const dy = Math.round(w.innerHeight * 0.85) * (direction === "up" ? -1 : 1);
+    animateTo((w.scrollY || 0) + dy);
+    return "Scrolled " + (direction === "up" ? "up" : "down");
+  }
+  function noteChange(text) {
+    const t = String(text || "").trim();
+    if (!t) return "Empty note";
+    const li = document.createElement("li");
+    li.textContent = t;
+    $("changes").appendChild(li);
+    return "Noted: " + t;
+  }
+
+  /* ---------- UI state ---------- */
+  function setState(cls, txt) {
+    stateEl.className = "state " + (cls || "");
+    stateTxt.textContent = txt;
+  }
+  function caption(role, text) {
+    if (!text) return;
+    const box = $("captions"), p = document.createElement("p");
+    p.className = role === "agent" || role === "ai" ? "a" : "u";
+    p.textContent = (p.className === "a" ? "Jess: " : "You: ") + text;
+    box.appendChild(p);
+    while (box.children.length > 30) box.removeChild(box.firstChild);
+    box.scrollTop = box.scrollHeight;
+  }
+  function startTimer() {
+    t0 = Date.now();
+    tick = setInterval(() => {
+      const s = Math.floor((Date.now() - t0) / 1000);
+      timerEl.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    }, 500);
+  }
+  function stopTimer() { clearInterval(tick); tick = null; }
+
+  /* ---------- orb (animated sound visual, no face) ---------- */
+  const cv = $("orb"), cx = cv.getContext("2d");
+  let lvl = 0, phase = 0;
+  function draw() {
+    let target = 0;
+    try {
+      if (conv && mode === "speaking") target = Math.min(1, conv.getOutputVolume() * 2.2);
+      else if (conv && mode === "listening") target = Math.min(1, conv.getInputVolume() * 1.6) * 0.45;
+    } catch (e) {}
+    lvl += (target - lvl) * 0.18;
+    phase += 0.018 + lvl * 0.06;
+    const W = cv.width, H = cv.height, R = W * 0.30;
+    cx.clearRect(0, 0, W, H);
+    const speaking = mode === "speaking";
+    const c1 = speaking ? "255,208,138" : "91,240,225", c2 = speaking ? "255,106,74" : "45,124,255";
+    // halo rings
+    for (let k = 3; k >= 1; k--) {
+      cx.beginPath();
+      cx.arc(W/2, H/2, R + k * 14 * (0.4 + lvl * 1.4), 0, Math.PI * 2);
+      cx.fillStyle = `rgba(${c1},${0.05 + lvl * 0.06 / k})`;
+      cx.fill();
+    }
+    // wavy blob
+    cx.beginPath();
+    const n = 90;
+    for (let i = 0; i <= n; i++) {
+      const a = i / n * Math.PI * 2;
+      const r = R * (1 + (0.025 + lvl * 0.12) * Math.sin(a * 5 + phase * 3) + (0.015 + lvl * 0.08) * Math.sin(a * 3 - phase * 2));
+      const x = W/2 + Math.cos(a) * r, y = H/2 + Math.sin(a) * r;
+      i ? cx.lineTo(x, y) : cx.moveTo(x, y);
+    }
+    const g = cx.createRadialGradient(W/2 - R*.3, H/2 - R*.35, R*.1, W/2, H/2, R*1.15);
+    g.addColorStop(0, `rgba(${c1},1)`); g.addColorStop(1, `rgba(${c2},${conv ? 1 : .55})`);
+    cx.fillStyle = g; cx.fill();
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  /* ---------- call ---------- */
+  async function start() {
+    btn.disabled = true;
+    setState("", "Asking for your microphone…");
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({audio: true});
+      s.getTracks().forEach(t => t.stop());
+    } catch (e) {
+      setState("err", "Microphone blocked — please allow it and try again");
+      btn.disabled = false;
+      return;
+    }
+    setState("", "Connecting…");
+    const opts = {
+      agentId: AGENT_ID,
+      dynamicVariables: DYN,
+      clientTools: {
+        show_section: ({section}) => showSection(section),
+        scroll_page: ({direction}) => scrollPage(direction),
+        note_change: ({text}) => noteChange(text),
+      },
+      onConnect: () => { setState("live", "Connected"); startTimer(); btn.textContent = "End call"; btn.classList.add("end"); btn.disabled = false; },
+      onDisconnect: (d) => {
+        conv = null; mode = "idle"; stopTimer();
+        setState("", d && d.reason === "agent" ? "Jess ended the call" : d && d.reason === "error" ? "Call dropped" : "Call ended");
+        btn.textContent = "Start call"; btn.classList.remove("end"); btn.disabled = false;
+      },
+      onModeChange: ({mode: m}) => {
+        mode = m;
+        if (m === "speaking") setState("speak", "Jess is speaking");
+        else setState("live", "Listening…");
+      },
+      onMessage: (m) => caption(m.role || m.source, m.message),
+      onError: (msg) => { console.warn("Conversation error:", msg); },
+    };
+    try {
+      // 03.12.: WebSocket zuerst — WebRTC-Ton wird von VPNs/Firmennetzen oft geblockt (Text kam an, Ton nicht)
+      conv = await ElevenLabsClient.Conversation.startSession({...opts, connectionType: "websocket"});
+    } catch (e1) {
+      console.warn("WebSocket start failed, trying WebRTC:", e1);
+      try {
+        conv = await ElevenLabsClient.Conversation.startSession({...opts, connectionType: "webrtc"});
+      } catch (e2) {
+        console.error(e2);
+        setState("err", "Could not connect — please try again");
+        btn.disabled = false;
+        conv = null;
+      }
+    }
+  }
+  async function end() {
+    btn.disabled = true;
+    try { if (conv) await conv.endSession(); } catch (e) {}
+  }
+  btn.addEventListener("click", () => (conv ? end() : start()));
+  window.addEventListener("beforeunload", () => { try { conv && conv.endSession(); } catch (e) {} });
+
+  // for testing from the console
+  window.__demo = {showSection, scrollPage, noteChange};
+})();
+</script>
+</body>
+</html>
