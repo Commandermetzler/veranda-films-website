@@ -263,11 +263,12 @@ button.call:disabled{opacity:.5;cursor:default}
       onError: (msg) => { console.warn("Conversation error:", msg); },
     };
     try {
-      conv = await ElevenLabsClient.Conversation.startSession(opts);
+      // 03.12.: WebSocket zuerst — WebRTC-Ton wird von VPNs/Firmennetzen oft geblockt (Text kam an, Ton nicht)
+      conv = await ElevenLabsClient.Conversation.startSession({...opts, connectionType: "websocket"});
     } catch (e1) {
-      console.warn("WebRTC start failed, trying WebSocket:", e1);
+      console.warn("WebSocket start failed, trying WebRTC:", e1);
       try {
-        conv = await ElevenLabsClient.Conversation.startSession({...opts, connectionType: "websocket"});
+        conv = await ElevenLabsClient.Conversation.startSession({...opts, connectionType: "webrtc"});
       } catch (e2) {
         console.error(e2);
         setState("err", "Could not connect — please try again");
