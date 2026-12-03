@@ -342,7 +342,8 @@ button.call:disabled{opacity:.5;cursor:default}
     const w = win(), d = w.document;
     const imgs = [...d.images].filter(i => !i.closest(".float"));
     imgs.forEach(i => { i.loading = "eager"; });
-    const vids = [...d.querySelectorAll("video")];
+    // the scroll-scrubbed walk-in clip (#cv) is fetched by the page itself as a blob (window.__walkReady) — don't load it twice
+    const vids = [...d.querySelectorAll("video")].filter(v => !(w.__walkReady && v.id === "cv"));
     vids.forEach(v => { v.preload = "auto"; if (v.readyState < 2) { try { v.load(); } catch (e) {} } });
     let walk = !w.__walkReady;
     if (w.__walkReady) w.__walkReady.then(() => { walk = true; });

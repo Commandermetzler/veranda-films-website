@@ -308,7 +308,7 @@ h1 em,h2 em,h3 em,h4 em,.mega em,.cap h3 em,.manifest em,.step h3 em,.big h2 em,
 </section>
 
 <section class="cine" id="walk">
-  <video id="cv" src="media/walk.mp4" poster="media/walk.jpg" muted playsinline preload="auto" aria-hidden="true"></video><div class="v"></div>
+  <video id="cv" src="media/walk.mp4" poster="media/walk.jpg" muted playsinline preload="none" aria-hidden="true"></video><div class="v"></div>
   <div class="door mono"><i></i>Scroll to roll inside</div>
   <div class="cap"><div class="mono brass">42 Stanley Street</div><h3>Pull in <em>on Stanley St.</em></h3><p>“Broke down in Orbost. Limped into Merlin Motors. Best service and lovely staff.” — Google review</p></div>
   <div class="cap"><div class="mono brass">The roller door</div><h3>Talk to them. <em>They listen.</em></h3><p>“You just talk to him, and he actually listens and is happy to help.” — Google review</p></div>
@@ -488,7 +488,7 @@ mm.add('(min-width: 901px)',()=>{
  $$('.item img').forEach(im=>gsap.fromTo(im,{xPercent:-6},{xPercent:6,ease:'none',scrollTrigger:{trigger:'#bays',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),scrub:true}}));
 });
 
-mm.add('(max-width: 900px)',()=>{const cv=$('#cv');if(!cv)return;cv.loop=true;const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?cv.play().catch(()=>{}):cv.pause()),{threshold:.2});io.observe(cv);window.__walkReady=Promise.resolve(true);return()=>io.disconnect()});
+mm.add('(max-width: 900px)',()=>{const cv=$('#cv');if(!cv)return;cv.loop=true;cv.preload='auto';cv.load();const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?cv.play().catch(()=>{}):cv.pause()),{threshold:.2});io.observe(cv);window.__walkReady=Promise.resolve(true);return()=>io.disconnect()});
 
 /* menu rows reveal + floating image */
 gsap.from('.row',{y:40,opacity:0,stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.menu',start:'top 70%'}});
