@@ -347,12 +347,14 @@ button.call:disabled{opacity:.5;cursor:default}
     vids.forEach(v => { v.preload = "auto"; if (v.readyState < 2) { try { v.load(); } catch (e) {} } });
     let walk = !w.__walkReady;
     if (w.__walkReady) w.__walkReady.then(() => { walk = true; });
+    // phones/tablets don't buffer muted videos ahead of playing → there only wait for metadata
+    const need = w.innerWidth > 900 ? 3 : 1;
     const total = imgs.length + vids.length + 1;
-    const deadline = performance.now() + 30000;
+    const deadline = performance.now() + 25000;
     await new Promise(res => {
       const check = () => {
         const done = imgs.filter(i => i.complete && i.naturalWidth > 0).length
-                   + vids.filter(v => v.readyState >= 3 || v.error).length + (walk ? 1 : 0);
+                   + vids.filter(v => v.readyState >= need || v.error).length + (walk ? 1 : 0);
         const pct = Math.round(done / total * 100);
         $("prepBar").style.width = pct + "%";
         if (!conv) stateTxt.textContent = "Preparing your website… " + pct + "%";
@@ -363,7 +365,7 @@ button.call:disabled{opacity:.5;cursor:default}
     });
     window.__prep = {ms: Math.round(performance.now() - t0p), imgs: imgs.length, vids: vids.length,
                      missing: imgs.filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.currentSrc || i.src)
-                       .concat(vids.filter(v => v.readyState < 3 && !v.error).map(v => v.currentSrc || v.src))};
+                       .concat(vids.filter(v => v.readyState < need && !v.error).map(v => v.currentSrc || v.src))};
     $("prep").classList.add("done");
     if (!conv) { setState("", "Ready when you are"); btn.textContent = "Start call"; btn.disabled = false; }
   })();
