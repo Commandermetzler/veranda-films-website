@@ -1,0 +1,4 @@
+# Vorschau: nicht indexieren. Beim Verkauf: Allow: / und Sitemap-Zeile aktivieren.
+User-agent: *
+Disallow: /
+# Sitemap: https://verandafilms.com/p/catuzza-boutique-v3-efb662/sitemap.xml
