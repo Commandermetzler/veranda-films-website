@@ -235,6 +235,17 @@ button.call:disabled{opacity:.5;cursor:default}
     try {
       const s = await navigator.mediaDevices.getUserMedia({audio: true});
       s.getTracks().forEach(t => t.stop());
+      // 03.12.: virtuelle Geräte (Zoom, Teams, BlackHole …) liefern Stille → echtes Mikrofon/echte Lautsprecher wählen
+      const devs = await navigator.mediaDevices.enumerateDevices();
+      const virtuell = /virtual|zoom|teams|blackhole|loopback|soundflower|krisp|obs|webex|aggregate/i;
+      const waehle = (art, bevorzugt) => {
+        const echte = devs.filter(d => d.kind === art && !virtuell.test(d.label));
+        return (echte.find(d => bevorzugt.test(d.label)) || echte.find(d => d.deviceId === "default") || echte[0] || {}).deviceId;
+      };
+      window.__micId = waehle("audioinput", /built-in|macbook|internal|headset|airpods|usb/i);
+      window.__speakerId = waehle("audiooutput", /airpods|headphone|kopfh|built-in|macbook|speaker/i);
+      const mic = devs.find(d => d.deviceId === window.__micId);
+      if (mic) console.log("Mikrofon:", mic.label);
     } catch (e) {
       setState("err", "Microphone blocked — please allow it and try again");
       btn.disabled = false;
@@ -243,6 +254,8 @@ button.call:disabled{opacity:.5;cursor:default}
     setState("", "Connecting…");
     const opts = {
       agentId: AGENT_ID,
+      ...(window.__micId ? {inputDeviceId: window.__micId} : {}),
+      ...(window.__speakerId ? {outputDeviceId: window.__speakerId} : {}),
       dynamicVariables: {"business_name": "Barcoo Butchery", "category": "butcher shop", "suburb": "Blackall", "state": "QLD", "business_facts": "Country butcher on Shamrock St, Blackall QLD. Beef, lamb, chicken, sausages and bacon. Mon–Fri 7 AM – 5 PM, Sat 7 AM – 12 PM. 4.7 on Google. Address: 47 Shamrock St, Blackall QLD 4472. Phone: +61 7 4657 4684. Google rating 4.7 from 7 reviews. Opening hours: Mo-Fr 07:00-17:00, Sa 07:00-12:00.", "sections": "- hero = top of the page: headline, Google rating, opening hours — \"Your first stop in Blackall.\"\n- about = short intro: address, what they offer, rating — \"No. 47 · Shamrock St · Blackall QLD\"\n- craft = highlights, each with a real Google review quote — \"Great beef, locally sourced.\"\n- walk_in = scroll story: arriving and walking in — \"Pull up on the corner.\"\n- counter = sideways gallery — \"A heap of meat, bacon and snags.\"\n- products = list of services / products — \"On the block\"\n- opening_hours = big banner — \"7 AM\"\n- reviews = their Google reviews — \"Travellers and locals have had their say.\"\n- contact = address, call and directions buttons, map — \"Under the red awning.\"", "customer_first_name": "", "zoom_local_time": ""},
       clientTools: {
         show_section: ({section}) => showSection(section),

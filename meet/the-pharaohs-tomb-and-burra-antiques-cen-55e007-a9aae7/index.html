@@ -235,6 +235,17 @@ button.call:disabled{opacity:.5;cursor:default}
     try {
       const s = await navigator.mediaDevices.getUserMedia({audio: true});
       s.getTracks().forEach(t => t.stop());
+      // 03.12.: virtuelle Geräte (Zoom, Teams, BlackHole …) liefern Stille → echtes Mikrofon/echte Lautsprecher wählen
+      const devs = await navigator.mediaDevices.enumerateDevices();
+      const virtuell = /virtual|zoom|teams|blackhole|loopback|soundflower|krisp|obs|webex|aggregate/i;
+      const waehle = (art, bevorzugt) => {
+        const echte = devs.filter(d => d.kind === art && !virtuell.test(d.label));
+        return (echte.find(d => bevorzugt.test(d.label)) || echte.find(d => d.deviceId === "default") || echte[0] || {}).deviceId;
+      };
+      window.__micId = waehle("audioinput", /built-in|macbook|internal|headset|airpods|usb/i);
+      window.__speakerId = waehle("audiooutput", /airpods|headphone|kopfh|built-in|macbook|speaker/i);
+      const mic = devs.find(d => d.deviceId === window.__micId);
+      if (mic) console.log("Mikrofon:", mic.label);
     } catch (e) {
       setState("err", "Microphone blocked — please allow it and try again");
       btn.disabled = false;
@@ -243,6 +254,8 @@ button.call:disabled{opacity:.5;cursor:default}
     setState("", "Connecting…");
     const opts = {
       agentId: AGENT_ID,
+      ...(window.__micId ? {inputDeviceId: window.__micId} : {}),
+      ...(window.__speakerId ? {outputDeviceId: window.__speakerId} : {}),
       dynamicVariables: DYN,
       clientTools: {
         show_section: ({section}) => showSection(section),
