@@ -1,0 +1,154 @@
+/* fx.css — Effekt-Bibliothek für Demo-Websites (06.12.2026). Nur transform/opacity/clip-path/filter. */
+:root{--fx-ease:cubic-bezier(.2,.8,.2,1);--fx-acc:#e33}
+.fx-js [data-fx~="scroll-stagger-cards"]>*{opacity:0;transform:translateY(26px);transition:opacity .55s var(--fx-ease),transform .55s var(--fx-ease)}
+.fx-js [data-fx~="scroll-stagger-cards"].fx-on>*{opacity:1;transform:none}
+/* Wörter / Zeilen */
+.fxw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.fxw>span{display:inline-block;transform:translateY(105%);transition:transform .6s var(--fx-ease)}
+.fx-on .fxw>span,.fxw.fx-on>span{transform:none}
+.fx-js [data-fx~="text-blur-in"]{filter:blur(12px);opacity:0;transition:filter 1.1s var(--fx-ease),opacity 1.1s var(--fx-ease)}
+.fx-js [data-fx~="text-blur-in"].fx-on{filter:none;opacity:1}
+[data-fx~="text-gradient-sweep"]{background-size:220% 100%!important;animation:fxSweep 6s linear infinite}
+@keyframes fxSweep{to{background-position:-220% 0}}
+[data-fx~="text-highlight-draw"]{background-image:linear-gradient(var(--fx-hl,currentColor),var(--fx-hl,currentColor));background-repeat:no-repeat;background-position:0 92%;background-size:0 .09em;transition:background-size 1.1s var(--fx-ease) .2s}
+[data-fx~="text-highlight-draw"].fx-on{background-size:100% .09em}
+[data-fx~="text-typewriter"] .fx-caret{display:inline-block;width:.08em;height:1em;background:currentColor;margin-left:.06em;vertical-align:-.12em;animation:fxBlink .9s steps(1) infinite}
+@keyframes fxBlink{50%{opacity:0}}
+[data-fx~="text-rotator"]{display:inline-grid;vertical-align:bottom;overflow:hidden}
+[data-fx~="text-rotator"]>span{grid-area:1/1;transition:transform .7s var(--fx-ease),opacity .7s;transform:translateY(100%);opacity:0;white-space:nowrap}
+[data-fx~="text-rotator"]>span.on{transform:none;opacity:1}
+[data-fx~="text-rotator"]>span.out{transform:translateY(-100%);opacity:0}
+[data-fx~="text-outline-fill"]{color:transparent;-webkit-text-stroke:1px var(--fx-ol,currentColor);background:linear-gradient(90deg,var(--fx-ol,#fff) 0 50%,transparent 50%) no-repeat;background-size:200% 100%;background-position:calc(100% - var(--fx-p,0)*100%) 0;-webkit-background-clip:text;background-clip:text}
+[data-fx~="text-scroll-scale"]{transform:scale(calc(.82 + var(--fx-p,0)*.18)) translateX(calc((1 - var(--fx-p,0))*-6%));transform-origin:left center;will-change:transform}
+/* Laufband */
+[data-fx~="text-marquee"],[data-fx~="reviews-marquee"]{overflow:hidden;white-space:nowrap;display:flex}
+.fx-track{display:flex;flex:none;animation:fxMarq var(--fx-dur,32s) linear infinite}
+[data-fx~="reviews-marquee"] .fx-track{animation-duration:var(--fx-dur,70s)}
+[data-fx~="reviews-marquee"]:hover .fx-track{animation-play-state:paused}
+@keyframes fxMarq{to{transform:translateX(-50%)}}
+/* Bilder */
+.fx-js [data-fx~="img-reveal-mask"]{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--fx-ease)}
+.fx-js [data-fx~="img-reveal-mask"].fx-on{clip-path:inset(0 0 0 0)}
+[data-fx~="img-parallax"],[data-fx~="img-zoom-on-scroll"]{will-change:transform}
+[data-fx~="img-hover-zoom"] img{transition:transform 1.2s var(--fx-ease)}
+[data-fx~="img-hover-zoom"]:hover img,[data-fx~="img-hover-zoom"].fx-on.fx-touch img{transform:scale(1.07)}
+[data-fx~="hero-kenburns"] img,[data-fx~="hero-kenburns"] video{animation:fxKen 22s ease-in-out infinite alternate}
+@keyframes fxKen{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
+.fx-fine [data-fx~="img-tilt-3d"],.fx-fine [data-fx~="card-tilt"]{transform-style:preserve-3d;transition:transform .5s var(--fx-ease),box-shadow .5s}
+/* Handy-Ersatz: Karte richtet sich beim Sichtbarwerden einmal auf, danach ohne Transform (gestochen scharf) */
+.fx-touch [data-fx~="card-tilt"],.fx-touch [data-fx~="img-tilt-3d"]{opacity:0;transform:perspective(900px) rotateX(14deg) translateY(28px);transform-origin:50% 100%;transition:opacity .9s var(--fx-ease),transform .9s var(--fx-ease)}
+.fx-touch [data-fx~="card-tilt"].fx-on,.fx-touch [data-fx~="img-tilt-3d"].fx-on{opacity:1;transform:none}
+[data-fx~="img-spotlight"]{position:relative}
+[data-fx~="img-spotlight"]::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(220px 220px at var(--fx-x,50%) var(--fx-y,40%),rgba(255,255,255,.22),transparent 70%);mix-blend-mode:soft-light;transition:opacity .4s}
+.fx-touch [data-fx~="img-spotlight"]::after,[data-fx~="img-spotlight"].fx-touch::after{animation:fxSpot 5s ease-in-out infinite alternate}
+@keyframes fxSpot{from{--fx-x:10%}to{--fx-x:90%}}
+@property --fx-x{syntax:'<percentage>';inherits:true;initial-value:50%}
+@property --fx-y{syntax:'<percentage>';inherits:true;initial-value:40%}
+/* Leuchtrahmen */
+[data-fx~="glow-borders"]{position:relative;isolation:isolate}
+[data-fx~="glow-borders"]::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1px;background:conic-gradient(from var(--fx-a,0deg),transparent 0 70%,var(--fx-acc) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:fxSpin 6s linear infinite}
+@property --fx-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes fxSpin{to{--fx-a:360deg}}
+[data-fx~="shadow-depth"]{transition:box-shadow .8s var(--fx-ease),transform .8s var(--fx-ease)}
+[data-fx~="shadow-depth"].fx-on{box-shadow:0 30px 60px -24px rgba(0,0,0,.35)}
+[data-fx~="shadow-depth"]:hover{transform:translateY(-4px);box-shadow:0 40px 70px -26px rgba(0,0,0,.45)}
+/* Knöpfe */
+[data-fx~="btn-ripple"],[data-fx~="btn-fill-sweep"]{position:relative;overflow:hidden;isolation:isolate}
+.fx-rip{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.45);animation:fxRip .7s ease-out forwards;pointer-events:none}
+@keyframes fxRip{to{transform:scale(1);opacity:0}}
+[data-fx~="btn-fill-sweep"]::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--fx-fill,rgba(255,255,255,.18));transform:scaleX(0);transform-origin:left;transition:transform .6s var(--fx-ease)}
+[data-fx~="btn-fill-sweep"]:hover::after{transform:scaleX(1)}
+/* Handy-Ersatz: einmaliger Lichtstreif beim Sichtbarwerden, Knopf bleibt danach unverändert */
+[data-fx~="btn-fill-sweep"].fx-on.fx-touch::after{animation:fxSweepOnce 1.3s var(--fx-ease) .3s 1 both}
+@keyframes fxSweepOnce{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}51%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+[data-fx~="click-to-call-pulse"]{position:relative}
+[data-fx~="click-to-call-pulse"]::before{content:"";position:absolute;inset:-3px;border-radius:inherit;border:2px solid currentColor;opacity:0;animation:fxPulse 2.4s ease-out infinite}
+@keyframes fxPulse{0%{transform:scale(.96);opacity:.55}100%{transform:scale(1.18);opacity:0}}
+[data-fx~="cursor-magnetic"]{transition:transform .35s var(--fx-ease)}
+[data-fx~="cursor-magnetic"]:active{transform:scale(.96)}
+/* Karten-Flip */
+[data-fx~="card-flip"]{perspective:1200px;cursor:pointer}
+[data-fx~="card-flip"] .fx-inner{position:relative;transition:transform .9s var(--fx-ease);transform-style:preserve-3d;height:100%}
+[data-fx~="card-flip"].flip .fx-inner{transform:rotateY(180deg)}
+[data-fx~="card-flip"] .fx-front,[data-fx~="card-flip"] .fx-back{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+[data-fx~="card-flip"] .fx-back{position:absolute;inset:0;transform:rotateY(180deg);overflow:auto}
+/* SVG-Pfad */
+[data-fx~="scroll-svg-path"] path,[data-fx~="scroll-svg-path"].fxp{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--fx-p,0))}
+/* Abschnitts-Trenner */
+[data-fx~="section-divider-anim"]{transform-origin:left;transform:scaleX(var(--fx-p,0))}
+/* Fortschritt, nach oben, Korn */
+[data-fx~="scroll-progress-bar"]{position:fixed;left:0;top:0;height:3px;width:100%;z-index:90;transform-origin:left;transform:scaleX(var(--fx-p,0));background:var(--fx-acc);pointer-events:none}
+[data-fx~="back-to-top"]{position:fixed;right:16px;bottom:92px;z-index:65;width:48px;height:48px;border-radius:50%;border:0;background:rgba(20,20,20,.82);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;backdrop-filter:blur(6px)}
+[data-fx~="back-to-top"].fx-on{opacity:1;transform:none}
+[data-fx~="back-to-top"] svg{position:absolute;inset:0;transform:rotate(-90deg)}
+[data-fx~="back-to-top"] circle{fill:none;stroke:var(--fx-acc);stroke-width:3;stroke-dasharray:138;stroke-dashoffset:calc(138 - var(--fx-p,0)*138)}
+@media (min-width:901px){[data-fx~="back-to-top"]{bottom:64px}}
+@media (max-width:900px){[data-fx~="back-to-top"]{display:none}}
+[data-fx~="bg-grain"]{position:fixed;inset:-50%;z-index:80;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:fxGrain 1s steps(6) infinite}
+@keyframes fxGrain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+[data-fx~="bg-gradient-mesh"]{background-size:200% 200%!important;animation:fxMesh 14s ease-in-out infinite alternate}
+@keyframes fxMesh{from{background-position:0 0}to{background-position:100% 100%}}
+[data-fx~="bg-light-leak"]{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(40% 60% at var(--fx-x,20%) 30%,rgba(255,190,120,.22),transparent 70%);mix-blend-mode:screen;animation:fxLeak 9s ease-in-out infinite alternate}
+@keyframes fxLeak{from{--fx-x:10%}to{--fx-x:85%}}
+/* Cursor */
+[data-fx~="cursor-custom"]{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--fx-acc);border-radius:50%;pointer-events:none;z-index:999;transition:width .3s,height .3s,margin .3s,background .3s;display:none;mix-blend-mode:difference}
+.fx-fine [data-fx~="cursor-custom"]{display:block}
+[data-fx~="cursor-custom"].big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(255,255,255,.12)}
+[data-fx~="cursor-glow-bg"]{background-image:radial-gradient(500px 500px at var(--fx-x,50%) var(--fx-y,50%),rgba(255,255,255,.07),transparent 70%)}
+/* Rund-Siegel */
+[data-fx~="badge-rotating"] svg{animation:fxRot 18s linear infinite}
+@keyframes fxRot{to{transform:rotate(360deg)}}
+/* Sterne */
+.fx-js [data-fx~="rating-stars-fill"] i{transition:width 1.6s var(--fx-ease) .2s}
+.fx-js [data-fx~="rating-stars-fill"]:not(.fx-on) i{width:0!important}
+/* Scroll-Hinweis */
+[data-fx~="hero-scroll-cue"]{display:inline-block;width:1.5px;height:46px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
+[data-fx~="hero-scroll-cue"]::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:#fff;animation:fxCue 1.8s var(--fx-ease) infinite}
+@keyframes fxCue{to{top:110%}}
+/* Vorhang */
+[data-fx~="hero-curtain"]{position:absolute;inset:0;z-index:5;background:var(--fx-cur,#111);transform-origin:top;animation:fxCurtain 1.1s var(--fx-ease) .15s forwards;pointer-events:none}
+@keyframes fxCurtain{to{transform:scaleY(0)}}
+/* Logo */
+[data-fx~="logo-animated"] .fxl{display:inline-block;opacity:0;transform:translateY(60%);animation:fxLogo .7s var(--fx-ease) forwards}
+@keyframes fxLogo{to{opacity:1;transform:none}}
+/* Kopf */
+[data-fx~="nav-hide-on-scroll"]{transition:transform .4s var(--fx-ease),background .3s,border-color .3s,color .3s}
+[data-fx~="nav-hide-on-scroll"].fx-hide{transform:translateY(-100%)}
+[data-fx~="nav-active-indicator"].on{opacity:1!important;box-shadow:inset 0 -2px 0 currentColor}
+/* Seitenübergang */
+.fx-wipe{position:fixed;inset:0;z-index:200;pointer-events:none;background:var(--fx-acc);transform:scaleY(0);transform-origin:bottom}
+.fx-wipe.go{animation:fxWipe .7s var(--fx-ease)}
+@keyframes fxWipe{0%{transform:scaleY(0);transform-origin:bottom}45%{transform:scaleY(1);transform-origin:bottom}55%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:top}}
+/* Akkordeon */
+[data-fx~="accordion-smooth"] .fx-acc-body{overflow:hidden;transition:height .5s var(--fx-ease)}
+/* Reiter */
+[data-fx~="tabs-animated"]{position:relative}
+[data-fx~="tabs-animated"] .fx-ind{position:absolute;top:0;bottom:0;left:0;z-index:0;background:currentColor;transition:transform .45s var(--fx-ease),width .45s var(--fx-ease)}
+[data-fx~="tabs-animated"] button{position:relative;z-index:1;background:transparent!important;transition:color .45s}
+/* Karte */
+[data-fx~="map-animated"] .fx-pin{position:absolute;left:50%;top:28%;width:22px;height:22px;margin-left:-11px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--fx-acc);z-index:3;animation:fxDrop 1.2s var(--fx-ease) both}
+[data-fx~="map-animated"] .fx-pin::after{content:"";position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;border:2px solid var(--fx-acc);animation:fxPulse 2s ease-out infinite}
+@keyframes fxDrop{from{transform:translateY(-60px) rotate(-45deg);opacity:0}}
+/* Schritte */
+[data-fx~="process-steps"]>*{opacity:0;transform:translateY(24px) scale(.98);transition:opacity .7s var(--fx-ease),transform .7s var(--fx-ease)}
+[data-fx~="process-steps"].fx-on>*{opacity:1;transform:none}
+/* Team */
+[data-fx~="team-hover"]{transition:transform .5s var(--fx-ease),box-shadow .5s}
+[data-fx~="team-hover"]:hover,[data-fx~="team-hover"].fx-on.fx-touch{transform:translateY(-6px);box-shadow:0 24px 50px -20px rgba(0,0,0,.35)}
+/* Fuß */
+.fx-js [data-fx~="footer-reveal"]>*{opacity:0;transform:translateY(40px);transition:opacity 1s var(--fx-ease),transform 1s var(--fx-ease)}
+.fx-js [data-fx~="footer-reveal"].fx-on>*{opacity:1;transform:none}
+/* Zähler */
+[data-fx~="text-counter"]{font-variant-numeric:tabular-nums}
+/* Partikel */
+[data-fx~="bg-particles"]{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+/* SVG-Symbole */
+[data-fx~="svg-icons-animated"] path,[data-fx~="svg-icons-animated"] circle,[data-fx~="svg-icons-animated"] rect{stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset 1.6s var(--fx-ease)}
+[data-fx~="svg-icons-animated"].fx-on path,[data-fx~="svg-icons-animated"].fx-on circle,[data-fx~="svg-icons-animated"].fx-on rect{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){
+ [data-fx]{animation:none!important;transition:none!important}
+ .fx-js [data-fx~="img-reveal-mask"],.fx-js [data-fx~="text-blur-in"]{clip-path:none;filter:none;opacity:1}
+ .fxw>span{transform:none}
+ .fx-js [data-fx~="scroll-stagger-cards"]>*,[data-fx~="process-steps"]>*,.fx-js [data-fx~="footer-reveal"]>*{opacity:1;transform:none}
+ .fx-track{animation:none}
+}
