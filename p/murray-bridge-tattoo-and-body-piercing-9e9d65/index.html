@@ -48,12 +48,12 @@ header.s{background:rgba(13,11,10,.92);backdrop-filter:blur(10px);-webkit-backdr
 .wm b{font:italic 600 23px/1 "Bodoni Moda",serif}
 .wm small{font:600 9.5px/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:6px}
 nav{display:flex;gap:26px;align-items:center}
-nav a.l{text-decoration:none;color:var(--mut);font-size:15px}nav a.l:hover{color:var(--bone)}
+nav a.l{text-decoration:none;color:var(--bone);font-size:15px}nav a.l:hover{color:var(--bone)}
 nav .btn{padding:11px 16px;font-size:14.5px}
 /* Hero geteilt */
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:100svh;padding:0}
 .hero-tx{display:flex;flex-direction:column;justify-content:flex-end;padding:110px clamp(24px,4vw,64px) 60px max(4vw,calc((100vw - 1240px)/2));background:radial-gradient(120% 80% at 0% 100%,#2a0f0c 0%,var(--ink) 60%)}
-.hero h1{font-size:clamp(58px,6.6vw,112px);font-weight:500;line-height:1.06}
+.hero h1{font-size:clamp(58px,6.6vw,112px);font-weight:500;line-height:1.16}
 .hero h1 em{display:block;font-weight:500}
 .hero-src{color:var(--mut);font-size:14px;margin:16px 0 26px}
 .lede{font-size:19px;color:#e2d9c8;max-width:28em;margin-bottom:28px}
@@ -192,6 +192,28 @@ footer{background:#070605;padding:56px 0 110px;color:var(--mut);font-size:15px}
 .giant{font:italic 500 clamp(34px,7.2vw,118px)/1 "Bodoni Moda",serif;color:transparent;-webkit-text-stroke:1px rgba(217,169,58,.55);margin-top:40px;white-space:nowrap}
 .badge{position:fixed;right:14px;bottom:14px;z-index:60;background:rgba(13,11,10,.86);color:#d8cebd;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:7px 12px;text-decoration:none;backdrop-filter:blur(6px)}
 .mbar{display:none}
+html:root{--fx-acc:#d9a93a}
+html body [data-fx~="scroll-progress-bar"]{background:linear-gradient(90deg,var(--red),var(--gold))}
+.seal{position:absolute;right:28px;bottom:28px;z-index:3;width:118px;height:118px;color:var(--gold)}
+.seal svg{width:100%;height:100%;fill:currentColor;font:600 10.5px Inter,sans-serif;letter-spacing:.2em}
+.seal b{position:absolute;inset:0;display:grid;place-items:center;font:italic 600 26px/1 "Bodoni Moda",serif;color:var(--bone)}
+.map .mono[data-fx~="badge-rotating"]{animation:none}
+.tapnote{font-size:14px;color:#7b6e62;margin-top:10px}
+.rvm{margin-top:6px;padding:4px 0 8px}
+.rvm .fx-track{align-items:flex-start}
+.rvm .q{width:min(420px,80vw);flex:none;margin-right:18px;white-space:normal}
+.extras span{display:inline-flex;align-items:center;gap:8px}
+.extras svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.call[data-fx~="text-outline-fill"]{--fx-ol:#fff}
+.giant[data-fx~="text-outline-fill"]{--fx-ol:rgba(217,169,58,.9);-webkit-text-stroke:1px rgba(217,169,58,.7)}
+.card[data-fx~="card-flip"] .fx-inner{display:flex;flex-direction:column;min-height:100%}
+.card .fx-back{background:var(--ink);color:var(--bone);padding:26px 22px;display:flex;flex-direction:column;justify-content:center}
+.card .fx-back h3{color:var(--bone)}
+.card .fx-back p{color:#d8cebd}
+.card .fx-back .q2{border-color:#3a2f29;color:#e7dfcf}
+.card .fx-back .q2 span{color:var(--mut)}
+.card .flipcue{position:absolute;right:10px;top:10px;z-index:3;width:34px;height:34px;border-radius:50%;background:rgba(13,11,10,.7);color:var(--gold);display:grid;place-items:center;font-size:16px}
+@media (max-width:900px){.seal{width:84px;height:84px;right:12px;bottom:16px}.seal b{font-size:19px}.rvm .q{width:82vw}}
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 .noanim .reveal{opacity:1;transform:none}
@@ -238,7 +260,10 @@ footer{background:#070605;padding:56px 0 110px;color:var(--mut);font-size:15px}
  form,.mf{grid-template-columns:1fr}
  .vis table{display:none}
  .oh-short{display:block;font:italic 500 26px/1.3 "Bodoni Moda",serif}
- .map{aspect-ratio:4/5}
+ .map{aspect-ratio:4/3}
+ .map .mono{width:84px;height:84px;top:26%;font-size:36px;outline-offset:5px}
+ .map .ph{bottom:72px}
+ footer{padding-bottom:84px}
  .badge{position:static;display:block;width:max-content;margin:0 auto 20px;font-size:11px;backdrop-filter:none}
  .mbar{display:grid;grid-template-columns:.8fr 1fr 1.45fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(7,6,5,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 10px calc(10px + env(safe-area-inset-bottom));gap:8px;transition:transform .3s;transform:translateY(110%)}
  .mbar.show{transform:none}
@@ -249,41 +274,48 @@ footer{background:#070605;padding:56px 0 110px;color:var(--mut);font-size:15px}
  .giant{font-size:7.6vw}
 }
 </style>
+<link rel="stylesheet" href="fx/fx.css">
+<script src="fx/fx.js" defer></script>
 <script>if(location.search.indexOf('noanim')>-1)document.documentElement.classList.add('noanim');</script>
 </head>
 <body>
+<div data-fx="scroll-progress-bar" aria-hidden="true"></div>
+<div data-fx="bg-grain" aria-hidden="true"></div>
+<div data-fx="cursor-custom" aria-hidden="true"></div>
 <header id="top"><div class="wrap hd">
  <a class="wm" href="#"><b>Murray Bridge Tattoo</b><small>&amp; Body Piercing</small></a>
- <nav><a class="l" href="#process">Process</a><a class="l" href="#artists">Artists</a><a class="l" href="#services">Tattoo &amp; piercing</a><a class="l" href="#visit">Visit</a>
- <a class="btn b2" href="tel:+61885310455">Call</a><a class="btn b1" href="#book">Book a consult</a></nav>
+ <nav><a class="l" href="#process" data-fx="page-transition">Process</a><a class="l" href="#artists" data-fx="page-transition">Artists</a><a class="l" href="#services" data-fx="page-transition">Tattoo &amp; piercing</a><a class="l" href="#visit" data-fx="page-transition">Visit</a>
+ <a class="btn b2" href="tel:+61885310455" data-fx="btn-ripple">Call</a><a class="btn b1" href="#book" data-fx="cursor-magnetic btn-ripple">Book a consult</a></nav>
 </div></header>
 
 <main>
 <section class="hero" aria-label="Murray Bridge Tattoo &amp; Body Piercing">
  <div class="hero-tx">
-  <span class="kick">Tattoo &amp; piercing · Bridge St</span>
-  <h1>Always <em>on point.</em></h1>
-  <p class="hero-src">From Kassandra’s Google review, Jan 2023</p>
+  <span class="kick" data-fx="text-scramble">Tattoo &amp; piercing · Bridge St</span>
+  <h1 data-fx="text-blur-in">Always <em>on point.</em></h1>
+  <p class="hero-src" data-fx="text-typewriter">From Kassandra’s Google review, Jan 2023</p>
   <p class="lede">Custom tattoos, cover-ups and body piercing at 4/20 Bridge Street. Friendly, clean, and happy to talk your idea through first.</p>
-  <div class="cta" id="hcta"><a class="btn b1" href="#book">Book a consult</a><a class="btn b2" href="tel:+61885310455">(08) 8531 0455</a></div>
-  <div class="rate"><b>4.5</b><span class="stars" style="--r:4.5" aria-label="4.5 out of 5 stars"><i></i></span><span>85 Google reviews</span></div>
+  <div class="cta" id="hcta"><a class="btn b1" href="#book" data-fx="cursor-magnetic btn-ripple">Book a consult</a><a class="btn b2" href="tel:+61885310455" data-fx="cursor-magnetic btn-ripple">(08) 8531 0455</a></div>
+  <div class="rate"><b data-fx="text-counter" data-to="4.5" data-dec="1">4.5</b><span class="stars" style="--r:4.5" aria-label="4.5 out of 5 stars" data-fx="rating-stars-fill"><i></i></span><span>85 Google reviews</span></div>
  </div>
- <div class="hero-film">
-  <picture><source media="(max-width:900px)" type="image/avif" srcset="media/hero-m-720.avif 720w, media/hero-m-1080.avif 1080w" sizes="100vw"><source media="(max-width:900px)" srcset="media/hero-m-720.jpg 720w, media/hero-m-1080.jpg 1080w" sizes="100vw"><source type="image/avif" srcset="media/hero-1440.avif 1440w, media/hero-1920.avif 1920w, media/hero-2560.avif 2560w" sizes="60vw"><img src="media/hero-1920.jpg" srcset="media/hero-1440.jpg 1440w, media/hero-1920.jpg 1920w, media/hero-2560.jpg 2560w" sizes="60vw" width="2560" height="1429" alt="The Murray Bridge Tattoo shopfront on Bridge Street at dusk, red studio glowing through the glass" fetchpriority="high"></picture>
-  <video id="hv" muted playsinline loop preload="none" aria-hidden="true"></video>
-  <div class="hero-tag"><span class="chip pill" id="pill">Mon–Fri 10 am – 6 pm</span></div>
+ <div class="hero-film" data-fx="img-spotlight">
+  <picture><source media="(max-width:900px)" type="image/avif" srcset="media/hero-m-720.avif 720w, media/hero-m-1080.avif 1080w, media/hero-m-1600.avif 1600w" sizes="100vw"><source media="(max-width:900px)" srcset="media/hero-m-720.jpg 720w, media/hero-m-1080.jpg 1080w, media/hero-m-1600.jpg 1600w" sizes="100vw"><source type="image/avif" srcset="media/hero-1440.avif 1440w, media/hero-1920.avif 1920w, media/hero-2560.avif 2560w" sizes="60vw"><img src="media/hero-1920.jpg" srcset="media/hero-1440.jpg 1440w, media/hero-1920.jpg 1920w, media/hero-2560.jpg 2560w" sizes="60vw" width="2560" height="1429" alt="The Murray Bridge Tattoo shopfront on Bridge Street at dusk, red studio glowing through the glass" fetchpriority="high"></picture>
+  <video id="hv" data-fx="hero-video-loop" muted playsinline loop preload="none" aria-hidden="true"></video>
+  <div data-fx="bg-light-leak" aria-hidden="true"></div>
+  <div class="seal" data-fx="badge-rotating" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="sealp" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><text><textPath href="#sealp">MURRAY BRIDGE · TATTOO &amp; PIERCING · BRIDGE ST · </textPath></text></svg><b>MB</b></div>
+  <div class="hero-tag"><span class="chip pill" id="pill" data-fx="open-now-badge">Mon–Fri 10 am – 6 pm</span></div>
  </div>
 </section>
 
 <section class="lsec" id="process">
  <div class="wrap ls">
   <div class="reveal">
-   <span class="kick">Drag the line</span>
-   <h2>From first line <em>to final shade.</em></h2>
-   <p>Linework goes in first, the shading builds the depth. Slide across to see a skull-and-peony piece at both stages.</p>
+   <span class="kick" data-fx="text-scramble">Drag the line</span>
+   <h2 data-fx="text-blur-in">From first line <em>to final shade.</em></h2>
+   <p data-fx="text-blur-in">Linework goes in first, the shading builds the depth. Slide across to see a skull-and-peony piece at both stages.</p>
    <small>Visualisation based on a piece in the studio's own Google photos.</small>
   </div>
-  <div class="ba reveal" id="ba" style="--x:50%">
+  <div class="ba reveal" id="ba" style="--x:50%" data-fx="img-before-after img-tilt-3d">
    <picture class=""><source type="image/avif" srcset="media/shade-960.avif 960w, media/shade-1440.avif 1440w, media/shade-1856.avif 1856w" sizes="(max-width: 900px) 92vw, 46vw"><source type="image/webp" srcset="media/shade-960.webp 960w, media/shade-1440.webp 1440w, media/shade-1856.webp 1856w" sizes="(max-width: 900px) 92vw, 46vw"><img src="media/shade-1440.jpg" srcset="media/shade-960.jpg 960w, media/shade-1440.jpg 1440w, media/shade-1856.jpg 1856w" sizes="(max-width: 900px) 92vw, 46vw" width="1856" height="2304" alt="The same skull and peony tattoo after black and grey shading" loading="lazy" decoding="async"></picture>
    <div class="bef"><picture class=""><source type="image/avif" srcset="media/line-960.avif 960w, media/line-1440.avif 1440w, media/line-1856.avif 1856w" sizes="(max-width: 900px) 92vw, 46vw"><source type="image/webp" srcset="media/line-960.webp 960w, media/line-1440.webp 1440w, media/line-1856.webp 1856w" sizes="(max-width: 900px) 92vw, 46vw"><img src="media/line-1440.jpg" srcset="media/line-960.jpg 960w, media/line-1440.jpg 1440w, media/line-1856.jpg 1856w" sizes="(max-width: 900px) 92vw, 46vw" width="1856" height="2304" alt="Tattoo linework of a skull and peonies on a shoulder, before shading" loading="lazy" decoding="async"></picture></div>
    <span class="lab l1">Linework</span><span class="lab l2">Shaded</span><span class="lab l3">Visualisation</span>
@@ -296,45 +328,45 @@ footer{background:#070605;padding:56px 0 110px;color:var(--mut);font-size:15px}
 <section id="artists">
  <div class="wrap">
   <div class="art-head reveal">
-   <div><span class="kick">The names in the reviews</span><h2>Ask for <em>Justin</em> or <em>Nigel.</em></h2></div>
+   <div><span class="kick" data-fx="text-scramble">The names in the reviews</span><h2 data-fx="text-blur-in">Ask for <em>Justin</em> or <em>Nigel.</em></h2></div>
    <p>Two tattoo artists come up again and again in the studio's Google reviews. Tell the studio who you'd like, or let them match you to the right artist for your idea.</p>
   </div>
   <div class="arts">
-   <div class="art reveal"><div class="nm">Justin</div><div class="role">Named in Google reviews</div><figure class=""><blockquote>“Another amazing piece by Justin done today. Always SO incredibly happy with his work. Will absolutely be back for more”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Hailey</b> · Google review · Jan 2025</figcaption></figure><figure class=""><blockquote>“Got a detailed forearm piece done by Justin and couldn&#x27;t be happier with the result.”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Ryan</b> · Google review · Oct 2023</figcaption></figure></div>
-   <div class="art reveal"><div class="nm">Nigel</div><div class="role">Named in Google reviews</div><figure class=""><blockquote>“Nigel is so easy going and great with suggestions. … Can&#x27;t wait to get mt next tattoo”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Deb</b> · Google review · Mar 2022</figcaption></figure><figure class=""><blockquote>“Very happy with the final piece. Thanks Nigel”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Erine</b> · Google review · Nov 2022</figcaption></figure></div>
+   <div class="art reveal" data-fx="team-hover glow-borders"><div class="nm" data-fx="text-scramble">Justin</div><div class="role">Named in Google reviews</div><figure class=""><blockquote>“Another amazing piece by Justin done today. Always SO incredibly happy with his work. Will absolutely be back for more”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Hailey</b> · Google review · Jan 2025</figcaption></figure><figure class=""><blockquote>“Got a detailed forearm piece done by Justin and couldn&#x27;t be happier with the result.”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Ryan</b> · Google review · Oct 2023</figcaption></figure></div>
+   <div class="art reveal" data-fx="team-hover glow-borders"><div class="nm" data-fx="text-scramble">Nigel</div><div class="role">Named in Google reviews</div><figure class=""><blockquote>“Nigel is so easy going and great with suggestions. … Can&#x27;t wait to get mt next tattoo”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Deb</b> · Google review · Mar 2022</figcaption></figure><figure class=""><blockquote>“Very happy with the final piece. Thanks Nigel”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Erine</b> · Google review · Nov 2022</figcaption></figure></div>
   </div>
-  <div class="art-film reveal"><picture class=""><source type="image/avif" srcset="media/hands-960.avif 960w, media/hands-1440.avif 1440w, media/hands-1920.avif 1920w, media/hands-2560.avif 2560w" sizes="(max-width: 900px) 92vw, 1240px"><source type="image/webp" srcset="media/hands-960.webp 960w, media/hands-1440.webp 1440w, media/hands-1920.webp 1920w, media/hands-2560.webp 2560w" sizes="(max-width: 900px) 92vw, 1240px"><img src="media/hands-1440.jpg" srcset="media/hands-960.jpg 960w, media/hands-1440.jpg 1440w, media/hands-1920.jpg 1920w, media/hands-2560.jpg 2560w" sizes="(max-width: 900px) 92vw, 1240px" width="2752" height="1536" alt="Tattoo artist in black gloves shading a rose on a forearm" loading="lazy" decoding="async"></picture><video id="av" muted playsinline loop preload="none" aria-hidden="true"></video><span class="chip">At work · visualisation</span></div>
+  <div class="art-film reveal" data-fx="img-parallax"><picture class=""><source type="image/avif" srcset="media/hands-960.avif 960w, media/hands-1440.avif 1440w, media/hands-1920.avif 1920w, media/hands-2560.avif 2560w" sizes="(max-width: 900px) 92vw, 1240px"><source type="image/webp" srcset="media/hands-960.webp 960w, media/hands-1440.webp 1440w, media/hands-1920.webp 1920w, media/hands-2560.webp 2560w" sizes="(max-width: 900px) 92vw, 1240px"><img src="media/hands-1440.jpg" srcset="media/hands-960.jpg 960w, media/hands-1440.jpg 1440w, media/hands-1920.jpg 1920w, media/hands-2560.jpg 2560w" sizes="(max-width: 900px) 92vw, 1240px" width="2752" height="1536" alt="Tattoo artist in black gloves shading a rose on a forearm" loading="lazy" decoding="async"></picture><video id="av" data-fx="video-inline-clips" muted playsinline loop preload="none" aria-hidden="true"></video><span class="chip">At work · visualisation</span></div>
   <p class="fine">Artist availability changes; call the studio to check who is in.</p>
  </div>
 </section>
 
 <section class="svc" id="services">
  <div class="wrap">
-  <span class="kick">Tattoo &amp; piercing</span>
-  <h2>What you can <em>walk out with.</em></h2>
+  <span class="kick" data-fx="text-scramble">Tattoo &amp; piercing</span>
+  <h2 data-fx="text-blur-in">What you can <em>walk out with.</em></h2><p class="tapnote">Tap a card to flip it.</p>
   <p class="swipe" style="display:none;color:#7b6e62;font-size:14px;margin-top:10px">Swipe for more →</p>
-  <div class="sv"><article class="card reveal"><div class="pic"><picture class=""><source type="image/avif" srcset="media/colour-960.avif 960w, media/colour-1440.avif 1440w, media/colour-1856.avif 1856w" sizes="(max-width: 900px) 78vw, 24vw"><source type="image/webp" srcset="media/colour-960.webp 960w, media/colour-1440.webp 1440w, media/colour-1856.webp 1856w" sizes="(max-width: 900px) 78vw, 24vw"><img src="media/colour-1440.jpg" srcset="media/colour-960.jpg 960w, media/colour-1440.jpg 1440w, media/colour-1856.jpg 1856w" sizes="(max-width: 900px) 78vw, 24vw" width="1856" height="2304" alt="Healed black and grey samurai tattoo with red cherry blossoms on an upper arm" loading="lazy" decoding="async"></picture><span class="vz">Visualisation</span></div><div class="tx"><span class="nr">i.</span><h3>Custom tattoos</h3><p>Black and grey or colour, from a first small piece to detailed forearm and upper-arm work.</p></div></article><article class="card reveal"><div class="pic"><picture class=""><source type="image/avif" srcset="media/cover-960.avif 960w, media/cover-1440.avif 1440w, media/cover-1856.avif 1856w" sizes="(max-width: 900px) 78vw, 24vw"><source type="image/webp" srcset="media/cover-960.webp 960w, media/cover-1440.webp 1440w, media/cover-1856.webp 1856w" sizes="(max-width: 900px) 78vw, 24vw"><img src="media/cover-1440.jpg" srcset="media/cover-960.jpg 960w, media/cover-1440.jpg 1440w, media/cover-1856.jpg 1856w" sizes="(max-width: 900px) 78vw, 24vw" width="1856" height="2304" alt="Bold black and grey tattoo of roses and a panther on a calf" loading="lazy" decoding="async"></picture><span class="vz">Visualisation</span></div><div class="tx"><span class="nr">ii.</span><h3>Cover-ups</h3><p>An old tattoo you'd rather not look at any more, reworked into a new piece.</p><div class="q2">“Got cover up done by Justin could write about it but I’ll let the pics do the talking happy days”<span>Brian · Google review · Feb 2024</span></div></div></article><article class="card reveal"><div class="pic"><picture class=""><source type="image/avif" srcset="media/ear-960.avif 960w, media/ear-1440.avif 1440w, media/ear-1488.avif 1488w" sizes="(max-width: 900px) 78vw, 24vw"><source type="image/webp" srcset="media/ear-960.webp 960w, media/ear-1440.webp 1440w, media/ear-1488.webp 1488w" sizes="(max-width: 900px) 78vw, 24vw"><img src="media/ear-1440.jpg" srcset="media/ear-960.jpg 960w, media/ear-1440.jpg 1440w, media/ear-1488.jpg 1488w" sizes="(max-width: 900px) 78vw, 24vw" width="1488" height="1860" alt="Ear with fresh gold lobe hoops, a helix hoop and a conch stud in the red studio" loading="lazy" decoding="async"></picture><span class="vz">Visualisation</span></div><div class="tx"><span class="nr">iii.</span><h3>Body piercing</h3><p>Ears, belly buttons and more, with a friendly piercer who helps you choose.</p><div class="q2">“I got my bellybutton piercing was one of the best piercings I got for here”<span>Lex · Google review · May 2024</span></div></div></article><article class="card reveal"><div class="pic"><picture class=""><source type="image/avif" srcset="media/jewel-960.avif 960w, media/jewel-1440.avif 1440w, media/jewel-1856.avif 1856w" sizes="(max-width: 900px) 78vw, 24vw"><source type="image/webp" srcset="media/jewel-960.webp 960w, media/jewel-1440.webp 1440w, media/jewel-1856.webp 1856w" sizes="(max-width: 900px) 78vw, 24vw"><img src="media/jewel-1440.jpg" srcset="media/jewel-960.jpg 960w, media/jewel-1440.jpg 1440w, media/jewel-1856.jpg 1856w" sizes="(max-width: 900px) 78vw, 24vw" width="1856" height="2304" alt="Tray of titanium and gold body piercing jewellery" loading="lazy" decoding="async"></picture><span class="vz">Visualisation</span></div><div class="tx"><span class="nr">iv.</span><h3>Jewellery</h3><p>A wide range of piercing jewellery to choose from, and changes when you're ready.</p></div></article></div>
+  <div class="sv" data-fx="scroll-stagger-cards"><article class="card reveal" data-fx="card-flip"><div class="fx-inner"><div class="fx-front"><div class="pic"><picture class=""><source type="image/avif" srcset="media/colour-960.avif 960w, media/colour-1440.avif 1440w, media/colour-1856.avif 1856w" sizes="(max-width: 900px) 78vw, 24vw"><source type="image/webp" srcset="media/colour-960.webp 960w, media/colour-1440.webp 1440w, media/colour-1856.webp 1856w" sizes="(max-width: 900px) 78vw, 24vw"><img src="media/colour-1440.jpg" srcset="media/colour-960.jpg 960w, media/colour-1440.jpg 1440w, media/colour-1856.jpg 1856w" sizes="(max-width: 900px) 78vw, 24vw" width="1856" height="2304" alt="Healed black and grey samurai tattoo with red cherry blossoms on an upper arm" loading="lazy" decoding="async"></picture><span class="vz">Visualisation</span><span class="flipcue" aria-hidden="true">↻</span></div><div class="tx"><span class="nr">i.</span><h3>Custom tattoos</h3><p>Black and grey or colour, from a first small piece to detailed forearm and upper-arm work.</p></div></div><div class="fx-back"><span class="nr">i.</span><h3>Custom tattoos</h3><p>Black and grey or colour, from a first small piece to detailed forearm and upper-arm work.</p></div></div></article><article class="card reveal" data-fx="card-flip"><div class="fx-inner"><div class="fx-front"><div class="pic"><picture class=""><source type="image/avif" srcset="media/cover-960.avif 960w, media/cover-1440.avif 1440w, media/cover-1856.avif 1856w" sizes="(max-width: 900px) 78vw, 24vw"><source type="image/webp" srcset="media/cover-960.webp 960w, media/cover-1440.webp 1440w, media/cover-1856.webp 1856w" sizes="(max-width: 900px) 78vw, 24vw"><img src="media/cover-1440.jpg" srcset="media/cover-960.jpg 960w, media/cover-1440.jpg 1440w, media/cover-1856.jpg 1856w" sizes="(max-width: 900px) 78vw, 24vw" width="1856" height="2304" alt="Bold black and grey tattoo of roses and a panther on a calf" loading="lazy" decoding="async"></picture><span class="vz">Visualisation</span><span class="flipcue" aria-hidden="true">↻</span></div><div class="tx"><span class="nr">ii.</span><h3>Cover-ups</h3><p>An old tattoo you'd rather not look at any more, reworked into a new piece.</p></div></div><div class="fx-back"><span class="nr">ii.</span><h3>Cover-ups</h3><div class="q2">“Got cover up done by Justin could write about it but I’ll let the pics do the talking happy days”<span>Brian · Google review · Feb 2024</span></div></div></div></article><article class="card reveal" data-fx="card-flip"><div class="fx-inner"><div class="fx-front"><div class="pic"><picture class=""><source type="image/avif" srcset="media/ear-960.avif 960w, media/ear-1440.avif 1440w, media/ear-1488.avif 1488w" sizes="(max-width: 900px) 78vw, 24vw"><source type="image/webp" srcset="media/ear-960.webp 960w, media/ear-1440.webp 1440w, media/ear-1488.webp 1488w" sizes="(max-width: 900px) 78vw, 24vw"><img src="media/ear-1440.jpg" srcset="media/ear-960.jpg 960w, media/ear-1440.jpg 1440w, media/ear-1488.jpg 1488w" sizes="(max-width: 900px) 78vw, 24vw" width="1488" height="1860" alt="Ear with fresh gold lobe hoops, a helix hoop and a conch stud in the red studio" loading="lazy" decoding="async"></picture><span class="vz">Visualisation</span><span class="flipcue" aria-hidden="true">↻</span></div><div class="tx"><span class="nr">iii.</span><h3>Body piercing</h3><p>Ears, belly buttons and more, with a friendly piercer who helps you choose.</p></div></div><div class="fx-back"><span class="nr">iii.</span><h3>Body piercing</h3><div class="q2">“I got my bellybutton piercing was one of the best piercings I got for here”<span>Lex · Google review · May 2024</span></div></div></div></article><article class="card reveal" data-fx="card-flip"><div class="fx-inner"><div class="fx-front"><div class="pic"><picture class=""><source type="image/avif" srcset="media/jewel-960.avif 960w, media/jewel-1440.avif 1440w, media/jewel-1856.avif 1856w" sizes="(max-width: 900px) 78vw, 24vw"><source type="image/webp" srcset="media/jewel-960.webp 960w, media/jewel-1440.webp 1440w, media/jewel-1856.webp 1856w" sizes="(max-width: 900px) 78vw, 24vw"><img src="media/jewel-1440.jpg" srcset="media/jewel-960.jpg 960w, media/jewel-1440.jpg 1440w, media/jewel-1856.jpg 1856w" sizes="(max-width: 900px) 78vw, 24vw" width="1856" height="2304" alt="Tray of titanium and gold body piercing jewellery" loading="lazy" decoding="async"></picture><span class="vz">Visualisation</span><span class="flipcue" aria-hidden="true">↻</span></div><div class="tx"><span class="nr">iv.</span><h3>Jewellery</h3><p>A wide range of piercing jewellery to choose from, and changes when you're ready.</p></div></div><div class="fx-back"><span class="nr">iv.</span><h3>Jewellery</h3><p>A wide range of piercing jewellery to choose from, and changes when you're ready.</p></div></div></article></div>
  </div>
 </section>
 
-<section class="clean" aria-label="Clean studio">
- <div class="clean-film"><picture class=""><source type="image/avif" srcset="media/studio-960.avif 960w, media/studio-1440.avif 1440w, media/studio-1920.avif 1920w, media/studio-2560.avif 2560w" sizes="(max-width: 900px) 100vw, 55vw"><source type="image/webp" srcset="media/studio-960.webp 960w, media/studio-1440.webp 1440w, media/studio-1920.webp 1920w, media/studio-2560.webp 2560w" sizes="(max-width: 900px) 100vw, 55vw"><img src="media/studio-1440.jpg" srcset="media/studio-960.jpg 960w, media/studio-1440.jpg 1440w, media/studio-1920.jpg 1920w, media/studio-2560.jpg 2560w" sizes="(max-width: 900px) 100vw, 55vw" width="2752" height="1536" alt="Clean tattoo studio with deep red walls, a black tattoo bed and framed flash art" loading="lazy" decoding="async"></picture><span class="chip" style="position:absolute;left:16px;bottom:16px;z-index:2">Visualisation</span><video id="sv" muted playsinline loop preload="none" aria-hidden="true"></video></div>
+<section class="clean" aria-label="Clean studio" data-fx="cursor-glow-bg">
+ <div class="clean-film"><picture class=""><source type="image/avif" srcset="media/studio-960.avif 960w, media/studio-1440.avif 1440w, media/studio-1920.avif 1920w, media/studio-2560.avif 2560w" sizes="(max-width: 900px) 100vw, 55vw"><source type="image/webp" srcset="media/studio-960.webp 960w, media/studio-1440.webp 1440w, media/studio-1920.webp 1920w, media/studio-2560.webp 2560w" sizes="(max-width: 900px) 100vw, 55vw"><img src="media/studio-1440.jpg" srcset="media/studio-960.jpg 960w, media/studio-1440.jpg 1440w, media/studio-1920.jpg 1920w, media/studio-2560.jpg 2560w" sizes="(max-width: 900px) 100vw, 55vw" width="2752" height="1536" alt="Clean tattoo studio with deep red walls, a black tattoo bed and framed flash art" loading="lazy" decoding="async"></picture><span class="chip" style="position:absolute;left:16px;bottom:16px;z-index:2">Visualisation</span><video id="sv" data-fx="video-inline-clips" muted playsinline loop preload="none" aria-hidden="true"></video></div>
  <div class="clean-tx">
-  <span class="kick">The studio</span>
-  <h2>Clean. Friendly. <em>Professional.</em></h2>
-  <p>Read enough of the studio’s Google reviews and the same words keep coming back: clean, friendly, professional.</p>
+  <span class="kick" data-fx="text-scramble">The studio</span>
+  <h2 data-fx="text-blur-in">Clean. Friendly. <em>Professional.</em></h2>
+  <p data-fx="text-blur-in">Read enough of the studio’s Google reviews and the same words keep coming back: clean, friendly, professional.</p>
   <figure class="bq"><blockquote>“Friendly staff and professional. Very clean and have a wide variety of piercing jewelry. You always get exactly what you want. Piercings always on point.”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Kassandra</b> · Google review · Jan 2023</figcaption></figure>
-  <div class="thumbs"><picture class=""><source type="image/avif" srcset="media/clean-960.avif 960w, media/clean-1440.avif 1440w, media/clean-1920.avif 1920w, media/clean-2560.avif 2560w" sizes="(max-width: 900px) 46vw, 20vw"><source type="image/webp" srcset="media/clean-960.webp 960w, media/clean-1440.webp 1440w, media/clean-1920.webp 1920w, media/clean-2560.webp 2560w" sizes="(max-width: 900px) 46vw, 20vw"><img src="media/clean-1440.jpg" srcset="media/clean-960.jpg 960w, media/clean-1440.jpg 1440w, media/clean-1920.jpg 1920w, media/clean-2560.jpg 2560w" sizes="(max-width: 900px) 46vw, 20vw" width="2752" height="1536" alt="Sealed needle cartridges, gloves and a wrapped tattoo machine on a steel tray" loading="lazy" decoding="async"></picture><picture class=""><source type="image/avif" srcset="media/jewel-960.avif 960w, media/jewel-1440.avif 1440w, media/jewel-1856.avif 1856w" sizes="(max-width: 900px) 46vw, 20vw"><source type="image/webp" srcset="media/jewel-960.webp 960w, media/jewel-1440.webp 1440w, media/jewel-1856.webp 1856w" sizes="(max-width: 900px) 46vw, 20vw"><img src="media/jewel-1440.jpg" srcset="media/jewel-960.jpg 960w, media/jewel-1440.jpg 1440w, media/jewel-1856.jpg 1856w" sizes="(max-width: 900px) 46vw, 20vw" width="1856" height="2304" alt="Body piercing jewellery laid out on a steel tray" loading="lazy" decoding="async"></picture></div>
+  <div class="thumbs"><div data-fx="img-lightbox img-spotlight"><picture class=""><source type="image/avif" srcset="media/clean-960.avif 960w, media/clean-1440.avif 1440w, media/clean-1920.avif 1920w, media/clean-2560.avif 2560w" sizes="(max-width: 900px) 46vw, 20vw"><source type="image/webp" srcset="media/clean-960.webp 960w, media/clean-1440.webp 1440w, media/clean-1920.webp 1920w, media/clean-2560.webp 2560w" sizes="(max-width: 900px) 46vw, 20vw"><img src="media/clean-1440.jpg" srcset="media/clean-960.jpg 960w, media/clean-1440.jpg 1440w, media/clean-1920.jpg 1920w, media/clean-2560.jpg 2560w" sizes="(max-width: 900px) 46vw, 20vw" width="2752" height="1536" alt="Sealed needle cartridges, gloves and a wrapped tattoo machine on a steel tray" loading="lazy" decoding="async"></picture></div><div data-fx="img-lightbox img-spotlight"><picture class=""><source type="image/avif" srcset="media/jewel-960.avif 960w, media/jewel-1440.avif 1440w, media/jewel-1856.avif 1856w" sizes="(max-width: 900px) 46vw, 20vw"><source type="image/webp" srcset="media/jewel-960.webp 960w, media/jewel-1440.webp 1440w, media/jewel-1856.webp 1856w" sizes="(max-width: 900px) 46vw, 20vw"><img src="media/jewel-1440.jpg" srcset="media/jewel-960.jpg 960w, media/jewel-1440.jpg 1440w, media/jewel-1856.jpg 1856w" sizes="(max-width: 900px) 46vw, 20vw" width="1856" height="2304" alt="Body piercing jewellery laid out on a steel tray" loading="lazy" decoding="async"></picture></div></div><p class="tapnote" style="color:var(--mut)">Tap a picture to enlarge.</p>
  </div>
 </section>
 
 <section id="reviews">
  <div class="wrap">
   <div class="rv-head">
-   <div><span class="kick">Google reviews</span><h2>In their <em>words.</em></h2></div>
-   <div class="rate" style="margin:0"><b>4.5</b><span class="stars" style="--r:4.5" aria-hidden="true"><i></i></span><span>85 Google reviews</span></div>
+   <div><span class="kick" data-fx="text-scramble">Google reviews</span><h2 data-fx="text-blur-in">In their <em>words.</em></h2></div>
+   <div class="rate" style="margin:0"><b>4.5</b><span class="stars" style="--r:4.5" aria-hidden="true" data-fx="rating-stars-fill"><i></i></span><span>85 Google reviews</span></div>
   </div>
-  <p class="swipe" style="display:none;color:var(--mut);font-size:14px;margin:-18px 0 16px">Swipe for more →</p><div class="rv"><figure class="q reveal"><blockquote>“So happy with my tattoo Justin was amazing”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Casey</b> · Google review · Aug 2024</figcaption></figure><figure class="q reveal"><blockquote>“My favourite place to get piercings everyone is so nice and friendly there!!”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Charlotte</b> · Google review · Jun 2022</figcaption></figure><figure class="q reveal"><blockquote>“Was visiting Australia for a quick trip and by chance they were able to get me in for a quick tattoo. From the moment I called they were friendly and helpful!”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Ashton</b> · Google review · Aug 2022</figcaption></figure><figure class="q reveal"><blockquote>“Staff responded to my enquiries very quickly, the piercer was very friendly and very helpful with his suggestions for me. Will be going back”</blockquote><figcaption><span class="st" aria-label="4 stars">★★★★</span> <b>Sam</b> · Google review · Apr 2023</figcaption></figure><figure class="q reveal"><blockquote>“Great shop, great people so appreciative of the time and professionalism behind some amazing art work.”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Ryan</b> · Google review · Oct 2023</figcaption></figure><figure class="q reveal"><blockquote>“Very busy but friendly staff”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>AceDon</b> · Google review · Sep 2022</figcaption></figure></div>
+  </div><div class="rvm" data-fx="reviews-marquee"><div class="fx-track"><figure class="q"><blockquote>“So happy with my tattoo Justin was amazing”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Casey</b> · Google review · Aug 2024</figcaption></figure><figure class="q"><blockquote>“My favourite place to get piercings everyone is so nice and friendly there!!”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Charlotte</b> · Google review · Jun 2022</figcaption></figure><figure class="q"><blockquote>“Was visiting Australia for a quick trip and by chance they were able to get me in for a quick tattoo. From the moment I called they were friendly and helpful!”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Ashton</b> · Google review · Aug 2022</figcaption></figure><figure class="q"><blockquote>“Staff responded to my enquiries very quickly, the piercer was very friendly and very helpful with his suggestions for me. Will be going back”</blockquote><figcaption><span class="st" aria-label="4 stars">★★★★</span> <b>Sam</b> · Google review · Apr 2023</figcaption></figure><figure class="q"><blockquote>“Great shop, great people so appreciative of the time and professionalism behind some amazing art work.”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Ryan</b> · Google review · Oct 2023</figcaption></figure><figure class="q"><blockquote>“Very busy but friendly staff”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>AceDon</b> · Google review · Sep 2022</figcaption></figure></div></div><div class="wrap">
   <a class="btn b2 more" href="https://www.google.com/maps/search/?api=1&amp;query=Murray%20Bridge%20Tattoo%20%26%20Body%20Piercing&amp;query_place_id=ChIJYaxJilJzt2oR9pdQOsCIPEY" target="_blank" rel="noopener">Read all reviews on Google</a>
  </div>
 </section>
@@ -342,10 +374,10 @@ footer{background:#070605;padding:56px 0 110px;color:var(--mut);font-size:15px}
 <section class="book" id="book">
  <div class="wrap bk">
   <div>
-   <span class="kick">Book a consult</span>
-   <h2>Tell us your <em>idea.</em></h2>
+   <span class="kick" data-fx="text-scramble">Book a consult</span>
+   <h2 data-fx="text-blur-in">Tell us your <em>idea.</em></h2>
    <p>Tattoo, cover-up or piercing: send a few words and your number, and the studio calls you back to talk it through and find a time.</p>
-   <a class="call" href="tel:+61885310455">(08) 8531 0455</a>
+   <a class="call" href="tel:+61885310455" data-fx="text-outline-fill">(08) 8531 0455</a>
    <div class="note"><b>Short notice?</b> Call and ask. More than one reviewer mentions being fitted in.</div>
   </div>
   <form id="f" action="https://formsubmit.co/hello@verandafilms.com" method="POST" novalidate>
@@ -356,12 +388,12 @@ footer{background:#070605;padding:56px 0 110px;color:var(--mut);font-size:15px}
    <label>Phone *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
    <label class="w">What are you after?<select name="type"><option>New tattoo</option><option>Cover-up</option><option>Piercing</option><option>Jewellery change</option><option>Not sure yet</option></select></label>
    <label class="w">Your idea<textarea name="idea" placeholder="e.g. black and grey rose on the forearm, about palm size"></textarea></label>
-   <details class="w more-f"><summary>Add more details (optional)</summary><div class="mf">
+   <details class="w more-f" data-fx="accordion-smooth"><summary>Add more details (optional)</summary><div class="mf fx-acc-body">
     <label>Size<select name="size"><option>Not sure</option><option>Small (coin to palm)</option><option>Medium (hand size)</option><option>Large (forearm, calf)</option><option>Half sleeve or bigger</option></select></label>
     <label>Artist<select name="artist"><option>Any artist</option><option>Justin</option><option>Nigel</option></select></label>
     <label class="w">Best day for a call<select name="day" id="day"></select></label>
    </div></details>
-   <button class="btn b1" type="submit">Send my request</button>
+   <button class="btn b1" type="submit" data-fx="cursor-magnetic btn-ripple">Send my request</button>
    <p class="fn">Reference pictures? Send them on <a href="https://www.facebook.com/MurrayBridgeTattoo/" target="_blank" rel="noopener">Facebook</a>. Open Mon–Fri 10 am – 6 pm.</p>
    <div class="thanks" role="status"><h3>Thanks — request sent.</h3><p>The studio will call you back on a weekday.</p></div>
   </form>
@@ -371,17 +403,17 @@ footer{background:#070605;padding:56px 0 110px;color:var(--mut);font-size:15px}
 <section id="visit">
  <div class="wrap vis">
   <div>
-   <span class="kick">Visit</span>
-   <h2>Bridge <em>Street.</em></h2>
+   <span class="kick" data-fx="text-scramble">Visit</span>
+   <h2 data-fx="text-blur-in">Bridge <em>Street.</em></h2>
    <address>Murray Bridge Tattoo &amp; Body Piercing<br>4/20 Bridge St, Murray Bridge SA 5253<br><a href="tel:+61885310455">(08) 8531 0455</a></address>
-   <table><tbody><tr data-d="0"><th>Monday</th><td>10 AM – 6 PM</td></tr><tr data-d="1"><th>Tuesday</th><td>10 AM – 6 PM</td></tr><tr data-d="2"><th>Wednesday</th><td>10 AM – 6 PM</td></tr><tr data-d="3"><th>Thursday</th><td>10 AM – 6 PM</td></tr><tr data-d="4"><th>Friday</th><td>10 AM – 6 PM</td></tr><tr data-d="5"><th>Saturday</th><td>Closed</td></tr><tr data-d="6"><th>Sunday</th><td>Closed</td></tr></tbody></table>
+   <table data-fx="hours-live"><tbody><tr data-d="0"><th>Monday</th><td>10 AM – 6 PM</td></tr><tr data-d="1"><th>Tuesday</th><td>10 AM – 6 PM</td></tr><tr data-d="2"><th>Wednesday</th><td>10 AM – 6 PM</td></tr><tr data-d="3"><th>Thursday</th><td>10 AM – 6 PM</td></tr><tr data-d="4"><th>Friday</th><td>10 AM – 6 PM</td></tr><tr data-d="5"><th>Saturday</th><td>Closed</td></tr><tr data-d="6"><th>Sunday</th><td>Closed</td></tr></tbody></table>
    <p class="oh-short">Mon–Fri 10 am – 6 pm<br>Sat &amp; Sun closed</p>
-   <div class="extras"><span>Wheelchair-accessible entrance</span><span>Accessible parking</span><span>Cards &amp; tap to pay</span></div>
+   <div class="extras" data-fx="svg-icons-animated"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6h5l2 6M12 10H8m4 3a5 5 0 1 0 3 7"/></svg>Wheelchair-accessible entrance</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>Accessible parking</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>Cards &amp; tap to pay</span></div>
   </div>
-  <div class="map" id="map">
-   <div class="mono" aria-hidden="true"><span>M</span><span>B</span></div>
+  <div class="map" id="map" data-fx="glow-borders">
+   <div class="mono" aria-hidden="true" data-fx="badge-rotating"><span>M</span><span>B</span></div>
    <div class="ph"><b>4/20 Bridge St, Murray Bridge SA 5253</b><br><span>Under the verandah, look for the black and gold sign</span></div>
-   <div class="open"><a class="btn b1" href="https://www.google.com/maps/dir/?api=1&amp;destination=-35.1184193,139.2767707&amp;destination_place_id=ChIJYaxJilJzt2oR9pdQOsCIPEY" target="_blank" rel="noopener">Directions</a> <button class="btn b2" type="button" id="showmap">Show map here</button></div>
+   <div class="open"><a class="btn b1" href="https://www.google.com/maps/dir/?api=1&amp;destination=-35.1184193,139.2767707&amp;destination_place_id=ChIJYaxJilJzt2oR9pdQOsCIPEY" target="_blank" rel="noopener" data-fx="btn-ripple">Directions</a> <button class="btn b2" type="button" id="showmap">Show map here</button></div>
   </div>
  </div>
 </section>
@@ -392,10 +424,10 @@ footer{background:#070605;padding:56px 0 110px;color:var(--mut);font-size:15px}
   <div><b style="color:var(--bone)">Murray Bridge Tattoo &amp; Body Piercing</b> · 4/20 Bridge St · <a href="tel:+61885310455">(08) 8531 0455</a></div>
   <div style="max-width:360px">Imagery: AI visualisation based on the studio's own photos. Reviews quoted word for word from Google.</div>
  </div>
- <div class="giant" aria-hidden="true">Murray Bridge Tattoo</div>
+ <div class="giant" aria-hidden="true" data-fx="text-outline-fill">Murray Bridge Tattoo</div>
 </div></footer>
 <a class="badge" href="https://verandafilms.com" target="_blank" rel="noopener">Website preview · made by Veranda Films</a>
-<div class="mbar" id="mbar"><a href="tel:+61885310455">Call</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=-35.1184193,139.2767707&amp;destination_place_id=ChIJYaxJilJzt2oR9pdQOsCIPEY" target="_blank" rel="noopener">Directions</a><a class="btn b1" href="#book">Book a consult</a></div>
+<div class="mbar" id="mbar" data-fx="sticky-cta-mobile"><a href="tel:+61885310455" data-fx="btn-ripple">Call</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=-35.1184193,139.2767707&amp;destination_place_id=ChIJYaxJilJzt2oR9pdQOsCIPEY" target="_blank" rel="noopener" data-fx="btn-ripple">Directions</a><a class="btn b1" href="#book" data-fx="btn-ripple">Book a consult</a></div>
 
 <script>
 (function(){
