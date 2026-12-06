@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merlin Motors · Veranda Films</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230A0F1E'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%235BF0E1'/%3E%3C/svg%3E">
+<!-- Gesprächsseite „Mensch“ (Veranda Films): Kunde und Closer sprechen per Browser (WebRTC), gebaut von ki-anrufer/mensch/mensch_seite.py -->
+<style>
+:root{
+  --ink:#060912;--navy:#0A0F1E;--cream:#F4EFE6;
+  --cream-60:rgba(244,239,230,.62);--cream-30:rgba(244,239,230,.30);--line:rgba(244,239,230,.10);
+  --teal:#5BF0E1;--blue:#2D7CFF;--gold:#FFD08A;--coral:#FF6A4A;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--cream);font-family:var(--font)}
+.app{display:flex;height:100vh;height:100dvh}
+.panel{width:360px;flex:0 0 360px;display:flex;flex-direction:column;gap:14px;padding:22px 22px 18px;background:var(--navy);border-right:1px solid var(--line);overflow-y:auto}
+.brand{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream-60)}
+.brand b{color:var(--cream);font-weight:600;letter-spacing:.04em}
+.who{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 0 2px}
+.ava{position:relative;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;font-size:54px;font-weight:600;color:#06121a;
+  background:linear-gradient(135deg,#5BF0E1 0%,#2D7CFF 100%);box-shadow:0 0 0 calc(4px + var(--lvl,0)*22px) rgba(91,240,225,.16);transition:box-shadow .12s}
+.ava.off{filter:grayscale(.7) brightness(.55)}
+.ava .mic{position:absolute;right:4px;bottom:4px;width:30px;height:30px;border-radius:50%;background:var(--navy);border:2px solid var(--teal);display:none}
+.label{text-align:center}
+.label .name{font-size:20px;font-weight:600}
+.label .role{font-size:13px;color:var(--cream-60);margin-top:3px}
+.badge{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--teal)}
+.state{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;color:var(--cream);min-height:22px;text-align:center}
+.dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--cream-30)}
+.state.wait .dot{background:var(--gold);animation:puls 1.4s infinite}
+.state.live .dot{background:var(--teal);box-shadow:0 0 0 4px rgba(91,240,225,.15)}
+.state.err .dot{background:var(--coral)}
+@keyframes puls{50%{opacity:.25}}
+.timer{font-variant-numeric:tabular-nums;color:var(--cream-30);font-size:13px}
+.row{display:flex;gap:8px}
+button{font-family:inherit}
+button.call{appearance:none;border:0;border-radius:14px;padding:16px 18px;font-size:17px;font-weight:600;cursor:pointer;width:100%;transition:transform .15s,opacity .2s;color:#06121a;background:linear-gradient(135deg,#5BF0E1 0%,#2D7CFF 100%)}
+button.call.glow{animation:glow 1.6s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 8px rgba(91,240,225,.22)}}
+button.call:active{transform:scale(.98)}
+button.call.end{background:var(--coral);color:#fff;animation:none}
+button.call:disabled{opacity:.5;cursor:default;animation:none}
+button.klein{appearance:none;border:1px solid var(--line);background:rgba(244,239,230,.05);color:var(--cream);border-radius:10px;padding:9px 12px;font-size:14px;cursor:pointer}
+button.klein.an{border-color:var(--coral);color:var(--coral)}
+.hint{font-size:12.5px;color:var(--cream-60);text-align:center;line-height:1.5}
+.box{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(244,239,230,.03)}
+.box h3{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream-60);font-weight:600}
+.box p{margin:0 0 8px;font-size:14px;line-height:1.45}
+.warn{border-color:rgba(255,208,138,.45);background:rgba(255,208,138,.06)}
+input[type=tel],input[type=text]{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0d1426;color:var(--cream);font-size:16px}
+#changes{margin:0;padding-left:18px;font-size:14px;line-height:1.5}
+#changes:empty::before{content:"Nothing yet — just say what you'd like changed.";color:var(--cream-30);margin-left:-18px;display:block;font-size:13px}
+.site{flex:1;min-width:0;position:relative;background:#111}
+.site iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0e0a09}
+#lead{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:5;display:none;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:99px;
+  background:rgba(10,15,30,.88);border:1px solid rgba(91,240,225,.35);font-size:13.5px;backdrop-filter:blur(6px);white-space:nowrap}
+#lead button{appearance:none;border:0;border-radius:99px;padding:6px 10px;background:rgba(244,239,230,.12);color:var(--cream);font-size:12.5px;cursor:pointer}
+.foot{margin-top:auto;font-size:11px;color:var(--cream-30);line-height:1.5}
+.nurcloser{display:none}
+body.rolle-closer .nurcloser{display:block}
+body.rolle-closer .brand .nurcloser{display:inline}
+body.rolle-closer .nurkunde{display:none!important}
+#abschnitte{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto}
+#abschnitte button{appearance:none;text-align:left;border:1px solid var(--line);background:rgba(244,239,230,.04);color:var(--cream);border-radius:9px;padding:7px 10px;font-size:13px;cursor:pointer}
+#abschnitte button.hier{border-color:var(--teal);background:rgba(91,240,225,.10)}
+#abschnitte button small{display:block;color:var(--cream-60);font-size:11.5px;margin-top:2px}
+label.schalter{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.35;margin:6px 0;cursor:pointer}
+label.schalter input{margin-top:3px;width:17px;height:17px;flex:0 0 17px}
+#stats{font-size:12px;color:var(--cream-60);font-variant-numeric:tabular-nums}
+#rueckruf{display:none;font-size:16px;font-weight:600;color:var(--gold)}
+.hidden{display:none!important}
+@media (max-width:800px){
+  .app{flex-direction:column}
+  .panel{width:auto;flex:none;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px 12px;gap:8px;overflow:visible;max-height:62dvh;overflow-y:auto}
+  .brand,.foot,.box.aenderungen{display:none}
+  .hint{font-size:12px;text-align:left}
+  .who{flex-direction:row;padding:0;gap:12px;justify-content:flex-start}
+  .ava{width:52px;height:52px;font-size:22px;flex:0 0 52px;box-shadow:0 0 0 calc(2px + var(--lvl,0)*10px) rgba(91,240,225,.18)}
+  .label{text-align:left}
+  .label .name{font-size:16px}
+  .badge{margin-top:4px}
+  .state{justify-content:flex-start;font-size:14px;text-align:left}
+  button.call{padding:13px 14px;font-size:16px}
+  .site{flex:1;min-height:0}
+  #lead{top:8px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <div class="brand"><b>Veranda Films</b> · <span class="nurkunde">Your website</span><span class="nurcloser">Call room (closer)</span></div>
+
+    <div class="who">
+      <div class="ava off" id="ava" aria-hidden="true"><span id="initial">C</span></div>
+      <div class="label">
+        <div class="name" id="werName">Christian</div>
+        <div class="role" id="werRolle">Veranda Films</div>
+        <span class="badge">Voice call · no app needed</span>
+      </div>
+    </div>
+
+    <div class="state wait" id="state"><span class="dot"></span><span id="stateTxt">Loading your website…</span> <span class="timer" id="timer"></span></div>
+
+    <button class="call" id="btn" type="button" disabled>Loading…</button>
+    <div class="row hidden" id="mitte">
+      <button class="klein" id="stumm" type="button" style="flex:1">Mute</button>
+      <button class="klein nurkunde" id="hoeren" type="button" style="flex:1;display:none">Tap to hear</button>
+    </div>
+    <div class="hint lang nurkunde" id="hint">Your browser will ask to use your microphone — tap <b>Allow</b>. No app, no video, no sign-up.</div>
+
+    <!-- Kunde: Notfall, wenn Mikro/Verbindung nicht geht -->
+    <div class="box warn nurkunde hidden" id="fallback">
+      <h3>Can't hear each other?</h3>
+      <p id="fallbackTxt">No problem. Leave your mobile number and <span class="werName">Christian</span> calls you right now. Keep this page open, he can still show you around.</p>
+      <form id="rrForm" class="row"><input type="tel" id="rrNummer" placeholder="04xx xxx xxx" autocomplete="tel" inputmode="tel" required><button class="klein" type="submit">Call me</button></form>
+    </div>
+
+    <!-- Closer-Werkzeuge -->
+    <div class="box nurcloser" id="closerBox">
+      <h3>Customer</h3>
+      <p id="kundeStatus">Not on the page yet.</p>
+      <p id="kundeOrt" style="color:var(--cream-60)">—</p>
+      <p id="rueckruf"></p>
+      <div id="stats"></div>
+    </div>
+    <div class="box nurcloser">
+      <h3>Guide the page</h3>
+      <label class="schalter"><input type="checkbox" id="fuehren" checked> <span>Customer's screen follows my scrolling</span></label>
+      <label class="schalter"><input type="checkbox" id="folgen"> <span>My screen follows the customer (see what they see)</span></label>
+      <div id="abschnitte"></div>
+    </div>
+    <div class="box nurcloser">
+      <h3>Note a change (customer sees it)</h3>
+      <form id="notizForm" class="row"><input type="text" id="notizText" placeholder="e.g. add Saturday hours"><button class="klein" type="submit">Add</button></form>
+    </div>
+
+    <div class="box aenderungen"><h3>Changes noted</h3><ol id="changes"></ol></div>
+
+    <div class="foot nurkunde">A real person from Veranda Films talks with you through your browser. Nothing is recorded.</div>
+    <div class="foot nurcloser">Closer link — do not share. Open on a laptop in Chrome, headset recommended. The customer only needs the normal page link.</div>
+  </aside>
+
+  <main class="site">
+    <div id="lead"><span id="leadTxt">Christian is showing you around</span><button type="button" id="leadBtn">Look around myself</button></div>
+    <iframe id="site" src="/p/merlin-motors-b98fd3/" title="Your website preview"></iframe>
+  </main>
+</div>
+<audio id="fern" autoplay playsinline></audio>
+
+<script>
+(() => {
+  /* ---------- vom Baukasten eingesetzt ---------- */
+  const RAUM = "test-merlin-motors-b98fd3-3d0d24", S = "aac8bddc785bc006cf877ad8";
+  const CALLER = "caller3", FIRMA = "Merlin Motors", CLOSER_NAME = "Christian", ZEIT = "Mon 7 Dec, 10 AM";
+  const SECTIONS = [["top", "top of the page: headline, Google rating, opening hours — \"Back on the road.\""], ["manifest", "short intro: address, what they offer, rating — \"42 Stanley St · Orbost VIC 3888 Local\""], ["craft", "highlights, each with a real Google review quote — \"Fully booked, still helped.\""], ["walk", "scroll story: arriving and walking in — \"Pull in on Stanley St.\""], ["bays", "sideways gallery — \"Servicing. Brakes. Roadworthies.\""], ["menu", "list of services / products — \"In the workshop\""], ["big", "big banner — \"30 min\""], ["sos", "call-to-action band with the phone number — \"Call the workshop. Talk to a mechanic.\""], ["reviews", "their Google reviews — \"Locals and travellers have had their say.\""], ["visit", "address, call and directions buttons, map — \"On Stanley Street.\""]];            // [[id, beschreibung], …] in Seitenreihenfolge
+  const IDS = SECTIONS.map(s => s[0]);
+  let BASIS = "https://hooks.verandafilms.com/raum";
+  try {  // nur lokal (Test): anderer Vermittlungsdienst über ?raum_basis=
+    const q = new URLSearchParams(location.search).get("raum_basis");
+    if (q && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) BASIS = q;
+  } catch (e) {}
+  const KEY = new URLSearchParams(location.hash.slice(1)).get("c") || "";
+  const ROLLE = KEY ? "closer" : "kunde", ANDERE = KEY ? "kunde" : "closer";
+  document.body.classList.add("rolle-" + ROLLE);
+
+  const $ = id => document.getElementById(id);
+  const iframe = $("site"), btn = $("btn"), stateEl = $("state"), stateTxt = $("stateTxt"), timerEl = $("timer"), fern = $("fern");
+  const qs = o => Object.entries(o).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
+  const BASIS_Q = {raum: RAUM, s: S, caller: CALLER, firma: FIRMA};
+  const vorname = (CLOSER_NAME || "Christian").split(" ")[0];
+
+  // Wer wird angezeigt: Kunde sieht den Closer, Closer sieht den Betrieb
+  if (ROLLE === "kunde") { $("werName").textContent = vorname; $("initial").textContent = vorname[0]; }
+  else { $("werName").textContent = FIRMA || "Customer"; $("werRolle").textContent = "Customer · " + (ZEIT || ""); $("initial").textContent = (FIRMA || "C")[0].toUpperCase(); }
+  document.querySelectorAll(".werName").forEach(e => { e.textContent = vorname; });
+  $("leadTxt").textContent = vorname + " is showing you around";
+
+  /* ---------- Anzeige ---------- */
+  let siteBereit = false, lokal = null, pc = null, sid = "", verbunden = false, andereDa = false, andereBereit = false;
+  let t0 = 0, tick = null, stumm = false, versuche = 0, gescheitert = false, aufgelegt = false;
+  function setState(cls, txt) { stateEl.className = "state " + (cls || ""); stateTxt.textContent = txt; }
+  function startTimer() { if (tick) return; t0 = Date.now(); tick = setInterval(() => {
+    const s = Math.floor((Date.now() - t0) / 1000); timerEl.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }, 500); }
+  function stopTimer() { clearInterval(tick); tick = null; timerEl.textContent = ""; }
+
+  function ui() {
+    $("ava").classList.toggle("off", !(andereDa || verbunden));
+    $("mitte").classList.toggle("hidden", !lokal);
+    $("hint").classList.toggle("hidden", !!lokal);
+    if (!siteBereit) return;
+    if (ROLLE === "kunde") {
+      if (verbunden) { setState("live", "Talking with " + vorname); btn.textContent = "Leave call"; btn.className = "call end"; btn.disabled = false; return; }
+      btn.className = "call"; btn.disabled = false;
+      if (lokal) {
+        btn.textContent = "Leave call"; btn.className = "call end";
+        setState("wait", andereDa ? "Connecting you with " + vorname + "…" : "You're in. " + vorname + " will be with you in a moment…");
+      } else if (andereDa) {
+        btn.textContent = "Join the call"; btn.classList.add("glow");
+        setState("live", vorname + " is here and waiting for you");
+      } else {
+        btn.textContent = "Join the call";
+        setState("wait", ZEIT ? vorname + " will join at " + ZEIT + " (your time)" : vorname + " will join you shortly");
+      }
+    } else {
+      btn.className = "call"; btn.disabled = false;
+      btn.textContent = lokal ? "End call" : "Go live (microphone)";
+      if (lokal) btn.className = "call end";
+      if (verbunden) setState("live", "Talking with the customer");
+      else if (lokal) setState("wait", andereDa ? (andereBereit ? "Connecting…" : "Customer is on the page, not in the call yet") : "Live — waiting for the customer");
+      else setState("wait", andereDa ? "Customer is on the page — go live!" : "Not live. Customer not on the page yet.");
+      $("kundeStatus").textContent = !andereDa ? "Not on the page yet." : verbunden ? "In the call with you." :
+        andereBereit ? "Joined with microphone — connecting." : "On the page, has not tapped “Join the call” yet.";
+    }
+  }
+
+  /* ---------- Vermittlung (Ereignisstrom + POST) ---------- */
+  let es = null, peer = "", altPeer = "", fehlversuche = 0, aus = false;
+  function verbinden() {
+    if (aus) return;
+    const p = {...BASIS_Q, rolle: ROLLE};
+    if (KEY) p.k = KEY;
+    if (altPeer) p.alt = altPeer;
+    es = new EventSource(BASIS + "/sse?" + qs(p));
+    es.onmessage = ev => { let m; try { m = JSON.parse(ev.data); } catch (e) { return; } empfang(m); };
+    es.onerror = () => {
+      es.close(); peer = "";
+      fehlversuche++;
+      if (fehlversuche >= 4 && !altPeer) { setState("err", ROLLE === "closer" ? "Closer link not valid or server down" : "Connection problem — please reload the page"); }
+      setTimeout(verbinden, Math.min(8000, 1000 * fehlversuche));
+    };
+  }
+  async function senden(daten) {
+    if (!peer) return false;
+    try {
+      const r = await fetch(BASIS + "/senden?" + qs({raum: RAUM, peer}), {method: "POST", headers: {"Content-Type": "text/plain"},
+        body: JSON.stringify(daten), keepalive: true});
+      return r.ok && (await r.json()).zugestellt;
+    } catch (e) { return false; }
+  }
+  const protokoll = (was, info) => senden({typ: "protokoll", was, info: info || {}});
+
+  function empfang(m) {
+    if (m.typ === "hallo") {
+      peer = m.ich; altPeer = m.ich; fehlversuche = 0;
+      andereDa = (m.anwesend || []).includes(ANDERE);
+      if (lokal) senden({typ: "bereit"});
+      ui();
+    } else if (m.typ === "da") {
+      andereDa = true;
+      if (m.neu) { andereBereit = false; if (ROLLE === "closer" && pc) { pcZu(); } }
+      if (lokal) senden({typ: "bereit"});
+      ui();
+    } else if (m.typ === "weg") {
+      andereDa = false; andereBereit = false; ui();
+    } else if (m.typ === "ersetzt") {
+      aus = true; es.close(); setState("err", "This call page is open in another tab or device.");
+    } else if (m.typ === "signal") signal(m.daten || {});
+  }
+
+  /* ---------- Ton (WebRTC) ---------- */
+  let iceServer = null, wartendeIce = [], pcSeit = 0, anrufTimer = null;
+  async function ice() {
+    if (iceServer) return iceServer;
+    try { iceServer = (await (await fetch(BASIS + "/ice?" + qs(BASIS_Q))).json()).iceServers; }
+    catch (e) { iceServer = [{urls: ["stun:stun.cloudflare.com:3478", "stun:stun.l.google.com:19302"]}]; }
+    return iceServer;
+  }
+  async function mikro() {
+    if (lokal) return true;
+    try {
+      lokal = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}});
+      lokal.getAudioTracks().forEach(t => { t.enabled = !stumm; });
+      pegelLokal(lokal);
+      return true;
+    } catch (e) {
+      console.warn("Mikrofon:", e);
+      lokal = null;
+      return false;
+    }
+  }
+  function pcZu() {
+    try { pc && pc.close(); } catch (e) {}
+    pc = null; sid = ""; verbunden = false; wartendeIce = []; stopTimer(); clearTimeout(anrufTimer);
+  }
+  async function neuerPc(neueSid) {
+    pcZu();
+    sid = neueSid; pcSeit = Date.now();
+    const p = pc = new RTCPeerConnection({iceServers: await ice()});
+    if (lokal) lokal.getAudioTracks().forEach(t => p.addTrack(t, lokal));
+    p.onicecandidate = e => { if (e.candidate && p === pc) senden({typ: "ice", sid, c: e.candidate.toJSON()}); };
+    p.ontrack = e => {
+      fern.srcObject = e.streams[0] || new MediaStream([e.track]);
+      fern.play().then(() => { $("hoeren").style.display = "none"; }).catch(() => { $("hoeren").style.display = "block"; });
+    };
+    p.onconnectionstatechange = () => {
+      if (p !== pc) return;
+      const st = p.connectionState;
+      if (st === "connected") {
+        verbunden = true; gescheitert = false; clearTimeout(anrufTimer); startTimer(); ui();
+        $("fallback").classList.add("hidden");
+        setTimeout(async () => { const s = await statsLesen(); protokoll("verbunden", {rtt_ms: s.rtt_ms, weg: s.weg, handy: /Mobi|Android|iPhone/.test(navigator.userAgent)}); }, 2500);
+      } else if (st === "failed") {
+        verbunden = false; ui();
+        if (ROLLE === "closer" && versuche < 1) { versuche++; neuverhandeln(true); }
+        else notfall("failed");
+      } else if (st === "disconnected") {
+        verbunden = false; ui();
+        setTimeout(() => { if (p === pc && p.connectionState === "disconnected" && ROLLE === "closer") neuverhandeln(true); }, 4000);
+      }
+    };
+    clearTimeout(anrufTimer);
+    anrufTimer = setTimeout(() => { if (p === pc && !verbunden) notfall("timeout"); }, 30000);
+    return p;
+  }
+  async function neuverhandeln(restart) {
+    if (!pc) return;
+    try {
+      const o = await pc.createOffer(restart ? {iceRestart: true} : {});
+      await pc.setLocalDescription(o);
+      senden({typ: "offer", sid, sdp: pc.localDescription.sdp});
+    } catch (e) { console.warn(e); }
+  }
+  async function anrufStarten() {          // nur Closer: Angebot an den Kunden
+    if (ROLLE !== "closer" || !lokal || !andereDa) return;
+    if (pc && Date.now() - pcSeit < 5000 && pc.connectionState !== "failed") return;
+    if (pc && pc.connectionState === "connected") return;
+    versuche = 0;
+    const neueSid = Math.random().toString(36).slice(2, 10);
+    const p = await neuerPc(neueSid);
+    const o = await p.createOffer({offerToReceiveAudio: true});
+    await p.setLocalDescription(o);
+    senden({typ: "offer", sid: neueSid, sdp: p.localDescription.sdp});
+  }
+  async function iceRein() {
+    const liste = wartendeIce; wartendeIce = [];
+    for (const c of liste) { try { await pc.addIceCandidate(c); } catch (e) {} }
+  }
+  async function signal(d) {
+    if (d.typ === "bereit") {
+      andereBereit = true; ui();
+      if (ROLLE === "closer") anrufStarten();
+    } else if (d.typ === "offer" && ROLLE === "kunde") {
+      if (!lokal) { andereBereit = true; ui(); return; }        // erst nach „Join the call“
+      if (!pc || d.sid !== sid) await neuerPc(d.sid);
+      await pc.setRemoteDescription({type: "offer", sdp: d.sdp});
+      await iceRein();
+      const a = await pc.createAnswer();
+      await pc.setLocalDescription(a);
+      senden({typ: "answer", sid, sdp: pc.localDescription.sdp});
+    } else if (d.typ === "answer" && ROLLE === "closer") {
+      if (pc && d.sid === sid && pc.signalingState === "have-local-offer") { await pc.setRemoteDescription({type: "answer", sdp: d.sdp}); await iceRein(); }
+    } else if (d.typ === "ice") {
+      if (!pc || d.sid !== sid) return;
+      if (pc.remoteDescription) { try { await pc.addIceCandidate(d.c); } catch (e) {} } else wartendeIce.push(d.c);
+    } else if (d.typ === "aufgelegt") {
+      andereBereit = false; pcZu(); ui();
+      if (ROLLE === "kunde" && lokal) setState("wait", vorname + " left the call. He may reconnect in a moment…");
+    } else if (d.typ === "kein_mikro" && ROLLE === "closer") {
+      $("kundeStatus").textContent = "⚠️ Customer's microphone is blocked. Call them on their phone (CloudTalk) and keep guiding the page here.";
+    } else if (d.typ === "verbindung_weg" && ROLLE === "closer") {
+      $("kundeStatus").textContent = "⚠️ Audio did not connect on the customer's network. Call them via CloudTalk — the page sync still works.";
+    } else if (d.typ === "rueckruf" && ROLLE === "closer") {
+      const r = $("rueckruf"); r.style.display = "block"; r.textContent = "📞 Call them now: " + String(d.nummer || "").slice(0, 30);
+    } else if (d.typ === "pos" && ROLLE === "closer") {
+      zeigeKundenOrt(d);
+    } else if ((d.typ === "fuehre" || d.typ === "zeige") && ROLLE === "kunde") {
+      gefuehrt(d);
+    } else if (d.typ === "notiz") {
+      notiz(d.text, false);
+    }
+  }
+  function notfall(grund) {
+    if (gescheitert) return;
+    gescheitert = true;
+    protokoll("gescheitert", {weg: grund});
+    if (ROLLE === "kunde") {
+      $("fallback").classList.remove("hidden");
+      setState("err", "Audio is not connecting on this network");
+      senden({typ: "verbindung_weg"});
+    } else {
+      $("kundeStatus").textContent = "⚠️ Audio did not connect. Call the customer via CloudTalk — the page sync still works.";
+    }
+  }
+
+  /* ---------- Pegel + Statistik ---------- */
+  let ac = null, lokalAn = null, fernPegel = 0;
+  function pegelLokal(stream) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const src = ac.createMediaStreamSource(stream); lokalAn = ac.createAnalyser(); lokalAn.fftSize = 512; src.connect(lokalAn);
+    } catch (e) {}
+  }
+  const puffer = new Uint8Array(512);
+  function lokalerPegel() {
+    if (!lokalAn) return 0;
+    lokalAn.getByteTimeDomainData(puffer);
+    let m = 0; for (let i = 0; i < puffer.length; i++) m = Math.max(m, Math.abs(puffer[i] - 128));
+    return m / 128;
+  }
+  async function statsLesen() {
+    const r = {verbunden, rolle: ROLLE};
+    if (!pc) return r;
+    try {
+      const st = await pc.getStats();
+      st.forEach(s => {
+        if (s.type === "inbound-rtp" && s.kind === "audio") { r.bytes_rein = s.bytesReceived; r.pakete_rein = s.packetsReceived; r.verlust = s.packetsLost; r.pegel_rein = s.audioLevel; r.energie_rein = s.totalAudioEnergy; }
+        if (s.type === "outbound-rtp" && s.kind === "audio") { r.bytes_raus = s.bytesSent; r.pakete_raus = s.packetsSent; }
+        if (s.type === "media-source" && s.kind === "audio") { r.pegel_raus = s.audioLevel; }
+        if (s.type === "candidate-pair" && s.nominated && s.state === "succeeded") { r.rtt_ms = Math.round((s.currentRoundTripTime || 0) * 1000); r.pair = s.localCandidateId + ">" + s.remoteCandidateId; }
+      });
+      st.forEach(s => { if (r.pair && s.type === "local-candidate" && r.pair.startsWith(s.id)) r.weg = s.candidateType + "/" + s.protocol; });
+    } catch (e) {}
+    return r;
+  }
+  setInterval(async () => {
+    const s = await statsLesen();
+    fernPegel = s.pegel_rein || 0;
+    const ich = lokalerPegel();
+    $("ava").style.setProperty("--lvl", Math.min(1, fernPegel * 3).toFixed(2));
+    if (ROLLE === "closer" && pc) $("stats").textContent = verbunden ?
+      `Audio ok · delay ${s.rtt_ms ?? "?"} ms · lost ${s.verlust ?? 0} · via ${s.weg || "?"} · you ${Math.round(ich * 100)} % · them ${Math.round(fernPegel * 100)} %` : "Audio: connecting…";
+  }, 500);
+
+  /* ---------- Knöpfe ---------- */
+  btn.addEventListener("click", async () => {
+    if (lokal) {     // auflegen
+      senden({typ: "aufgelegt"});
+      pcZu(); lokal.getTracks().forEach(t => t.stop()); lokal = null; andereBereit = false; aufgelegt = true;
+      ui();
+      if (ROLLE === "kunde") setState("", "You left the call. Tap “Join the call” to come back.");
+      return;
+    }
+    btn.disabled = true;
+    setState("wait", "Asking for your microphone…");
+    try { (ac = ac || new (window.AudioContext || window.webkitAudioContext)()).resume(); } catch (e) {}
+    fern.play().catch(() => {});        // Ton im selben Tipp freischalten (iPhone)
+    const ok = await mikro();
+    if (!ok) {
+      btn.disabled = false;
+      if (ROLLE === "kunde") {
+        setState("err", "Microphone blocked");
+        $("fallbackTxt").textContent = "Your browser blocked the microphone. Tap the “aA” or lock icon next to the address, allow the microphone and reload — or leave your number and " + vorname + " calls you right now.";
+        $("fallback").classList.remove("hidden");
+        senden({typ: "kein_mikro"}); protokoll("kein_mikro", {handy: /Mobi|Android|iPhone/.test(navigator.userAgent)});
+      } else setState("err", "Microphone blocked — allow it in the address bar and try again");
+      return;
+    }
+    gescheitert = false;
+    senden({typ: "bereit"});
+    protokoll(ROLLE === "kunde" ? "kunde_beigetreten" : "closer_live");
+    ui();
+    if (ROLLE === "closer" && andereBereit) anrufStarten();
+  });
+  $("stumm").addEventListener("click", () => {
+    stumm = !stumm;
+    if (lokal) lokal.getAudioTracks().forEach(t => { t.enabled = !stumm; });
+    $("stumm").textContent = stumm ? "Unmute" : "Mute"; $("stumm").classList.toggle("an", stumm);
+  });
+  $("hoeren").addEventListener("click", () => { fern.play().then(() => { $("hoeren").style.display = "none"; }).catch(() => {}); });
+  $("rrForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const n = $("rrNummer").value.trim();
+    if (!/[0-9]{6,}/.test(n.replace(/\D/g, ""))) return;
+    const ok = await senden({typ: "rueckruf", nummer: n});
+    $("fallbackTxt").textContent = ok ? "Thanks! " + vorname + " is calling you now on " + n + ". Keep this page open." :
+      "Thanks! We'll call you on " + n + " as soon as " + vorname + " is free.";
+    $("rrForm").classList.add("hidden");
+    protokoll("rueckruf_gewuenscht");
+  });
+  $("notizForm").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const t = $("notizText").value.trim(); if (!t) return;
+    notiz(t, true); $("notizText").value = "";
+  });
+  function notiz(text, selbst) {
+    const t = String(text || "").trim().slice(0, 300); if (!t) return;
+    const li = document.createElement("li"); li.textContent = t; $("changes").appendChild(li);
+    if (selbst) senden({typ: "notiz", text: t});
+  }
+  window.addEventListener("pagehide", () => { if (lokal) senden({typ: "aufgelegt"}); });
+
+  /* ---------- Website mitführen (gleiche Herkunft wie /p/…) ---------- */
+  const win = () => iframe.contentWindow;
+  let anim = 0, selbstBis = 0, fremdBis = 0;
+  const easeCubic = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function animateTo(y, durMs) {
+    const w = win(), from = w.scrollY || 0;
+    const max = Math.max(0, w.document.documentElement.scrollHeight - w.innerHeight);
+    const to = Math.max(0, Math.min(max, y)), dist = to - from;
+    if (Math.abs(dist) < 2) return;
+    const dur = durMs || Math.min(1600, Math.max(500, Math.abs(dist) * 0.3));
+    const id = ++anim, start = performance.now();
+    fremdBis = performance.now() + dur + 300;
+    const step = now => {
+      if (id !== anim) return;
+      const t = Math.min(1, (now - start) / dur);
+      w.scrollTo(0, from + dist * easeCubic(t));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function bounds(id) {
+    const w = win(), d = w.document;
+    let el = d.getElementById(id);
+    if (!el) return null;
+    if (el.parentElement && el.parentElement.classList.contains("pin-spacer")) el = el.parentElement;
+    const r = el.getBoundingClientRect(), y0 = w.scrollY || 0;
+    return {top: r.top + y0, height: Math.max(1, r.height)};
+  }
+  function ort() {
+    const w = win(), y = w.scrollY || 0;
+    let cur = IDS[0], b = null;
+    for (const id of IDS) { const x = bounds(id); if (x && x.top <= y + w.innerHeight * 0.35) { cur = id; b = x; } }
+    b = b || bounds(cur);
+    const anteil = b ? Math.max(0, Math.min(1, (y - b.top) / b.height)) : 0;
+    return {abschnitt: cur, anteil: Math.round(anteil * 1000) / 1000};
+  }
+  function zielY(abschnitt, anteil) {
+    const b = bounds(abschnitt);
+    if (!b) return null;
+    return abschnitt === IDS[0] && anteil < 0.02 ? 0 : b.top + (anteil || 0) * b.height;
+  }
+  const beschreibung = id => { const s = SECTIONS.find(x => x[0] === id); return s ? s[1] : id; };
+  const kurz = id => { const d = beschreibung(id); const m = d.match(/"([^"]+)"/); return (m ? m[1] : d.split(" — ")[0]).slice(0, 48); };
+
+  // Kunde: wird geführt
+  function gefuehrt(d) {
+    if (!IDS.includes(d.abschnitt)) return;
+    if (d.typ === "fuehre" && performance.now() < selbstBis) { leadBanner("selbst"); return; }
+    const y = zielY(d.abschnitt, d.anteil || 0);
+    if (y == null) return;
+    if (d.typ === "zeige") selbstBis = 0;
+    animateTo(y, d.typ === "fuehre" ? 380 : 0);
+    leadBanner("gefuehrt");
+  }
+  let bannerAus = null;
+  function leadBanner(art) {
+    const b = $("lead");
+    b.style.display = "flex";
+    $("leadTxt").textContent = art === "selbst" ? "You're looking around yourself" : vorname + " is showing you around";
+    $("leadBtn").textContent = art === "selbst" ? "Follow " + vorname : "Look around myself";
+    clearTimeout(bannerAus); bannerAus = setTimeout(() => { b.style.display = "none"; }, 6000);
+  }
+  $("leadBtn").addEventListener("click", () => {
+    if (performance.now() < selbstBis) { selbstBis = 0; leadBanner("gefuehrt"); } else { selbstBis = performance.now() + 60000; leadBanner("selbst"); }
+  });
+
+  // Closer: Kunden-Ort anzeigen / folgen
+  let letzterKundenOrt = null;
+  function zeigeKundenOrt(d) {
+    if (!IDS.includes(d.abschnitt)) return;
+    letzterKundenOrt = d;
+    $("kundeOrt").textContent = "Looking at: " + kurz(d.abschnitt) + " (" + Math.round((d.anteil || 0) * 100) + " %)" + (d.selbst ? " · scrolling on their own" : "");
+    document.querySelectorAll("#abschnitte button").forEach(b => b.classList.toggle("hier", b.dataset.id === d.abschnitt));
+    if ($("folgen").checked) { const y = zielY(d.abschnitt, d.anteil); if (y != null) animateTo(y, 380); }
+  }
+  $("folgen").addEventListener("change", () => { if ($("folgen").checked) { $("fuehren").checked = false; if (letzterKundenOrt) zeigeKundenOrt(letzterKundenOrt); } });
+  $("fuehren").addEventListener("change", () => { if ($("fuehren").checked) { $("folgen").checked = false; melden(true); } });
+  function abschnittKnoepfe() {
+    const box = $("abschnitte");
+    SECTIONS.forEach(([id, desc]) => {
+      const b = document.createElement("button"); b.type = "button"; b.dataset.id = id;
+      b.innerHTML = "<span></span><small></small>";
+      b.firstChild.textContent = "Show: " + kurz(id); b.lastChild.textContent = desc.split(" — ")[0];
+      b.addEventListener("click", () => {
+        const y = zielY(id, 0); if (y != null) animateTo(y);
+        senden({typ: "zeige", abschnitt: id, anteil: 0});
+      });
+      box.appendChild(b);
+    });
+  }
+  if (ROLLE === "closer") abschnittKnoepfe();
+
+  // eigene Position melden (gedrosselt)
+  let letzteMeldung = 0, meldeTimer = null;
+  function melden(sofort) {
+    if (!andereDa || !siteBereit) return;
+    const jetzt = performance.now();
+    const los = () => {
+      letzteMeldung = performance.now(); meldeTimer = null;
+      const o = ort();
+      if (ROLLE === "kunde") senden({typ: "pos", ...o, selbst: performance.now() < selbstBis});
+      else if ($("fuehren").checked && performance.now() > fremdBis) senden({typ: "fuehre", ...o});
+    };
+    if (sofort || jetzt - letzteMeldung > 280) los();
+    else if (!meldeTimer) meldeTimer = setTimeout(los, 280 - (jetzt - letzteMeldung));
+  }
+
+  /* ---------- Start ---------- */
+  function siteGeladen() {
+    try { if (win().location.pathname.indexOf("/p/") !== 0) return; } catch (e) { return; }
+    if (siteBereit) return;
+    siteBereit = true;
+    const w = win(), d = w.document;
+    w.addEventListener("scroll", () => melden(false), {passive: true});
+    const selbst = () => { if (ROLLE === "kunde" && performance.now() > fremdBis) { selbstBis = performance.now() + 5000; } };
+    ["wheel", "touchstart", "keydown"].forEach(ev => d.addEventListener(ev, selbst, {passive: true}));
+    [...d.images].forEach(i => { i.loading = "eager"; });   // ganze Seite vorladen, damit Mitführen flüssig ist
+    ui();
+  }
+  iframe.addEventListener("load", siteGeladen);
+  try { if (win().document.readyState === "complete") siteGeladen(); } catch (e) {}
+  setTimeout(() => { if (!siteBereit) { siteBereit = true; ui(); } }, 12000);
+  verbinden();
+  setInterval(() => { if (andereDa && ROLLE === "kunde") melden(false); }, 4000);   // Lebenszeichen der Position
+
+  // für Tests aus der Konsole
+  window.__mensch = {rolle: ROLLE, stats: statsLesen, ort, zielY, pc: () => pc, zustand: () => ({peer: !!peer, andereDa, andereBereit, verbunden, lokal: !!lokal, sid})};
+})();
+</script>
+</body>
+</html>
