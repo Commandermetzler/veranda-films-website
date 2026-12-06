@@ -63,7 +63,8 @@ nav .btn{padding:11px 16px;font-size:15px}
 .hero-tx .h1row{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
 .hero h1{font-size:clamp(52px,7.4vw,118px);font-stretch:62%;transition:font-stretch 1.3s cubic-bezier(.2,.8,.2,1);line-height:.95;white-space:nowrap}
 .go .hero h1{font-stretch:125%}
-.hero h1 span{display:inline;background:linear-gradient(90deg,var(--y),var(--o) 35%,var(--p) 70%,var(--s));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .grad{display:inline}
+.hero h1 .grad .fxw>span,.hero h1 .grad:not([data-fx-split]){background:linear-gradient(90deg,var(--y),var(--o) 35%,var(--p) 70%,var(--s));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-src{color:var(--mut);font-size:14px;margin-top:14px}
 .lede{font-size:19px;color:#dfe4f3;max-width:30em;margin-bottom:24px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -82,7 +83,7 @@ nav .btn{padding:11px 16px;font-size:15px}
 .big-q{position:relative;background:var(--blue);border-radius:22px;padding:clamp(28px,4vw,48px);overflow:hidden}
 .big-q blockquote{font:600 clamp(21px,2.1vw,28px)/1.35 Archivo,sans-serif;font-stretch:100%}
 .big-q figcaption{margin-top:20px;color:#dbe3ff;font-size:15px}
-.big-q svg{position:absolute;right:-30px;bottom:-24px;width:70%;opacity:.55}
+.big-q svg{position:absolute;right:-30px;bottom:-24px;width:70%;opacity:1}
 /* Vorher/Nachher */
 .ba-sec{background:var(--bg)}
 .ba-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:34px}
@@ -117,7 +118,7 @@ nav .btn{padding:11px 16px;font-size:15px}
 /* Ablauf */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
 .step{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:28px}
-.step .n{font:900 54px/1 Archivo,sans-serif;font-stretch:125%;background:linear-gradient(90deg,var(--y),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step .n{font:900 54px/1 Archivo,sans-serif;font-stretch:125%;background:linear-gradient(90deg,var(--y),var(--o),var(--p),var(--o),var(--y));-webkit-background-clip:text;background-clip:text;color:transparent}
 .step h3{margin:14px 0 8px}
 .step p{color:var(--mut);font-size:16px}
 /* Bewertungen */
@@ -196,8 +197,39 @@ footer{background:#060d24;padding:56px 0 110px;color:var(--mut);font-size:15px}
 .shop-film .chip{position:absolute;left:16px;bottom:16px}
 .rv2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .rv2 .q{margin:0}
+/* FX-Bloecke */
+.job .m-pic{position:relative}
+.ftl{margin-top:14px;color:var(--mut);font-size:14px}
+@media (max-width:900px){html .giant{font-size:17.5vw;margin-top:28px}footer{padding-bottom:84px!important}}
+.vz-h{position:absolute;right:14px;top:14px;z-index:3;font:700 10.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:rgba(10,20,51,.7);color:#fff;padding:7px 10px;border-radius:99px}
+@media (min-width:901px){.vz-h{top:auto;bottom:150px}}@media (max-width:900px){.vz-h{top:64px}}
+.vzl{position:absolute;left:12px;bottom:12px;z-index:3;font:700 10px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:rgba(10,20,51,.7);color:#fff;padding:6px 9px;border-radius:99px}
+.ribbon{display:block;width:100%;height:clamp(60px,8vw,110px);margin:26px 0 -8px;fill:none;stroke-linecap:round}
+.hswoosh{position:absolute;left:0;right:0;top:44%;width:100%;height:clamp(80px,10vw,150px);z-index:1;pointer-events:none;fill:none;stroke-linecap:round;opacity:.9}
+.hswoosh path{stroke-dasharray:1;stroke-dashoffset:1;animation:hsw 2.2s cubic-bezier(.6,0,.2,1) forwards}
+.hswoosh path:nth-child(2){animation-delay:.15s}.hswoosh path:nth-child(3){animation-delay:.3s}.hswoosh path:nth-child(4){animation-delay:.45s}
+@keyframes hsw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.hswoosh path{animation:none;stroke-dashoffset:0}}
+html:root{--fx-acc:#f6c431}
+html body [data-fx~="scroll-progress-bar"]{background:linear-gradient(90deg,var(--y),var(--o),var(--p),var(--s))}
+.stats{padding:0;background:var(--bg2);border-bottom:1px solid var(--line)}
+.st4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.st4>div{padding:26px 18px;border-left:1px solid var(--line)}
+.st4>div:first-child{border-left:0;padding-left:0}
+.st4 b{display:block;font:850 clamp(36px,4vw,56px)/1 Archivo,sans-serif;font-stretch:118%;background:linear-gradient(90deg,var(--y),var(--o),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.st4 span{font-size:14px;color:var(--mut)}
+.marq{background:var(--y);color:var(--navy);padding:18px 0;transform:rotate(-1.2deg);margin:-6px -2vw;position:relative;z-index:3}
+.marq span{font:900 clamp(28px,3.6vw,48px)/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;padding:0 28px}
+.marq i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--p);align-self:center}
+.cue{position:absolute;right:max(4vw,calc((100vw - 1240px)/2));bottom:30px;z-index:4}
+.hero{position:relative}
+.band-film canvas{z-index:2}
+.map .ph .fx-pin{position:relative;display:block;left:auto;top:auto;margin:0 auto 18px}
+.map::after{background:linear-gradient(180deg,rgba(10,20,51,.05) 10%,rgba(10,20,51,.95) 62%)!important}
+[data-fx~="back-to-top"] span{position:relative;font-size:18px}
+@media (max-width:900px){.st4{grid-template-columns:1fr 1fr}.st4>div{padding:18px 12px;border-left:0;border-top:1px solid var(--line)}.st4>div:nth-child(odd){padding-left:0}html .cue{display:none}.hero-tx{padding-bottom:26px!important}.hero-tx>div:nth-child(2) .lede{margin-bottom:0}.marq span{font-size:22px;padding:0 16px}.work{padding-bottom:40px}.giant{margin-left:0;letter-spacing:-.02em}.hswoosh{height:56px;top:34%}footer{padding-bottom:92px}.giant{margin-top:24px}}
 /* Bewegung */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 .noanim .reveal{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero h1{transition:none}}
@@ -206,11 +238,12 @@ footer{background:#060d24;padding:56px 0 110px;color:var(--mut);font-size:15px}
  body{font-size:16px;padding-bottom:76px}
  nav a.l{display:none}
  nav .btn.b1{display:none}
- .hero-film{height:auto;aspect-ratio:5/4}
- .hero-tx{margin-top:-40px;display:flex;flex-direction:column}
+ .hero-film{height:66svh;min-height:470px;aspect-ratio:auto}
+ .hero-film::after{height:62%;background:linear-gradient(180deg,rgba(10,20,51,0),rgba(10,20,51,.75) 55%,#0a1433)}
+ .hero-tx{margin-top:-250px;display:flex;flex-direction:column}
  .hero-tx>div:nth-child(2){order:3}
  .hero-tx>div:nth-child(3){order:2}
- .hero-tag{top:auto;bottom:52px;left:4vw;right:auto;justify-content:flex-start}
+ .hero-tag{top:14px;bottom:auto;left:4vw;right:auto;justify-content:flex-start}
  .hero-tag .chip{font-size:13px;padding:6px 11px}
  .hero-tag .addr{display:none}
  header.s .wm small{display:none}
@@ -227,18 +260,19 @@ footer{background:#060d24;padding:56px 0 110px;color:var(--mut);font-size:15px}
  .step .n{font-size:38px;grid-row:span 2}
  .step h3{margin:2px 0 4px}
  .map{aspect-ratio:4/5}
- .hero-film img,.hero-film video{object-position:50% 50%}
- .hero-tag{left:4vw;bottom:16px}
+ .hero-film img,.hero-film video{object-position:50% 70%}
+ .badge{position:static!important;display:block;width:max-content;margin:0 auto 20px;font-size:11px}
+ .hero-tag{left:4vw;bottom:auto}
  .hero-tx{grid-template-columns:1fr;gap:18px;padding:22px 0 48px}
  .hero h1{font-size:clamp(52px,16vw,74px);font-stretch:118%;transition:none;white-space:normal}
- .hero h1 span{display:block}
+ .hero h1 .grad{display:block}
  .hero-tx .h1row{display:block}
  .pt,.ba-head,.ba-cap,.wk,.rv-head,.bk,.vis{grid-template-columns:1fr}
  .ba-head{gap:14px;margin-bottom:22px}
  .ba{border-radius:16px}
  .wk-pic{display:none}
  .wk{margin-top:26px}
- .wk>div:last-child{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -4vw;padding:0 4vw 10px;scrollbar-width:none}
+ .wk>div:last-child{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -4vw;padding:0 4vw 10px;scroll-padding-left:4vw;scrollbar-width:none}
  .wk>div:last-child::-webkit-scrollbar{display:none}
  .job{flex:0 0 82%;scroll-snap-align:start;border:0!important;background:#fff;border-radius:18px;padding:0 0 22px;overflow:hidden;box-shadow:0 8px 24px rgba(10,20,51,.08)}
  .job .m-pic{border-radius:0;margin-bottom:16px}
@@ -266,50 +300,67 @@ footer{background:#060d24;padding:56px 0 110px;color:var(--mut);font-size:15px}
  .giant{font-size:12.2vw}
 }
 </style>
+<link rel="stylesheet" href="fx/fx.css">
+<script src="fx/fx.js" defer></script>
 <script>document.documentElement.classList.add('js');requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add('go')})});if(location.search.indexOf('noanim')>-1)document.documentElement.classList.add('noanim');</script>
 </head>
 <body>
-<header id="top"><div class="wrap hd">
- <a class="wm" href="#"><b>TIP TOP</b><small>Smash Repairs · Crows Nest</small></a>
- <nav><a class="l" href="#repairs">Repairs</a><a class="l" href="#before-after">Before / after</a><a class="l" href="#reviews">Reviews</a><a class="l" href="#visit">Visit</a>
- <a class="btn b2" href="tel:+61299557941">Call</a><a class="btn b1" href="#quote">Get a quote</a></nav>
+<div data-fx="scroll-progress-bar" aria-hidden="true"></div>
+<header id="top" data-fx="nav-hide-on-scroll"><div class="wrap hd">
+ <a class="wm" href="#" data-fx="logo-animated"><b>TIP TOP</b><small>Smash Repairs · Crows Nest</small></a>
+ <nav><a class="l" href="#repairs" data-fx="nav-active-indicator page-transition">Repairs</a><a class="l" href="#before-after" data-fx="nav-active-indicator page-transition">Before / after</a><a class="l" href="#reviews" data-fx="nav-active-indicator page-transition">Reviews</a><a class="l" href="#visit" data-fx="nav-active-indicator page-transition">Visit</a>
+ <a class="btn b2" href="tel:+61299557941" data-fx="click-to-call-pulse">Call</a><a class="btn b1" href="#quote" data-fx="cursor-magnetic btn-ripple page-transition">Get a quote</a></nav>
 </div></header>
 
 <main>
 <section class="hero" id="start" aria-label="Tip Top Smash Repairs">
- <div class="hero-film">
-  <picture><source media="(max-width:900px)" type="image/avif" srcset="media/hero-m-720.avif 720w, media/hero-m-1080.avif 1080w" sizes="100vw"><source media="(max-width:900px)" srcset="media/hero-m-720.jpg 720w, media/hero-m-1080.jpg 1080w" sizes="100vw"><source type="image/avif" srcset="media/hero-1440.avif 1440w, media/hero-1920.avif 1920w, media/hero-2560.avif 2560w" sizes="100vw"><img src="media/hero-1920.jpg" srcset="media/hero-1440.jpg 1440w, media/hero-1920.jpg 1920w, media/hero-2560.jpg 2560w" sizes="100vw" width="2560" height="1429" alt="Tip Top Smash Repairs workshop on Bruce Street, Crows Nest, at dusk with the roller door open" fetchpriority="high"></picture>
-  <video id="hv" muted playsinline loop preload="none" aria-hidden="true"></video>
-  <div class="hero-tag"><span class="chip pill" id="pill">Mon–Fri 7:30 am – 4 pm</span><span class="chip addr">1 Bruce St, Crows Nest</span></div>
+ <div class="hero-film" data-fx="hero-kenburns">
+  <picture><source media="(max-width:900px)" type="image/avif" srcset="media/hero-p-720.avif 720w, media/hero-p-1080.avif 1080w, media/hero-p-1440.avif 1440w" sizes="100vw"><source media="(max-width:900px)" srcset="media/hero-p-720.jpg 720w, media/hero-p-1080.jpg 1080w, media/hero-p-1440.jpg 1440w" sizes="100vw"><source type="image/avif" srcset="media/hero-1440.avif 1440w, media/hero-1920.avif 1920w, media/hero-2560.avif 2560w" sizes="100vw"><img src="media/hero-1920.jpg" srcset="media/hero-1440.jpg 1440w, media/hero-1920.jpg 1920w, media/hero-2560.jpg 2560w" sizes="100vw" width="2560" height="1429" alt="Tip Top Smash Repairs workshop on Bruce Street, Crows Nest, at dusk with the roller door open" fetchpriority="high"></picture>
+  <video id="hv" data-fx="hero-video-loop" muted playsinline loop preload="none" aria-hidden="true"></video>
+  <svg class="hswoosh" data-fx="x-hero-swoosh-draw" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+  <path pathLength="1" d="M-20 150 C 220 40 420 220 700 120 S 1160 40 1460 110" stroke="#f6c431" stroke-width="9"/>
+  <path pathLength="1" d="M-20 172 C 240 70 440 236 720 146 S 1180 70 1460 136" stroke="#f39a2e" stroke-width="8"/>
+  <path pathLength="1" d="M-20 192 C 260 100 460 248 740 170 S 1200 98 1460 160" stroke="#e94e86" stroke-width="7"/>
+  <path pathLength="1" d="M-20 210 C 280 128 480 258 760 192 S 1220 124 1460 182" stroke="#3fa7ef" stroke-width="6"/>
+ </svg>
+  <span class="vz-h">Visualisation</span>
+  <div class="hero-tag"><span class="chip pill" id="pill" data-fx="open-now-badge">Mon–Fri 7:30 am – 4 pm</span><span class="chip addr">1 Bruce St, Crows Nest</span></div>
  </div>
  <div class="wrap hero-tx">
   <div class="h1row">
    <div><span class="kick">Panel &amp; paint · Crows Nest</span>
-   <h1>Good <span>as new.</span></h1></div>
+   <h1 data-fx="hero-split-reveal">Good <span class="grad">as new.</span></h1></div>
    <p class="hero-src">From Duncan’s Google review, Apr 2023</p>
   </div>
   <div>
    <p class="lede">Dents, scrapes and paintwork, fixed on Bruce Street and matched to the colour you drove in with. Drop in or call for an honest quote.</p>
   </div>
   <div>
-   <div class="cta"><a class="btn b1" href="#quote">Get a repair quote</a><a class="btn b2" href="tel:+61299557941">(02) 9955 7941</a></div>
-   <div class="rate"><b>4.2</b><span class="stars" style="--r:4.2" aria-label="4.2 out of 5 stars"><i></i></span><span>10 Google reviews</span></div>
+   <div class="cta"><a class="btn b1" href="#quote" data-fx="cursor-magnetic btn-ripple">Get a repair quote</a><a class="btn b2" href="tel:+61299557941" data-fx="cursor-magnetic click-to-call-pulse">(02) 9955 7941</a></div>
+   <div class="rate"><b>4.2</b><span class="stars" style="--r:4.2" aria-label="4.2 out of 5 stars" data-fx="rating-stars-fill"><i></i></span><span>10 Google reviews</span></div>
   </div>
  </div>
- <svg class="swoosh" viewBox="0 0 1440 14" preserveAspectRatio="none" aria-hidden="true"><rect width="1440" height="3.5" fill="#f6c431"/><rect y="3.5" width="1440" height="3.5" fill="#f39a2e"/><rect y="7" width="1440" height="3.5" fill="#e94e86"/><rect y="10.5" width="1440" height="3.5" fill="#3fa7ef"/></svg>
+ <span class="cue" data-fx="hero-scroll-cue" aria-hidden="true"></span>
+ <svg class="swoosh" data-fx="section-divider-anim" viewBox="0 0 1440 14" preserveAspectRatio="none" aria-hidden="true"><rect width="1440" height="3.5" fill="#f6c431"/><rect y="3.5" width="1440" height="3.5" fill="#f39a2e"/><rect y="7" width="1440" height="3.5" fill="#e94e86"/><rect y="10.5" width="1440" height="3.5" fill="#3fa7ef"/></svg>
 </section>
 
+<section class="stats" data-fx="stats-band" aria-label="In numbers"><div class="wrap st4">
+ <div><b>4.2<small style="font-size:.5em">★</small></b><span>Google rating</span></div>
+ <div><b data-fx="text-counter" data-to="8">8</b><span>five-star reviews</span></div>
+ <div><b data-fx="text-counter" data-to="4">4</b><span>reviews that name Peter</span></div>
+ <div><b data-fx="text-counter" data-to="5">5</b><span>days a week, 7:30 – 4</span></div>
+</div></section>
 <section class="peter" id="peter">
  <div class="wrap pt">
   <div class="reveal">
    <span class="kick">The name in the reviews</span>
-   <h2>Ask for <em>Peter.</em></h2>
+   <h2 data-fx="text-split-lines">Ask for <em data-fx="text-highlight-draw">Peter.</em></h2>
    <p>Half of Tip Top's five-star Google reviews name the same person. Locals bring him their dents and scrapes, and a car dealership sends its customers' vehicles too.</p>
   </div>
-  <figure class="big-q reveal">
+  <figure class="big-q reveal" data-fx="card-tilt shadow-depth">
    <blockquote>“Peter at TipTop has been repairing vehicle for our dealership and any customers for a few years now and we can highly recommend his workmanship and honesty.”</blockquote>
    <figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Allan</b> · Google review · Nov 2024</figcaption>
-   <svg viewBox="0 0 400 120" aria-hidden="true"><path d="M0 70 C80 20 150 110 240 60 S360 30 400 50" stroke="#f6c431" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M0 88 C90 40 160 120 250 78 S360 52 400 70" stroke="#f39a2e" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M0 104 C100 60 170 128 260 94 S370 72 400 88" stroke="#e94e86" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+   <svg viewBox="0 0 400 120" aria-hidden="true" data-fx="scroll-svg-path"><path d="M0 70 C80 20 150 110 240 60 S360 30 400 50" stroke="#f6c431" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M0 88 C90 40 160 120 250 78 S360 52 400 70" stroke="#f39a2e" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M0 104 C100 60 170 128 260 94 S370 72 400 88" stroke="#e94e86" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
   </figure>
  </div>
 </section>
@@ -317,10 +368,10 @@ footer{background:#060d24;padding:56px 0 110px;color:var(--mut);font-size:15px}
 <section class="ba-sec" id="before-after">
  <div class="wrap">
   <div class="ba-head reveal">
-   <div><span class="kick">Drag the handle</span><h2>The car park column, undone.</h2></div>
-   <p>What a repair like Peter’s looks like: a dented, scraped door on a blue hatchback, then the same door after panel work and paint. Slide to compare.</p>
+   <div><span class="kick">Drag the handle</span><h2 data-fx="text-split-lines">The car park column, undone.</h2></div>
+   <p>What a repair like Peter’s looks like: a dented, scraped door on a blue Civic, then the same door after panel work and paint. Slide to compare.</p>
   </div>
-  <div class="ba reveal" id="ba" style="--x:56%">
+  <div class="ba reveal" id="ba" style="--x:56%" data-fx="img-before-after">
    <picture class=""><source type="image/avif" srcset="media/after-960.avif 960w, media/after-1440.avif 1440w, media/after-1920.avif 1920w, media/after-2560.avif 2560w" sizes="(max-width: 900px) 100vw, 1240px"><source type="image/webp" srcset="media/after-960.webp 960w, media/after-1440.webp 1440w, media/after-1920.webp 1920w, media/after-2560.webp 2560w" sizes="(max-width: 900px) 100vw, 1240px"><img src="media/after-1440.jpg" srcset="media/after-960.jpg 960w, media/after-1440.jpg 1440w, media/after-1920.jpg 1920w, media/after-2560.jpg 2560w" sizes="(max-width: 900px) 100vw, 1240px" width="2752" height="1536" alt="Rear doors of a blue hatchback after panel repair and paint, flawless reflections" loading="lazy" decoding="async"></picture>
    <div class="bef"><picture class=""><source type="image/avif" srcset="media/before-960.avif 960w, media/before-1440.avif 1440w, media/before-1920.avif 1920w, media/before-2560.avif 2560w" sizes="(max-width: 900px) 100vw, 1240px"><source type="image/webp" srcset="media/before-960.webp 960w, media/before-1440.webp 1440w, media/before-1920.webp 1920w, media/before-2560.webp 2560w" sizes="(max-width: 900px) 100vw, 1240px"><img src="media/before-1440.jpg" srcset="media/before-960.jpg 960w, media/before-1440.jpg 1440w, media/before-1920.jpg 1920w, media/before-2560.jpg 2560w" sizes="(max-width: 900px) 100vw, 1240px" width="2752" height="1536" alt="The same blue hatchback before repair, doors dented and scraped by a car park column" loading="lazy" decoding="async"></picture></div>
    <span class="lab l1">Before</span><span class="lab l2">After</span><span class="lab l3">Visualisation</span>
@@ -328,37 +379,39 @@ footer{background:#060d24;padding:56px 0 110px;color:var(--mut);font-size:15px}
    <input type="range" min="0" max="100" value="56" step="0.5" aria-label="Compare before and after repair">
   </div>
   <div class="ba-cap">
-   <figure class="q reveal"><blockquote>“I have known Peter at Tip Top for over 20 years and always take any repairs to him for friendly and honest service at the best price. … I had misjudged the position of a car park column and my blue Civic had come off second best. … Peter managed to repair the dented door without replacing it, saving me the added expense of a new door, and did an amazing job of matching colours.”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Peter · blue Civic owner</b> · Google review · Aug 2019</figcaption></figure>
+   <figure class="q reveal" data-fx="card-tilt"><blockquote>“I have known Peter at Tip Top for over 20 years and always take any repairs to him for friendly and honest service at the best price. … I had misjudged the position of a car park column and my blue Civic had come off second best. … Peter managed to repair the dented door without replacing it, saving me the added expense of a new door, and did an amazing job of matching colours.”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Peter (customer)</b> · Google review · Aug 2019</figcaption></figure>
    <small class="reveal">Before / after: AI visualisation based on the workshop's own photos. The review above is a real customer's words.</small>
   </div>
  </div>
 </section>
 
+<div class="marq" data-fx="text-marquee" aria-hidden="true"><div class="fx-track"><span>Dent repair</span><i></i><span>Scrapes</span><i></i><span>Spray painting</span><i></i><span>Colour matching</span><i></i><span>Panel repairs</span><i></i><span>Bumpers</span><i></i><span>Body &amp; trim</span><i></i></div></div>
 <section class="work" id="repairs">
  <div class="wrap">
   <span class="kick">What they repair</span>
-  <h2>Panel, paint, finish.</h2><p class="swipe" style="display:none;color:#5a6684;font-size:14px;margin-top:10px">Swipe for more →</p>
+  <h2 data-fx="text-split-lines">Panel, paint, finish.</h2><p class="swipe" style="display:none;color:#5a6684;font-size:14px;margin-top:10px">Swipe for more →</p>
   <div class="wk">
-   <div class="wk-pic" id="wkpic"><picture class="on"><source type="image/avif" srcset="media/sand-960.avif 960w, media/sand-1440.avif 1440w, media/sand-1920.avif 1920w, media/sand-2560.avif 2560w" sizes="(max-width: 900px) 92vw, 46vw"><source type="image/webp" srcset="media/sand-960.webp 960w, media/sand-1440.webp 1440w, media/sand-1920.webp 1920w, media/sand-2560.webp 2560w" sizes="(max-width: 900px) 92vw, 46vw"><img src="media/sand-1440.jpg" srcset="media/sand-960.jpg 960w, media/sand-1440.jpg 1440w, media/sand-1920.jpg 1920w, media/sand-2560.jpg 2560w" sizes="(max-width: 900px) 92vw, 46vw" width="2752" height="1536" alt="Panel beater sanding a primed car door flat in a Crows Nest smash repair shop" loading="lazy" decoding="async"></picture><picture class=""><source type="image/avif" srcset="media/swatch-960.avif 960w, media/swatch-1440.avif 1440w, media/swatch-1856.avif 1856w" sizes="(max-width: 900px) 92vw, 46vw"><source type="image/webp" srcset="media/swatch-960.webp 960w, media/swatch-1440.webp 1440w, media/swatch-1856.webp 1856w" sizes="(max-width: 900px) 92vw, 46vw"><img src="media/swatch-1440.jpg" srcset="media/swatch-960.jpg 960w, media/swatch-1440.jpg 1440w, media/swatch-1856.jpg 1856w" sizes="(max-width: 900px) 92vw, 46vw" width="1856" height="2304" alt="Painter holding a blue spray-out test card against a blue sedan in the brick workshop" loading="lazy" decoding="async"></picture><picture class=""><source type="image/avif" srcset="media/bumper-960.avif 960w, media/bumper-1440.avif 1440w, media/bumper-1856.avif 1856w" sizes="(max-width: 900px) 92vw, 46vw"><source type="image/webp" srcset="media/bumper-960.webp 960w, media/bumper-1440.webp 1440w, media/bumper-1856.webp 1856w" sizes="(max-width: 900px) 92vw, 46vw"><img src="media/bumper-1440.jpg" srcset="media/bumper-960.jpg 960w, media/bumper-1440.jpg 1440w, media/bumper-1856.jpg 1856w" sizes="(max-width: 900px) 92vw, 46vw" width="1856" height="2304" alt="Primed front bumper cover on trestles inside the brick panel shop" loading="lazy" decoding="async"></picture></div>
-   <div><article class="job" data-i="0"><div class="m-pic"><picture class=""><source type="image/avif" srcset="media/sand-960.avif 960w, media/sand-1440.avif 1440w, media/sand-1920.avif 1920w, media/sand-2560.avif 2560w" sizes="92vw"><source type="image/webp" srcset="media/sand-960.webp 960w, media/sand-1440.webp 1440w, media/sand-1920.webp 1920w, media/sand-2560.webp 2560w" sizes="92vw"><img src="media/sand-1440.jpg" srcset="media/sand-960.jpg 960w, media/sand-1440.jpg 1440w, media/sand-1920.jpg 1920w, media/sand-2560.jpg 2560w" sizes="92vw" width="2752" height="1536" alt="Panel beater sanding a primed car door flat in a Crows Nest smash repair shop" loading="lazy" decoding="async"></picture></div><span class="nr">01</span><h3>Dents &amp; scrapes</h3><p>Car park columns, bollards, trolleys, the neighbour's bin: dents knocked out, panels sanded flat and blended back into the car.</p></article><article class="job" data-i="1"><div class="m-pic"><picture class=""><source type="image/avif" srcset="media/swatch-960.avif 960w, media/swatch-1440.avif 1440w, media/swatch-1856.avif 1856w" sizes="92vw"><source type="image/webp" srcset="media/swatch-960.webp 960w, media/swatch-1440.webp 1440w, media/swatch-1856.webp 1856w" sizes="92vw"><img src="media/swatch-1440.jpg" srcset="media/swatch-960.jpg 960w, media/swatch-1440.jpg 1440w, media/swatch-1856.jpg 1856w" sizes="92vw" width="1856" height="2304" alt="Painter holding a blue spray-out test card against a blue sedan in the brick workshop" loading="lazy" decoding="async"></picture></div><span class="nr">02</span><h3>Colour matching</h3><p>New paint matched to the colour already on the car, so the repaired panel disappears next to the rest.</p></article><article class="job" data-i="2"><div class="m-pic"><picture class=""><source type="image/avif" srcset="media/bumper-960.avif 960w, media/bumper-1440.avif 1440w, media/bumper-1856.avif 1856w" sizes="92vw"><source type="image/webp" srcset="media/bumper-960.webp 960w, media/bumper-1440.webp 1440w, media/bumper-1856.webp 1856w" sizes="92vw"><img src="media/bumper-1440.jpg" srcset="media/bumper-960.jpg 960w, media/bumper-1440.jpg 1440w, media/bumper-1856.jpg 1856w" sizes="92vw" width="1856" height="2304" alt="Primed front bumper cover on trestles inside the brick panel shop" loading="lazy" decoding="async"></picture></div><span class="nr">03</span><h3>Panels, bumpers &amp; trim</h3><p>Minor panel repairs, bumper covers and body trim, repaired where that's the smarter option and replaced where it isn't.</p></article></div>
+   <div class="wk-pic" id="wkpic" data-fx="img-reveal-mask"><picture class="on"><source type="image/avif" srcset="media/sand-960.avif 960w, media/sand-1440.avif 1440w, media/sand-1856.avif 1856w" sizes="(max-width: 900px) 92vw, 46vw"><source type="image/webp" srcset="media/sand-960.webp 960w, media/sand-1440.webp 1440w, media/sand-1856.webp 1856w" sizes="(max-width: 900px) 92vw, 46vw"><img src="media/sand-1440.jpg" srcset="media/sand-960.jpg 960w, media/sand-1440.jpg 1440w, media/sand-1856.jpg 1856w" sizes="(max-width: 900px) 92vw, 46vw" width="1856" height="2304" alt="Panel beater sanding primer flat on a silver hatchback door in the brick workshop" loading="lazy" decoding="async"></picture><picture class=""><source type="image/avif" srcset="media/swatch-960.avif 960w, media/swatch-1440.avif 1440w, media/swatch-1856.avif 1856w" sizes="(max-width: 900px) 92vw, 46vw"><source type="image/webp" srcset="media/swatch-960.webp 960w, media/swatch-1440.webp 1440w, media/swatch-1856.webp 1856w" sizes="(max-width: 900px) 92vw, 46vw"><img src="media/swatch-1440.jpg" srcset="media/swatch-960.jpg 960w, media/swatch-1440.jpg 1440w, media/swatch-1856.jpg 1856w" sizes="(max-width: 900px) 92vw, 46vw" width="1856" height="2304" alt="Painter holding a blue spray-out test card against a blue sedan in the brick workshop" loading="lazy" decoding="async"></picture><picture class=""><source type="image/avif" srcset="media/bumper-960.avif 960w, media/bumper-1440.avif 1440w, media/bumper-1856.avif 1856w" sizes="(max-width: 900px) 92vw, 46vw"><source type="image/webp" srcset="media/bumper-960.webp 960w, media/bumper-1440.webp 1440w, media/bumper-1856.webp 1856w" sizes="(max-width: 900px) 92vw, 46vw"><img src="media/bumper-1440.jpg" srcset="media/bumper-960.jpg 960w, media/bumper-1440.jpg 1440w, media/bumper-1856.jpg 1856w" sizes="(max-width: 900px) 92vw, 46vw" width="1856" height="2304" alt="Primed front bumper cover on trestles inside the brick panel shop" loading="lazy" decoding="async"></picture></div>
+   <div data-fx="scroll-stagger-cards drag-carousel"><article class="job" data-i="0"><div class="m-pic" data-fx="img-hover-zoom"><picture class=""><source type="image/avif" srcset="media/sand-960.avif 960w, media/sand-1440.avif 1440w, media/sand-1856.avif 1856w" sizes="92vw"><source type="image/webp" srcset="media/sand-960.webp 960w, media/sand-1440.webp 1440w, media/sand-1856.webp 1856w" sizes="92vw"><img src="media/sand-1440.jpg" srcset="media/sand-960.jpg 960w, media/sand-1440.jpg 1440w, media/sand-1856.jpg 1856w" sizes="92vw" width="1856" height="2304" alt="Panel beater sanding primer flat on a silver hatchback door in the brick workshop" loading="lazy" decoding="async"></picture><span class="vzl">Visualisation</span></div><span class="nr">01</span><h3>Dents &amp; scrapes</h3><p>Car park columns, bollards, trolleys, the neighbour's bin: dents knocked out, panels sanded flat and blended back into the car.</p></article><article class="job" data-i="1"><div class="m-pic" data-fx="img-hover-zoom"><picture class=""><source type="image/avif" srcset="media/swatch-960.avif 960w, media/swatch-1440.avif 1440w, media/swatch-1856.avif 1856w" sizes="92vw"><source type="image/webp" srcset="media/swatch-960.webp 960w, media/swatch-1440.webp 1440w, media/swatch-1856.webp 1856w" sizes="92vw"><img src="media/swatch-1440.jpg" srcset="media/swatch-960.jpg 960w, media/swatch-1440.jpg 1440w, media/swatch-1856.jpg 1856w" sizes="92vw" width="1856" height="2304" alt="Painter holding a blue spray-out test card against a blue sedan in the brick workshop" loading="lazy" decoding="async"></picture><span class="vzl">Visualisation</span></div><span class="nr">02</span><h3>Colour matching</h3><p>New paint matched to the colour already on the car, so the repaired panel disappears next to the rest.</p></article><article class="job" data-i="2"><div class="m-pic" data-fx="img-hover-zoom"><picture class=""><source type="image/avif" srcset="media/bumper-960.avif 960w, media/bumper-1440.avif 1440w, media/bumper-1856.avif 1856w" sizes="92vw"><source type="image/webp" srcset="media/bumper-960.webp 960w, media/bumper-1440.webp 1440w, media/bumper-1856.webp 1856w" sizes="92vw"><img src="media/bumper-1440.jpg" srcset="media/bumper-960.jpg 960w, media/bumper-1440.jpg 1440w, media/bumper-1856.jpg 1856w" sizes="92vw" width="1856" height="2304" alt="Primed front bumper cover on trestles inside the brick panel shop" loading="lazy" decoding="async"></picture><span class="vzl">Visualisation</span></div><span class="nr">03</span><h3>Panels, bumpers &amp; trim</h3><p>Minor panel repairs, bumper covers and body trim, repaired where that's the smarter option and replaced where it isn't.</p></article></div>
   </div>
  </div>
 </section>
 
 <section class="band" id="paint" aria-label="Spray painting">
- <div class="band-film"><picture class=""><source type="image/avif" srcset="media/booth-960.avif 960w, media/booth-1440.avif 1440w, media/booth-1856.avif 1856w" sizes="(max-width: 900px) 100vw, 50vw"><source type="image/webp" srcset="media/booth-960.webp 960w, media/booth-1440.webp 1440w, media/booth-1856.webp 1856w" sizes="(max-width: 900px) 100vw, 50vw"><img src="media/booth-1440.jpg" srcset="media/booth-960.jpg 960w, media/booth-1440.jpg 1440w, media/booth-1856.jpg 1856w" sizes="(max-width: 900px) 100vw, 50vw" width="1856" height="2304" alt="Spray painter in a white suit painting a blue car door" loading="lazy" decoding="async"></picture><video id="bv" muted playsinline loop preload="none" aria-hidden="true"></video></div>
- <div class="band-tx"><span class="kick">Paint</span><h2>Primer. Colour. Clear.</h2><p>Spray painting is part of the job: repaired panels are primed, painted to match and finished, so the repair blends into the rest of the car.</p><figure class="q band-q"><blockquote>“Have used business twice for different vehicles for painting and minor panel repairs. Very pleased with work.”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Garry</b> · Google review · Aug 2022</figcaption></figure></div>
+ <div class="band-film" data-fx="img-reveal-mask"><span class="vzl">Visualisation</span><picture class=""><source type="image/avif" srcset="media/booth-960.avif 960w, media/booth-1440.avif 1440w, media/booth-1856.avif 1856w" sizes="(max-width: 900px) 100vw, 50vw"><source type="image/webp" srcset="media/booth-960.webp 960w, media/booth-1440.webp 1440w, media/booth-1856.webp 1856w" sizes="(max-width: 900px) 100vw, 50vw"><img src="media/booth-1440.jpg" srcset="media/booth-960.jpg 960w, media/booth-1440.jpg 1440w, media/booth-1856.jpg 1856w" sizes="(max-width: 900px) 100vw, 50vw" width="1856" height="2304" alt="Spray painter in a white suit painting a blue car door" loading="lazy" decoding="async"></picture><canvas data-fx="bg-particles" data-color="170,200,255" data-origin-img="0.62,0.34" data-ratio="0.8056" data-dir="-0.05" aria-hidden="true"></canvas><video id="bv" data-fx="video-inline-clips" muted playsinline loop preload="none" aria-hidden="true"></video></div>
+ <div class="band-tx"><span class="kick">Paint</span><h2 data-fx="text-split-lines">Primer. Colour. Clear.</h2><p>Spray painting is part of the job: repaired panels are primed, painted to match and finished, so the repair blends into the rest of the car.</p><figure class="q band-q" data-fx="card-tilt"><blockquote>“Have used business twice for different vehicles for painting and minor panel repairs. Very pleased with work.”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Garry</b> · Google review · Aug 2022</figcaption></figure></div>
 </section>
 
 <section id="how">
  <div class="wrap">
   <span class="kick">How a repair goes</span>
-  <h2>Quote. Repair. Pick up.</h2>
-  <div class="shop-film reveal"><picture class=""><source type="image/avif" srcset="media/shop-960.avif 960w, media/shop-1440.avif 1440w, media/shop-1920.avif 1920w, media/shop-2560.avif 2560w" sizes="(max-width: 900px) 100vw, 1240px"><source type="image/webp" srcset="media/shop-960.webp 960w, media/shop-1440.webp 1440w, media/shop-1920.webp 1920w, media/shop-2560.webp 2560w" sizes="(max-width: 900px) 100vw, 1240px"><img src="media/shop-1440.jpg" srcset="media/shop-960.jpg 960w, media/shop-1440.jpg 1440w, media/shop-1920.jpg 1920w, media/shop-2560.jpg 2560w" sizes="(max-width: 900px) 100vw, 1240px" width="2752" height="1536" alt="Inside the brick smash repair workshop with saw-tooth skylights, a masked car ready for paint" loading="lazy" decoding="async"></picture><video id="sv" muted playsinline loop preload="none" aria-hidden="true"></video><span class="chip">Inside the workshop · visualisation</span></div>
-  <div class="steps">
-   <div class="step reveal"><span class="n">01</span><h3>Drop in for a quote</h3><p>Bring the car to 1 Bruce Street on a weekday, or use the form below and the workshop calls you back.</p></div>
-   <div class="step reveal"><span class="n">02</span><h3>Options, not upsells</h3><p>Repair or replace, new or second-hand parts: you hear the options and choose what suits the car and the budget.</p></div>
-   <div class="step reveal"><span class="n">03</span><h3>Back on the road</h3><p>When the panel work and paint are done, you collect the car from Bruce Street.</p></div>
+  <h2 data-fx="text-split-lines">Quote. Repair. Pick up.</h2>
+  <div class="shop-film reveal" data-fx="img-parallax"><picture class=""><source type="image/avif" srcset="media/shop-960.avif 960w, media/shop-1440.avif 1440w, media/shop-1920.avif 1920w, media/shop-2560.avif 2560w" sizes="(max-width: 900px) 100vw, 1240px"><source type="image/webp" srcset="media/shop-960.webp 960w, media/shop-1440.webp 1440w, media/shop-1920.webp 1920w, media/shop-2560.webp 2560w" sizes="(max-width: 900px) 100vw, 1240px"><img src="media/shop-1440.jpg" srcset="media/shop-960.jpg 960w, media/shop-1440.jpg 1440w, media/shop-1920.jpg 1920w, media/shop-2560.jpg 2560w" sizes="(max-width: 900px) 100vw, 1240px" width="2752" height="1536" alt="Inside the brick smash repair workshop with saw-tooth skylights, a masked car ready for paint" loading="lazy" decoding="async"></picture><video id="sv" data-fx="video-inline-clips" muted playsinline loop preload="none" aria-hidden="true"></video><span class="chip">Inside the workshop · visualisation</span></div>
+  <svg class="ribbon" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" data-fx="scroll-svg-path"><path d="M0 70 C 200 10 380 110 600 60 S 1000 10 1200 50" stroke="#f6c431" stroke-width="7"/><path d="M0 86 C 210 30 390 124 610 78 S 1010 30 1200 68" stroke="#e94e86" stroke-width="6"/><path d="M0 102 C 220 50 400 136 620 96 S 1020 50 1200 86" stroke="#3fa7ef" stroke-width="5"/></svg>
+  <div class="steps" data-fx="process-steps">
+   <div class="step reveal"><span class="n" data-fx="text-gradient-sweep">01</span><h3>Drop in for a quote</h3><p>Bring the car to 1 Bruce Street on a weekday, or use the form below and the workshop calls you back.</p></div>
+   <div class="step reveal"><span class="n" data-fx="text-gradient-sweep">02</span><h3>Options, not upsells</h3><p>Repair or replace, new or second-hand parts: you hear the options and choose what suits the car and the budget.</p></div>
+   <div class="step reveal"><span class="n" data-fx="text-gradient-sweep">03</span><h3>Back on the road</h3><p>When the panel work and paint are done, you collect the car from Bruce Street.</p></div>
   </div>
  </div>
 </section>
@@ -366,10 +419,10 @@ footer{background:#060d24;padding:56px 0 110px;color:var(--mut);font-size:15px}
 <section id="reviews" style="background:var(--bg2)">
  <div class="wrap">
   <div class="rv-head">
-   <div><span class="kick">Google reviews</span><h2>In their words.</h2></div>
+   <div><span class="kick">Google reviews</span><h2 data-fx="text-split-lines">In their words.</h2></div>
    <div><div class="rate" style="margin:0 0 10px"><b>4.2</b><span class="stars" style="--r:4.2" aria-hidden="true"><i></i></span><span>10 Google reviews</span></div></div>
   </div>
-  <div class="rv2"><figure class="q reveal"><blockquote>“Peter was super helpful and they did an awesome job in fixing some dents and scrapes in my car. Good as new. … True to his word in terms of timing and quality - also good value relative to other quotes. Highly recommended.”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Duncan</b> · Google review · Apr 2023</figcaption></figure><figure class="q reveal"><blockquote>“Peter was extremely helpful, responsive &amp; proactive. He even helped reduce the cost significantly by sourcing second-hand materials.”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Caitlin</b> · Google review · Oct 2022</figcaption></figure><figure class="q reveal"><blockquote>“Was paying out of own pocket, old car. So they gave me options to get it done cheap. Satisfied with the job, very happy with the price”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Kiran</b> · Google review · Oct 2021</figcaption></figure><figure class="q reveal"><blockquote>“A very professional job and great service !”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Len</b> · Google review · Jul 2016</figcaption></figure></div>
+  <div class="rv2" data-fx="scroll-stagger-cards"><figure class="q reveal" data-fx="card-tilt"><blockquote>“Peter was super helpful and they did an awesome job in fixing some dents and scrapes in my car. Good as new. … True to his word in terms of timing and quality - also good value relative to other quotes. Highly recommended.”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Duncan</b> · Google review · Apr 2023</figcaption></figure><figure class="q reveal" data-fx="card-tilt"><blockquote>“Peter was extremely helpful, responsive &amp; proactive. He even helped reduce the cost significantly by sourcing second-hand materials.”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Caitlin</b> · Google review · Oct 2022</figcaption></figure><figure class="q reveal" data-fx="card-tilt"><blockquote>“Was paying out of own pocket, old car. So they gave me options to get it done cheap. Satisfied with the job, very happy with the price”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Kiran</b> · Google review · Oct 2021</figcaption></figure><figure class="q reveal" data-fx="card-tilt"><blockquote>“A very professional job and great service !”</blockquote><figcaption><span class="st" aria-label="5 stars">★★★★★</span> <b>Len</b> · Google review · Jul 2016</figcaption></figure></div>
   <a class="btn b2 more" href="https://www.google.com/maps/search/?api=1&amp;query=Tip%20Top%20Smash%20Repairs&amp;query_place_id=ChIJn1lK4OiuEmsRom5TjuPrVyw" target="_blank" rel="noopener">Read all reviews on Google</a>
  </div>
 </section>
@@ -378,7 +431,7 @@ footer{background:#060d24;padding:56px 0 110px;color:var(--mut);font-size:15px}
  <div class="wrap bk">
   <div>
    <span class="kick" style="color:#fff">Repair quote</span>
-   <h2>Tell us what happened.</h2>
+   <h2 data-fx="text-split-lines">Tell us what happened.</h2>
    <p>Name, phone and a few words about the damage are enough. The workshop gets back to you on a weekday between 7:30 am and 4 pm.</p>
    <a class="call" href="tel:+61299557941">(02) 9955 7941</a>
   </div>
@@ -394,7 +447,7 @@ footer{background:#060d24;padding:56px 0 110px;color:var(--mut);font-size:15px}
    <label>Rego<input name="rego" autocomplete="off"></label>
    <label>Damage<select name="damage"><option>Dent</option><option>Scrape / scratch</option><option>Paint / colour match</option><option>Panel or bumper</option><option>Not sure yet</option></select></label>
    <label>Best day to bring it in<select name="day" id="day"></select></label></div></details>
-   <button class="btn b1" type="submit">Send my quote request</button>
+   <button class="btn b1" type="submit" data-fx="cursor-magnetic btn-ripple">Send my quote request</button>
    <p class="fine">Got photos of the damage? Text them to <a href="sms:+61488777002">0488 777 002</a>. Prefer to talk? Call (02) 9955 7941, Mon–Fri 7:30 am – 4 pm.</p>
    <div class="thanks" role="status"><h3>Thanks — request sent.</h3><p>Tip Top will call you back on a weekday.</p></div>
   </form>
@@ -405,29 +458,31 @@ footer{background:#060d24;padding:56px 0 110px;color:var(--mut);font-size:15px}
  <div class="wrap vis">
   <div>
    <span class="kick">Visit</span>
-   <h2>1 Bruce St.</h2>
+   <h2 data-fx="text-split-lines">1 Bruce St.</h2>
    <address>Tip Top Smash Repairs<br>1 Bruce St, Crows Nest NSW 2065<br><a href="tel:+61299557941">(02) 9955 7941</a></address>
-   <table><tbody><tr data-d="0"><th>Monday</th><td>7:30 AM – 4 PM</td></tr><tr data-d="1"><th>Tuesday</th><td>7:30 AM – 4 PM</td></tr><tr data-d="2"><th>Wednesday</th><td>7:30 AM – 4 PM</td></tr><tr data-d="3"><th>Thursday</th><td>7:30 AM – 4 PM</td></tr><tr data-d="4"><th>Friday</th><td>7:30 AM – 4 PM</td></tr><tr data-d="5"><th>Saturday</th><td>Closed</td></tr><tr data-d="6"><th>Sunday</th><td>Closed</td></tr></tbody></table><p class="oh-short">Mon–Fri 7:30 am – 4 pm<br>Sat &amp; Sun closed</p>
+   <table data-fx="hours-live"><tbody><tr data-d="0"><th>Monday</th><td>7:30 AM – 4 PM</td></tr><tr data-d="1"><th>Tuesday</th><td>7:30 AM – 4 PM</td></tr><tr data-d="2"><th>Wednesday</th><td>7:30 AM – 4 PM</td></tr><tr data-d="3"><th>Thursday</th><td>7:30 AM – 4 PM</td></tr><tr data-d="4"><th>Friday</th><td>7:30 AM – 4 PM</td></tr><tr data-d="5"><th>Saturday</th><td>Closed</td></tr><tr data-d="6"><th>Sunday</th><td>Closed</td></tr></tbody></table><p class="oh-short">Mon–Fri 7:30 am – 4 pm<br>Sat &amp; Sun closed</p>
    <div class="extras"><span>Credit &amp; debit cards</span><span>Tap to pay (NFC)</span><span>Mechanic on site</span></div>
   </div>
-  <div class="map" id="map">
-   <picture><source type="image/avif" srcset="media/facade-1400.avif"><img src="media/facade-1400.jpg" alt="The blue Tip Top workshop at 1 Bruce St, Crows Nest" loading="lazy" decoding="async"></picture>
-   <div class="ph"><div><b>1 Bruce St, Crows Nest NSW 2065</b><br><span>Look for the blue building with the colour swoosh</span></div></div>
-   <div class="open"><a class="btn b1" href="https://www.google.com/maps/dir/?api=1&amp;destination=-33.829536,151.201403&amp;destination_place_id=ChIJn1lK4OiuEmsRom5TjuPrVyw" target="_blank" rel="noopener">Directions</a> <button class="btn b2" type="button" id="showmap">Show map here</button></div>
+  <div class="map" id="map" data-fx="map-animated">
+   <picture><source type="image/avif" srcset="media/facade-1600.avif"><img src="media/facade-1600.jpg" alt="The blue Tip Top workshop at 1 Bruce St, Crows Nest" loading="lazy" decoding="async"></picture>
+   <div class="ph"><div><span class="fx-pin" aria-hidden="true"></span><b>1 Bruce St, Crows Nest NSW 2065</b><br><span>Look for the blue building with the colour swoosh</span></div></div>
+   <div class="open"><a class="btn b1" href="https://www.google.com/maps/dir/?api=1&amp;destination=-33.829536,151.201403&amp;destination_place_id=ChIJn1lK4OiuEmsRom5TjuPrVyw" target="_blank" rel="noopener" data-fx="btn-ripple">Directions</a> <button class="btn b2" type="button" id="showmap">Show map here</button></div>
   </div>
  </div>
 </section>
 </main>
 
-<footer><div class="wrap">
+<footer data-fx="footer-reveal"><div class="wrap">
  <div class="ft">
   <div><b style="color:#fff">Tip Top Smash Repairs</b> · Crows Nest NSW · <a href="tel:+61299557941">(02) 9955 7941</a></div>
   <div style="max-width:340px">Imagery: AI visualisation based on the workshop's own photos. Reviews quoted word for word from Google.</div>
  </div>
- <div class="giant" aria-hidden="true">TIP TOP</div>
+ <div class="giant" aria-hidden="true" data-fx="text-scroll-scale">TIP TOP</div>
+ <p class="ftl">Mon–Fri 7:30 am – 4 pm · <a href="tel:+61299557941">(02) 9955 7941</a> · 1 Bruce St, Crows Nest</p>
 </div></footer>
 <a class="badge" href="https://verandafilms.com" target="_blank" rel="noopener">Website preview · made by Veranda Films</a>
-<div class="mbar" id="mbar"><a href="tel:+61299557941">Call</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=-33.829536,151.201403&amp;destination_place_id=ChIJn1lK4OiuEmsRom5TjuPrVyw" target="_blank" rel="noopener">Directions</a><a class="btn b1" href="#quote">Get a quote</a></div>
+<div class="mbar" id="mbar" data-fx="sticky-cta-mobile"><a href="tel:+61299557941" data-fx="btn-ripple click-to-call-pulse">Call</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=-33.829536,151.201403&amp;destination_place_id=ChIJn1lK4OiuEmsRom5TjuPrVyw" target="_blank" rel="noopener" data-fx="btn-ripple">Directions</a><a class="btn b1" href="#quote" data-fx="btn-ripple">Get a quote</a></div>
+<button data-fx="back-to-top" aria-label="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/></svg><span aria-hidden="true">↑</span></button>
 
 <script>
 (function(){
@@ -441,7 +496,7 @@ if(t&&n.m>=t[0]&&n.m<t[1]){pill.className='chip pill open';pill.textContent='Ope
 else{var d=n.d,k=0;if(!(t&&n.m<t[0])){do{d=(d+1)%7;k++}while(!H[d])}pill.className='chip pill';pill.textContent='Opens '+(k===0?'today':k===1?'tomorrow':DN[d])+' 7:30 am · Mon–Fri'}
 var tr=document.querySelector('tr[data-d="'+((n.d+6)%7)+'"]');if(tr)tr.className='today';
 // Reveal
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -2% 0px'});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 // Hero-Video erst nach load, spielt nur im Bild
 function vid(id,src){var v=document.getElementById(id);if(!v)return;var s=document.createElement('source');s.src=src;s.type='video/mp4';v.appendChild(s);v.style.opacity=0;v.style.transition='opacity .8s';v.load();
@@ -452,8 +507,8 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){addEventListener('loa
 var ba=document.getElementById('ba'),rg=ba.querySelector('input');
 function setX(v){ba.style.setProperty('--x',v+'%')}
 rg.addEventListener('input',function(){setX(rg.value)});
-if(mob){setX(56);rg.value=56}
-var hinted=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!hinted&&!matchMedia('(prefers-reduced-motion:reduce)').matches){hinted=true;var t0=null;function an(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1600),v=(mob?56:56)+Math.sin(p*Math.PI*2)*30*(1-p);setX(v);rg.value=v;if(p<1)requestAnimationFrame(an)}requestAnimationFrame(an)}},{threshold:.5}).observe(ba);
+if(mob){setX(58);rg.value=58}
+var hinted=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!hinted&&!matchMedia('(prefers-reduced-motion:reduce)').matches){hinted=true;var t0=null;function an(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1600),v=(mob?58:56)+Math.sin(p*Math.PI*2)*30*(1-p);setX(v);rg.value=v;if(p<1)requestAnimationFrame(an)}requestAnimationFrame(an)}},{threshold:.5}).observe(ba);
 // Leistungsbild wechselt (Desktop)
 var pics=document.querySelectorAll('#wkpic picture');
 if(!mob&&pics.length){var jo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=+e.target.dataset.i;pics.forEach(function(p,j){p.classList.toggle('on',j===i)})}})},{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('.job').forEach(function(j){jo.observe(j)})}
