@@ -29,8 +29,20 @@
   /* Karte: eigene Lagekarte bleibt sichtbar, bis die Google-Karte wirklich geladen ist */
   $$('.mapbox').forEach(function (m) {
     var t = setInterval(function () { var f = m.querySelector('iframe'); if (!f) return; clearInterval(t);
-      f.addEventListener('load', function () { setTimeout(function () { m.classList.add('map-ready'); }, 700); }); }, 400);
+      f.addEventListener('load', function () { setTimeout(function () { m.classList.add('map-ready'); }, 2500); }); }, 400);
   });
+
+  /* Tafel auf dem Handy: erst 6 Einträge, Rest auf Knopfdruck */
+  $$('.board-more').forEach(function (b) {
+    var it = b.previousElementSibling;
+    b.addEventListener('click', function () { var on = it.classList.toggle('all'); b.setAttribute('aria-expanded', on); b.textContent = on ? 'Show less' : 'Show the whole board'; });
+  });
+
+  /* Aromen-Bilder sofort laden, damit beim Wechsel nie ein leerer Rahmen steht */
+  $$('.flav-stage img').forEach(function (i) { i.loading = 'eager'; });
+
+  /* Clips erst zeigen, wenn wirklich ein Bild läuft (sonst schwarzer Kasten über dem Standbild) */
+  $$('video').forEach(function (v) { if (!v.paused && v.readyState > 2) v.classList.add('rdy'); v.addEventListener('playing', function () { v.classList.add('rdy'); }); });
   /* x-ice-mist: Nebel folgt sanft der Maus (Desktop) */
   $$('[data-fx~="x-ice-mist"]').forEach(function (m) {
     if (RM || !FINE) return;
