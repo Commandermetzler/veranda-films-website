@@ -697,19 +697,6 @@
     if (FINE && !RM) el.addEventListener('pointerenter', function () { if (!el.classList.contains('fx-on')) return; el.classList.remove('fx-again'); void el.offsetWidth; el.classList.add('fx-again'); });
   });
 
-  def('text-odometer', function (el) {
-    var txt = el.textContent.trim(), cols = [], i = 0;
-    el.setAttribute('aria-label', txt); el.textContent = '';
-    Array.from(txt).forEach(function (ch) {
-      if (/\d/.test(ch)) {
-        var w = mk('span', 'fx-od'), c = mk('span', 'fx-odc'); w.setAttribute('aria-hidden', 'true');
-        for (var k = 0; k < 20; k++) c.appendChild(mk('span', '', String(k % 10)));
-        c.style.setProperty('--fx-i', i++); w.appendChild(c); el.appendChild(w); cols.push([c, +ch]);
-      } else { var t = mk('span', 'fx-odt'); t.textContent = ch; t.setAttribute('aria-hidden', 'true'); el.appendChild(t); }
-    });
-    var go = function () { cols.forEach(function (x) { x[0].style.transform = 'translateY(' + (-(x[1] + (RM ? 0 : 10)) * 1.15) + 'em)'; }); };
-    if (RM) go(); else seen(el, function (v) { if (v) requestAnimationFrame(go); }, { margin: '0px 0px -15% 0px' });
-  });
 
   def('img-magnifier', function (el) {
     var im = $('img', el); if (!im) return;

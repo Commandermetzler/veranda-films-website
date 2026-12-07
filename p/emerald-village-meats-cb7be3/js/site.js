@@ -124,7 +124,7 @@
     var upd = function () {
       var t = now(), hh = t.h + t.m / 60, r = HOURS[t.d];
       big.textContent = fmt12(t.h, t.m);
-      LBL.forEach(function (lb, i) { var d = Math.abs(((hh - i * 6) % 24 + 36) % 24 - 12); lb.style.opacity = d < 1.6 ? .12 : 1; });
+      LBL.forEach(function (lb, i) { var d = Math.abs(((hh - i * 6) % 24 + 36) % 24 - 12); lb.style.opacity = 1; });
       lbl.textContent = DAYS[t.d].toUpperCase() + ' IN EMERALD';
       sub.textContent = r ? (hh >= r[0] && hh < r[1] ? 'OPEN · CLOSES ' + fmt12(r[1], 0).toUpperCase() : (hh < r[0] ? 'OPENS 6 AM' : 'CLOSED · OPENS 6 AM')) : 'CLOSED TODAY · OPENS MON 6 AM';
       hand.style.transform = 'rotate(' + (hh / 24 * 360) + 'deg)';
@@ -174,7 +174,7 @@
     var eg = !fd.get('order') && !fd.get('details') && !fd.get('name') && !fd.get('phone');
     var hint = document.getElementById('dkhint'); if (hint) hint.style.display = eg ? '' : 'none';
     var E = function (v) { return '\u0001' + v; };
-    var rows = eg ? [['ORDER', E('Lamb, rosemary & honey sausages')], ['DETAILS', E('2 kg, plus a pork belly boned & sliced')], ['PICK-UP', E((fd.get('day') || 'Saturday') + ' · Early (6–9 am)')], ['NAME', E('Your name')], ['MOBILE', E('04xx xxx xxx')]]
+    var rows = eg ? [['ORDER', E('Lamb, rosemary & honey sausages')], ['DETAILS', E('2 kg + pork belly, boned')], ['PICK-UP', E((fd.get('day') || 'Saturday') + ' · Early (6–9 am)')], ['NAME', E('Your name')], ['MOBILE', E('04xx xxx xxx')]]
       : [['ORDER', fd.get('order') || '…'], ['DETAILS', fd.get('details') || '…'], ['PICK-UP', (fd.get('day') || '…') + (fd.get('day') ? ' · ' + (fd.get('time') || '') : '')], ['NAME', fd.get('name') || '…'], ['MOBILE', fd.get('phone') || '…']];
     var txt = rows.map(function (r) { return r[0] + ' '.repeat(9 - r[0].length) + r[1]; }).join('\n');
     if (txt === lastTxt) return; lastTxt = txt;
@@ -220,3 +220,11 @@ addEventListener('load', function () {
     });
   }, 900);
 });
+
+/* x-chalk-board: Kreide-Tafel schreibt Zeile für Zeile */
+(function(){var b=document.querySelector('[data-fx~="x-chalk-board"]');if(!b)return;var li=b.querySelectorAll('li');li.forEach(function(l,i){l.style.transitionDelay=(i*0.14)+'s'});
+if(!('IntersectionObserver' in window)||/[?&]noanim/.test(location.search)){b.classList.add('on');return}
+var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){b.classList.add('on');io.disconnect()}},{rootMargin:'0px 0px -15% 0px'});io.observe(b)})();
+
+/* Specials-Tafel: Woche in Emerald-Zeit */
+(function(){var e=document.getElementById('bweek');if(!e)return;try{var f=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',weekday:'short',day:'numeric',month:'short'});var d=new Date();var wd=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',weekday:'short'}).format(d);var idx=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(wd);if(idx<0)idx=0;var m=new Date(d.getTime()-idx*864e5);e.textContent='Week of '+new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',day:'numeric',month:'short'}).format(m)}catch(x){}})();
