@@ -228,3 +228,10 @@ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){b.classList.
 
 /* Specials-Tafel: Woche in Emerald-Zeit */
 (function(){var e=document.getElementById('bweek');if(!e)return;try{var f=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',weekday:'short',day:'numeric',month:'short'});var d=new Date();var wd=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',weekday:'short'}).format(d);var idx=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(wd);if(idx<0)idx=0;var m=new Date(d.getTime()-idx*864e5);e.textContent='Week of '+new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',day:'numeric',month:'short'}).format(m)}catch(x){}})();
+
+/* Schluss-Zeile live: offen/geschlossen in Emerald */
+(function(){var e=document.getElementById('finstat');if(!e)return;try{var p=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());var g=function(k){var x=p.filter(function(q){return q.type===k})[0];return x?x.value:''};var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));var h=+g('hour')%24+(+g('minute'))/60;var close=d===6?14:18;var open=d>0&&h>=6&&h<close;
+e.innerHTML=open?'<span class="dot on"></span>Open now until '+(close===14?'2 pm':'6 pm')+' — pre-order and skip the queue.':'<span class="dot"></span>Closed now — pre-order tonight, pick up from 6 am.'}catch(x){}})();
+
+/* Nach-oben-Knopf erst nach dem Hero */
+(function(){var r=document.documentElement;var f=function(){r.classList.toggle('past-hero',scrollY>innerHeight*0.9)};addEventListener('scroll',f,{passive:true});f()})();

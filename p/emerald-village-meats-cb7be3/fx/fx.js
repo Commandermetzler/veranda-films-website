@@ -429,6 +429,21 @@
 
 
 
+  def('scroll-zoom-portal', function (el) {
+    var m = media(el); if (!m) return;
+    var st = stage(el), pm = mk('div', 'fx-pm'); st.insertBefore(pm, st.firstChild); pm.appendChild(m);
+    var txt = $$(':scope>:not(.fx-pm)', st); txt.forEach(function (t) { t.classList.add('fx-pt'); });
+    if (RM) return;
+    var inner = m.tagName === 'PICTURE' ? $('img', m) : m;
+    var a = opt(el, 'window', 26);
+    prog(el, function (p) {
+      var e = clamp(p / 0.75), k = 1 - Math.pow(1 - e, 3);
+      var ix = lerp(a * 1.2, 0, k), iy = lerp(a, 0, k), rad = lerp(24, 0, k);
+      pm.style.clipPath = 'inset(' + iy.toFixed(2) + '% ' + ix.toFixed(2) + '% ' + iy.toFixed(2) + '% ' + ix.toFixed(2) + '% round ' + rad.toFixed(1) + 'px)';
+      inner.style.transform = 'scale(' + lerp(1.35, 1, k).toFixed(4) + ')';
+      txt.forEach(function (t) { t.style.opacity = clamp(1 - p * 3).toFixed(3); t.style.transform = 'scale(' + (1 + p * 0.6).toFixed(3) + ')'; });
+    }, 'pin');
+  });
 
 
   def('scroll-velocity-skew', function (el) {
