@@ -1397,3 +1397,20 @@ html.noanim .hud-tag{opacity:1;transform:none}
   .footer-col a{display:inline-block;padding:.5rem 0}
   .footer-bottom a{display:inline-block;padding:.45rem 0}
 }
+
+/* ---------- 22 Work teaser (index.html, websites.html; markup written by production/demo_website/schaufenster.py) ---------- */
+.wk-teaser .sec-head{margin-bottom:clamp(1.6rem, 3vw, 2.4rem)}
+.wk-teaser-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:1rem}
+.wk-teaser-row a{display:grid;gap:.25rem;text-decoration:none;color:var(--cream);padding:8px 8px 14px;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(244,239,230,.045), rgba(244,239,230,.015));transition:border-color .35s, transform .45s var(--ease-out)}
+.wk-teaser-row a:hover{border-color:rgba(91,240,225,.45);transform:translateY(-4px)}
+.wk-teaser-row a:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.wk-teaser-row img{display:block;width:100%;height:auto;aspect-ratio:8 / 5;object-fit:cover;object-position:50% 0;border-radius:11px;margin-bottom:.55rem;background:var(--navy-2)}
+.wk-teaser-row .mono{color:var(--teal);font-size:.64rem;padding-inline:.3rem}
+.wk-teaser-row b{font-family:var(--font-display);font-weight:500;font-size:1.05rem;padding-inline:.3rem}
+.wk-teaser .fine{margin-top:1rem}
+@media (max-width:899px){.wk-teaser-row{grid-template-columns:repeat(2, minmax(0, 1fr))}}
+@media (max-width:420px){.wk-teaser-row{gap:.7rem}.wk-teaser-row b{font-size:.95rem}}
+/* seven nav items since 14.12.2026 (Work): keep the CTA whole between 960 and 1180 px */
+.nav-cta{flex-shrink:0}
+@media (min-width:960px) and (max-width:1180px){.nav-links ul{gap:1.35rem}.nav-inner{gap:1.2rem}}

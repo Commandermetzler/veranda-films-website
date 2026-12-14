@@ -1,0 +1,254 @@
+{
+ "stand": "2026-12-14",
+ "hinweis": "Demo sites — business names and details changed",
+ "gruppen": {
+  "butchers": "Butchers",
+  "auto": "Auto & Workshops",
+  "beauty": "Hair, Nails & Beauty",
+  "shops": "Shops & Services"
+ },
+ "seiten": [
+  {
+   "kurz": "mulga-butchery",
+   "name": "Mulga Butchery",
+   "gruppe": "butchers",
+   "gruppe_name": "Butchers",
+   "branche": "Country butcher",
+   "zeile": "A cut chart you tap for every piece of the animal, cryovac for the road and an order that's wrapped when you pull in.",
+   "url": "https://sites.verandafilms.com/demos/mulga-butchery/",
+   "bild": {
+    "src": "assets/img/work/mulga-butchery-d.webp",
+    "w": 800,
+    "h": 500,
+    "kb": 45
+   },
+   "bild_m": {
+    "src": "assets/img/work/mulga-butchery-m.webp",
+    "w": 360,
+    "h": 780,
+    "kb": 36
+   },
+   "rang": 1
+  },
+  {
+   "kurz": "the-butchers-nook",
+   "name": "The Butcher's Nook",
+   "gruppe": "butchers",
+   "gruppe_name": "Butchers",
+   "branche": "Butcher shop",
+   "zeile": "The people behind the counter, a cut chart you tap and a pre-order that's waiting at the counter.",
+   "url": "https://sites.verandafilms.com/demos/the-butchers-nook/",
+   "bild": {
+    "src": "assets/img/work/the-butchers-nook-d.webp",
+    "w": 800,
+    "h": 500,
+    "kb": 36
+   },
+   "bild_m": {
+    "src": "assets/img/work/the-butchers-nook-m.webp",
+    "w": 360,
+    "h": 780,
+    "kb": 32
+   },
+   "rang": 6
+  },
+  {
+   "kurz": "tallowood-discount-meats",
+   "name": "Tallowood Discount Meats",
+   "gruppe": "butchers",
+   "gruppe_name": "Butchers",
+   "branche": "Butcher shop",
+   "zeile": "A fogged cabinet you wipe clear, the range sorted by how you cook and a stock-up list that adds itself up.",
+   "url": "https://sites.verandafilms.com/demos/tallowood-discount-meats/",
+   "bild": {
+    "src": "assets/img/work/tallowood-discount-meats-d.webp",
+    "w": 800,
+    "h": 500,
+    "kb": 31
+   },
+   "bild_m": {
+    "src": "assets/img/work/tallowood-discount-meats-m.webp",
+    "w": 360,
+    "h": 780,
+    "kb": 22
+   },
+   "rang": 8
+  },
+  {
+   "kurz": "kellerton-auto-repairs",
+   "name": "Kellerton Auto Repairs",
+   "gruppe": "auto",
+   "gruppe_name": "Auto & Workshops",
+   "branche": "Mechanic",
+   "zeile": "Service cards you turn over to see where each claim comes from, a headlight before-and-after and a three-step booking.",
+   "url": "https://sites.verandafilms.com/demos/kellerton-auto-repairs/",
+   "bild": {
+    "src": "assets/img/work/kellerton-auto-repairs-d.webp",
+    "w": 800,
+    "h": 500,
+    "kb": 29
+   },
+   "bild_m": {
+    "src": "assets/img/work/kellerton-auto-repairs-m.webp",
+    "w": 360,
+    "h": 780,
+    "kb": 26
+   },
+   "rang": 3
+  },
+  {
+   "kurz": "red-gully-4x4",
+   "name": "Red Gully 4x4 Specialised Vehicles",
+   "gruppe": "auto",
+   "gruppe_name": "Auto & Workshops",
+   "branche": "4WD mechanic",
+   "zeile": "Scroll to drive a tray-back over gravel, creek and rock and watch the suspension work, then fill in a job sheet.",
+   "url": "https://sites.verandafilms.com/demos/red-gully-4x4/",
+   "bild": {
+    "src": "assets/img/work/red-gully-4x4-d.webp",
+    "w": 800,
+    "h": 500,
+    "kb": 37
+   },
+   "bild_m": {
+    "src": "assets/img/work/red-gully-4x4-m.webp",
+    "w": 360,
+    "h": 780,
+    "kb": 24
+   },
+   "rang": 4
+  },
+  {
+   "kurz": "bellini-motors",
+   "name": "Bellini Motors",
+   "gruppe": "auto",
+   "gruppe_name": "Auto & Workshops",
+   "branche": "Mechanic",
+   "zeile": "How a visit works in three steps, odometer stories from real cars and a job card that books a service.",
+   "url": "https://sites.verandafilms.com/demos/bellini-motors/",
+   "bild": {
+    "src": "assets/img/work/bellini-motors-d.webp",
+    "w": 800,
+    "h": 500,
+    "kb": 34
+   },
+   "bild_m": {
+    "src": "assets/img/work/bellini-motors-m.webp",
+    "w": 360,
+    "h": 780,
+    "kb": 28
+   },
+   "rang": 7
+  },
+  {
+   "kurz": "larkspur-nails-and-beauty",
+   "name": "Larkspur Nails and Beauty",
+   "gruppe": "beauty",
+   "gruppe_name": "Hair, Nails & Beauty",
+   "branche": "Nail salon",
+   "zeile": "A set that builds up layer by layer as you scroll, a lookbook to tap through and a booking request.",
+   "url": "https://sites.verandafilms.com/demos/larkspur-nails-and-beauty/",
+   "bild": {
+    "src": "assets/img/work/larkspur-nails-and-beauty-d.webp",
+    "w": 800,
+    "h": 500,
+    "kb": 26
+   },
+   "bild_m": {
+    "src": "assets/img/work/larkspur-nails-and-beauty-m.webp",
+    "w": 360,
+    "h": 780,
+    "kb": 27
+   },
+   "rang": 0
+  },
+  {
+   "kurz": "wave-by-wave",
+   "name": "Wave by Wave",
+   "gruppe": "beauty",
+   "gruppe_name": "Hair, Nails & Beauty",
+   "branche": "Hair salon",
+   "zeile": "Every service on a card you tap for a client's own words, a colour before-and-after and a booking request.",
+   "url": "https://sites.verandafilms.com/demos/wave-by-wave/",
+   "bild": {
+    "src": "assets/img/work/wave-by-wave-d.webp",
+    "w": 800,
+    "h": 500,
+    "kb": 33
+   },
+   "bild_m": {
+    "src": "assets/img/work/wave-by-wave-m.webp",
+    "w": 360,
+    "h": 780,
+    "kb": 21
+   },
+   "rang": 10
+  },
+  {
+   "kurz": "handy-tools-hardware",
+   "name": "Handy Tools & Hardware Supplies Pty Ltd",
+   "gruppe": "shops",
+   "gruppe_name": "Shops & Services",
+   "branche": "Hardware store",
+   "zeile": "The shelves as a list of what people come in for, screws by the kilo and an ask-first form.",
+   "url": "https://sites.verandafilms.com/demos/handy-tools-hardware/",
+   "bild": {
+    "src": "assets/img/work/handy-tools-hardware-d.webp",
+    "w": 800,
+    "h": 500,
+    "kb": 51
+   },
+   "bild_m": {
+    "src": "assets/img/work/handy-tools-hardware-m.webp",
+    "w": 360,
+    "h": 780,
+    "kb": 26
+   },
+   "rang": 2
+  },
+  {
+   "kurz": "sandy-cove-florist",
+   "name": "Sandy Cove Florist",
+   "gruppe": "shops",
+   "gruppe_name": "Shops & Services",
+   "branche": "Florist",
+   "zeile": "A bouquet you shape by colour and size, same-day delivery explained and an order that starts with who it's for.",
+   "url": "https://sites.verandafilms.com/demos/sandy-cove-florist/",
+   "bild": {
+    "src": "assets/img/work/sandy-cove-florist-d.webp",
+    "w": 800,
+    "h": 500,
+    "kb": 37
+   },
+   "bild_m": {
+    "src": "assets/img/work/sandy-cove-florist-m.webp",
+    "w": 360,
+    "h": 780,
+    "kb": 29
+   },
+   "rang": 5
+  },
+  {
+   "kurz": "elmwood-wash-house",
+   "name": "Elmwood Wash House",
+   "gruppe": "shops",
+   "gruppe_name": "Shops & Services",
+   "branche": "Laundromat & dry cleaning",
+   "zeile": "A drum that spins as you swipe the services, the hours as a dial and a drop-off request in three steps.",
+   "url": "https://sites.verandafilms.com/demos/elmwood-wash-house/",
+   "bild": {
+    "src": "assets/img/work/elmwood-wash-house-d.webp",
+    "w": 800,
+    "h": 500,
+    "kb": 39
+   },
+   "bild_m": {
+    "src": "assets/img/work/elmwood-wash-house-m.webp",
+    "w": 360,
+    "h": 780,
+    "kb": 24
+   },
+   "rang": 11
+  }
+ ]
+}
