@@ -241,7 +241,7 @@
   function onUp(e) {
     delete pts[e.pointerId];
     if (Object.keys(pts).length < 2) pinch = null;
-    if (!Object.keys(pts).length) { drag = null; stage.classList.remove('is-drag'); }
+    if (!Object.keys(pts).length) { drag = null; stage.classList.remove('is-drag'); if (moved) setTimeout(function () { moved = false; }, 0); }
   }
   function onWheel(e) {
     if (!mapOn) return;
