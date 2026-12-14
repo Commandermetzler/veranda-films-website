@@ -9,48 +9,48 @@
  },
  "seiten": [
   {
-   "kurz": "mulga-butchery",
-   "name": "Mulga Butchery",
+   "kurz": "gidgee-butchery",
+   "name": "Gidgee Butchery",
    "gruppe": "butchers",
    "gruppe_name": "Butchers",
    "branche": "Country butcher",
    "zeile": "A cut chart you tap for every piece of the animal, cryovac for the road and an order that's wrapped when you pull in.",
-   "url": "https://sites.verandafilms.com/demos/mulga-butchery/",
+   "url": "https://sites.verandafilms.com/demos/gidgee-butchery/",
    "bild": {
-    "src": "assets/img/work/mulga-butchery-d.webp",
+    "src": "assets/img/work/gidgee-butchery-d.webp",
     "w": 800,
     "h": 500,
     "kb": 45
    },
    "bild_m": {
-    "src": "assets/img/work/mulga-butchery-m.webp",
+    "src": "assets/img/work/gidgee-butchery-m.webp",
     "w": 360,
     "h": 780,
-    "kb": 36
+    "kb": 34
    },
-   "rang": 1
+   "rang": 3
   },
   {
-   "kurz": "the-butchers-nook",
-   "name": "The Butcher's Nook",
+   "kurz": "the-butchers-hatch",
+   "name": "The Butcher's Hatch",
    "gruppe": "butchers",
    "gruppe_name": "Butchers",
    "branche": "Butcher shop",
    "zeile": "The people behind the counter, a cut chart you tap and a pre-order that's waiting at the counter.",
-   "url": "https://sites.verandafilms.com/demos/the-butchers-nook/",
+   "url": "https://sites.verandafilms.com/demos/the-butchers-hatch/",
    "bild": {
-    "src": "assets/img/work/the-butchers-nook-d.webp",
+    "src": "assets/img/work/the-butchers-hatch-d.webp",
     "w": 800,
     "h": 500,
-    "kb": 36
+    "kb": 38
    },
    "bild_m": {
-    "src": "assets/img/work/the-butchers-nook-m.webp",
+    "src": "assets/img/work/the-butchers-hatch-m.webp",
     "w": 360,
     "h": 780,
-    "kb": 32
+    "kb": 30
    },
-   "rang": 6
+   "rang": 8
   },
   {
    "kurz": "tallowood-discount-meats",
@@ -72,73 +72,73 @@
     "h": 780,
     "kb": 22
    },
-   "rang": 8
+   "rang": 10
   },
   {
-   "kurz": "kellerton-auto-repairs",
-   "name": "Kellerton Auto Repairs",
+   "kurz": "marlby-auto-repairs",
+   "name": "Marlby Auto Repairs",
    "gruppe": "auto",
    "gruppe_name": "Auto & Workshops",
    "branche": "Mechanic",
    "zeile": "Service cards you turn over to see where each claim comes from, a headlight before-and-after and a three-step booking.",
-   "url": "https://sites.verandafilms.com/demos/kellerton-auto-repairs/",
+   "url": "https://sites.verandafilms.com/demos/marlby-auto-repairs/",
    "bild": {
-    "src": "assets/img/work/kellerton-auto-repairs-d.webp",
+    "src": "assets/img/work/marlby-auto-repairs-d.webp",
     "w": 800,
     "h": 500,
     "kb": 29
    },
    "bild_m": {
-    "src": "assets/img/work/kellerton-auto-repairs-m.webp",
+    "src": "assets/img/work/marlby-auto-repairs-m.webp",
     "w": 360,
     "h": 780,
     "kb": 26
    },
-   "rang": 3
+   "rang": 5
   },
   {
-   "kurz": "red-gully-4x4",
-   "name": "Red Gully 4x4 Specialised Vehicles",
+   "kurz": "stockroute-4x4",
+   "name": "Stockroute 4x4 Specialised Vehicles",
    "gruppe": "auto",
    "gruppe_name": "Auto & Workshops",
    "branche": "4WD mechanic",
    "zeile": "Scroll to drive a tray-back over gravel, creek and rock and watch the suspension work, then fill in a job sheet.",
-   "url": "https://sites.verandafilms.com/demos/red-gully-4x4/",
+   "url": "https://sites.verandafilms.com/demos/stockroute-4x4/",
    "bild": {
-    "src": "assets/img/work/red-gully-4x4-d.webp",
+    "src": "assets/img/work/stockroute-4x4-d.webp",
     "w": 800,
     "h": 500,
-    "kb": 37
+    "kb": 36
    },
    "bild_m": {
-    "src": "assets/img/work/red-gully-4x4-m.webp",
+    "src": "assets/img/work/stockroute-4x4-m.webp",
     "w": 360,
     "h": 780,
     "kb": 24
    },
-   "rang": 4
+   "rang": 6
   },
   {
-   "kurz": "bellini-motors",
-   "name": "Bellini Motors",
+   "kurz": "bellandi-motors",
+   "name": "Bellandi Motors",
    "gruppe": "auto",
    "gruppe_name": "Auto & Workshops",
    "branche": "Mechanic",
    "zeile": "How a visit works in three steps, odometer stories from real cars and a job card that books a service.",
-   "url": "https://sites.verandafilms.com/demos/bellini-motors/",
+   "url": "https://sites.verandafilms.com/demos/bellandi-motors/",
    "bild": {
-    "src": "assets/img/work/bellini-motors-d.webp",
+    "src": "assets/img/work/bellandi-motors-d.webp",
     "w": 800,
     "h": 500,
-    "kb": 34
+    "kb": 33
    },
    "bild_m": {
-    "src": "assets/img/work/bellini-motors-m.webp",
+    "src": "assets/img/work/bellandi-motors-m.webp",
     "w": 360,
     "h": 780,
-    "kb": 28
+    "kb": 26
    },
-   "rang": 7
+   "rang": 9
   },
   {
    "kurz": "larkspur-nails-and-beauty",
@@ -160,7 +160,7 @@
     "h": 780,
     "kb": 27
    },
-   "rang": 0
+   "rang": 1
   },
   {
    "kurz": "wave-by-wave",
@@ -180,9 +180,9 @@
     "src": "assets/img/work/wave-by-wave-m.webp",
     "w": 360,
     "h": 780,
-    "kb": 21
+    "kb": 20
    },
-   "rang": 10
+   "rang": 11
   },
   {
    "kurz": "handy-tools-hardware",
@@ -204,7 +204,7 @@
     "h": 780,
     "kb": 26
    },
-   "rang": 2
+   "rang": 4
   },
   {
    "kurz": "sandy-cove-florist",
@@ -226,29 +226,29 @@
     "h": 780,
     "kb": 29
    },
-   "rang": 5
+   "rang": 7
   },
   {
-   "kurz": "elmwood-wash-house",
-   "name": "Elmwood Wash House",
+   "kurz": "larchwood-wash-house",
+   "name": "Larchwood Wash House",
    "gruppe": "shops",
    "gruppe_name": "Shops & Services",
    "branche": "Laundromat & dry cleaning",
    "zeile": "A drum that spins as you swipe the services, the hours as a dial and a drop-off request in three steps.",
-   "url": "https://sites.verandafilms.com/demos/elmwood-wash-house/",
+   "url": "https://sites.verandafilms.com/demos/larchwood-wash-house/",
    "bild": {
-    "src": "assets/img/work/elmwood-wash-house-d.webp",
+    "src": "assets/img/work/larchwood-wash-house-d.webp",
     "w": 800,
     "h": 500,
     "kb": 39
    },
    "bild_m": {
-    "src": "assets/img/work/elmwood-wash-house-m.webp",
+    "src": "assets/img/work/larchwood-wash-house-m.webp",
     "w": 360,
     "h": 780,
     "kb": 24
    },
-   "rang": 11
+   "rang": 12
   }
  ]
 }
