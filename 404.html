@@ -7,6 +7,10 @@
 <meta name="description" content="The page you were looking for is not here. Back to Veranda Films.">
 <meta name="robots" content="noindex">
 <script>
+/* 14.12.2026: Demo-Websites (/p/) und Gespraechsseiten (/meet/) liegen jetzt auf sites.verandafilms.com */
+(function(l){if(/^\/(p|meet)\//.test(l.pathname)){l.replace("https://sites.verandafilms.com"+l.pathname+l.search+l.hash);}})(location);
+</script>
+<script>
 /* QA hooks + no-flash state, must run before first paint */
 if(location.search.indexOf('noanim')>-1)document.documentElement.classList.add('noanim');
 (function(h){h.classList.add('js');try{if(sessionStorage.getItem('vf-seen'))h.classList.add('vf-seen');if(sessionStorage.getItem('vf-wipe')){sessionStorage.removeItem('vf-wipe');if(!h.classList.contains('noanim')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('vf-enter');}}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('reduce');})(document.documentElement);
